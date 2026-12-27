@@ -1,0 +1,56 @@
+# SKKU ELS Hedging
+
+**기술이전 기준판 v1.0.0** · 3년물 ELS 8종 · 계약별 5시드 Residual DH와 Weighted BGDH
+
+발행 조건과 시장 입력을 받아 세 자산의 목표 보유량을 정하고, 거래비용·상환·청산을 반영한 손익을 계산합니다. 교육용 계약과 기존 결과를 함께 제공합니다. 주문을 증권사로 전송하지 않습니다.
+
+## 처음 방문하셨다면
+
+| 하고 싶은 일 | 시작할 곳 |
+|---|---|
+| 결과만 확인 | [8종 성과 CSV](../results/reference/summary.csv) · [검증 범위와 수치 차이](../validation/REPORT.md) |
+| PnL 분포와 산점도 열기 | 저장소 **Releases**에서 `SKKU-ELS-Hedging-Transfer.zip`을 내려받고 압축을 모두 푼 뒤 `START_HERE.html`을 브라우저로 엽니다. GitHub의 HTML 파일 화면에서는 그래프가 실행되지 않습니다. |
+| 실행 환경과 설치 | [Windows 및 Linux 설치](../docs/INSTALL.md) · [전체 명령 모음](../README.md) |
+| 실습 수업 진행 | [기술이전 실습안](../docs/WORKSHOP.md) · [첫 번째 노트북](../notebooks/00_environment_setup.ipynb) |
+| 계약·모수 변경 | [입력 규격](../docs/INPUTS.md) · [대표상품 11690회](../config/11690.yaml) · [2자산 단기 예시](../examples/two_star.yaml) |
+| 수식·주문 확인 | [네트워크와 회계](../docs/ARCHITECTURE.md) · [일별 운용](../docs/OPERATIONS.md) · [수치 민감도](../docs/NUMERICS.md) |
+
+### 1. 배포 파일 검사
+
+공식 ZIP과 같은 이름의 `.sha256` 파일을 내려받습니다. PowerShell에서 `Get-FileHash .\SKKU-ELS-Hedging-Transfer.zip -Algorithm SHA256`을 실행하고 두 값이 같은지 확인합니다. 배포본과 Git 체크아웃에는 동일한 연구 파일 473개가 포함됩니다. Git 전용 안내와 설정은 공식 ZIP에서 제외했습니다.
+
+압축을 푼 폴더 또는 복제한 저장소에서 `MANIFEST.json`이 보이는 위치로 이동하세요. Python 3.11 표준 라이브러리만으로 보관된 파일과 기록을 검사할 수 있습니다.
+
+~~~powershell
+py -3.11 -B scripts/check_delivery.py
+~~~
+
+### 2. CPU로 첫 실행
+
+[설치 안내](../docs/INSTALL.md)에 따라 Python 3.11 환경을 활성화합니다. Windows 검증 환경은 3.11.18과 PyTorch 2.9.1+cu128입니다. 아래 실습은 새 출력 폴더를 사용합니다.
+
+~~~powershell
+python -B scripts/check_env.py
+python -B -m unittest discover -s tests -q
+python -B -m els demo examples/two_star.yaml --model runs/first-model --output runs/first-eval
+~~~
+
+`runs/first-eval/index.html`에서 단기 실습의 손익을 확인합니다. 예제는 2회 갱신과 16개 평가 경로로 동작을 확인합니다.
+
+### 3. 대표상품 재현
+
+~~~powershell
+python -B -m scripts.reproduce parents --device cpu --threads 2
+python -B -m scripts.reproduce verified --device cpu --threads 2
+~~~
+
+첫 명령은 저장한 가중치로 부모와 비교 정책을 평가합니다. 두 번째 명령은 보관 주문과 보완 주문으로 전 기간의 현금계정과 손익을 다시 계산합니다. 매일 후보를 처음부터 생성하는 전체 재실험은 [실행 안내](../README.md)의 `full` 절차를 따릅니다.
+
+## 결과를 읽는 기준
+
+- 2026년 12월 24일 시작한 기존 실험만 포함합니다. 실제 발행 조건과 발행일 시장을 사용한 위험중립 모의실험이며 상품당 1,000개 공통 외부 경로를 사용했습니다. 실거래 성과와 추가 평가 회차는 포함하지 않습니다.
+- 액면 100, 당일 종가 체결, 편도 3bp, 잔여 보유량 청산을 가정합니다. MSE는 할인 손익의 제곱평균, HE-CVaR99는 손실이 가장 큰 10경로의 평균입니다.
+- 최소분산 앵커와 무거래구간을 계약별로 학습합니다. 시드 5개의 구간 양끝을 각각 평균하고 보유량을 한 번 투영합니다. 교정 시 후보 생성과 독립 검사를 분리합니다.
+- 계약이 달라지면 입력·상환 일정과 초기 자본을 검토하고 해당 계약에 맞는 모델을 준비합니다. 검증된 계약 범위와 외부 가격 연동의 한계는 [상세 설명](../README.md)을 확인하세요.
+
+저장소에는 대표상품의 발행 시장 입력, 학습 가중치, 모의 원장이 포함됩니다. 공유 범위는 기관 사이의 기술이전 약정에 따릅니다.

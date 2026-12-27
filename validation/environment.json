@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "hanyang_commit": "564edf042384b164480bfe37f296ee6f0e11f084",
+  "python": "3.11.18",
+  "python_311_64bit": true,
+  "os": "Windows",
+  "requirements_sha256": "d33a8f0463fd45534d912d670ad55146f29766855c03ab256cbec6a8490ba778",
+  "source_pins_equal": true,
+  "packages": {
+    "numpy": {
+      "expected": "2.3.0",
+      "installed": "2.3.0",
+      "ok": true
+    },
+    "pandas": {
+      "expected": "2.3.0",
+      "installed": "2.3.0",
+      "ok": true
+    },
+    "scipy": {
+      "expected": "1.16.0",
+      "installed": "1.16.0",
+      "ok": true
+    },
+    "scikit-learn": {
+      "expected": "1.7.1",
+      "installed": "1.7.1",
+      "ok": true
+    },
+    "pyarrow": {
+      "expected": "20.0.0",
+      "installed": "20.0.0",
+      "ok": true
+    },
+    "pyyaml": {
+      "expected": "6.0.2",
+      "installed": "6.0.2",
+      "ok": true
+    },
+    "torch": {
+      "expected": "2.9.1+cu128",
+      "installed": "2.9.1+cu128",
+      "ok": true
+    },
+    "lightgbm": {
+      "expected": "4.6.0",
+      "installed": "4.6.0",
+      "ok": true
+    },
+    "xgboost": {
+      "expected": "3.2.0",
+      "installed": "3.2.0",
+      "ok": true
+    },
+    "matplotlib": {
+      "expected": "3.9.2",
+      "installed": "3.9.2",
+      "ok": true
+    },
+    "ipykernel": {
+      "expected": "6.29.5",
+      "installed": "6.29.5",
+      "ok": true
+    },
+    "nbconvert": {
+      "expected": "7.17.1",
+      "installed": "7.17.1",
+      "ok": true
+    },
+    "jupyter-core": {
+      "expected": "5.8.1",
+      "installed": "5.8.1",
+      "ok": true
+    }
+  },
+  "runtime": {
+    "torch": "2.9.1+cu128",
+    "cuda_build": "12.8",
+    "cuda_available": null,
+    "tensor_cpu": true
+  },
+  "windows_lock": {
+    "required": true,
+    "checked": true,
+    "count": 74,
+    "matches": true,
+    "mismatched": []
+  }
+}

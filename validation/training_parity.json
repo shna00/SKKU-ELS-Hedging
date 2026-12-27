@@ -1,0 +1,504 @@
+{
+  "torch_version": "2.9.1+cu128",
+  "numpy_version": "2.3.0",
+  "device": "cpu",
+  "issue_count": 8,
+  "models": 48,
+  "pairs_per_model": 4,
+  "scope": "Initialization, saved weights, path ledger, clipped gradient, one fresh Adam update",
+  "reference": {
+    "models.py": "05e548cfe4f49115c139fc50d4a096e55805661d35d0ebd4a0edc415a4671546",
+    "fast.py": "848dbb4ed192f574ccd1ab2819a808f9c08820604c3d33c9dbb7c7944491fe72",
+    "fit.py": "40ffa830ab08b3a21bedc5fd4d76b817f06c11a490ab677987351737fb322327",
+    "study.py": "36542e83a53b50e7987934c6f1ee3dbb062d3435c820d02152d7924bed94049b",
+    "legacy.py": "735c565a037f9829b77e82fc65f3027a30deb6437b2efd0000a6049ce4fb250e"
+  },
+  "delivery": {
+    "models.py": "8b12d739760e12603dab04b34a0129e759d6d3d138e75b2dd1ad763a5074487c",
+    "fast.py": "35862718b44da9bb00d8abbc492eff1d8e51d64155fcce328934b19dfff4fd9e",
+    "training.py": "54a710d5587c6f5ccad6099926655b6807b43be18b6a31a4be053d4d529382b9",
+    "legacy.py": "169aa6825aac29c8b779b1476ded3314c18be5e1abd0d34caf26abf27b3c0573"
+  },
+  "results": [
+    {
+      "job": "11690_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "11690_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "11690_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "11690_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "11690_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "11690_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "26900_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "26900_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "26900_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "26900_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "26900_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "26900_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7589_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7589_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7589_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7589_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7589_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7589_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27232_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27232_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27232_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27232_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27232_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27232_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "2599_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "2599_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "2599_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "2599_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "2599_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "2599_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "22879_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "22879_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "22879_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "22879_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "22879_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "22879_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7179_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7179_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7179_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7179_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7179_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "7179_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27969_anchor",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27969_r42",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27969_r43",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27969_r44",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27969_r45",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    },
+    {
+      "job": "27969_r46",
+      "paths": 8,
+      "maximum_absolute_error": {
+        "initialization": 0.0,
+        "ledger": 0.0,
+        "gradient": 0.0,
+        "adam_step": 0.0
+      }
+    }
+  ]
+}

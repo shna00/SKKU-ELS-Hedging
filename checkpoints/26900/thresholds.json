@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "job": "26900_ens",
+    "issue": "26900",
+    "kind": "ensemble",
+    "cap": 48,
+    "premium": 96.15210530575555,
+    "signature": "2ec352856795121844dc206ad4d0306120519b24af1ba4ca028e6fb9cbed2d2d",
+    "seed": null,
+    "lam": 2.603151862464183,
+    "fee": 0.0003,
+    "clock": "same-close"
+  },
+  "paths": 65536,
+  "parent_sha": "e16903b85f0b2b6524f758be41a808ae0f13f0d2cb1da2be82b4d0cca100ad75",
+  "streams": {
+    "u": "ens8-proposal-v1",
+    "gate_u": "ens8-gate-v1"
+  },
+  "members": {
+    "26900_anchor": "2b165531ffd4844ecfea53bed534acc4f06f6cc26e536136cfca407fdd5f7d82",
+    "26900_r42": "d438a7e63f83fa876b04690dc59ca6f82e4e76960776ef6d0cd2564d5ef2d8cf",
+    "26900_r43": "e48ffb16a47c2f41bb1e0fb8b03ccf1d7f4b211727a3ad888c9a0824e4ecc122",
+    "26900_r44": "1ecc94b99eb0cf5ed421e84496abbcd86d8aed57fa9e8cb19305f4d59c472d82",
+    "26900_r45": "59aafa36ed0ec59d9d81dbb33da541562c35f1b277c261e171b6403cbb7faa65",
+    "26900_r46": "0ea5e07c6b5618ffe8f8ea8308a2a79cff28c767c18ba22bd18f34399d97c61e"
+  },
+  "quantile": "inverted_cdf",
+  "level": 0.99,
+  "u": 3.402053906204472,
+  "u_sha": "77783c1cc7dc70e3f7e92e7edd51ce5567fcf918284ed77bb3587a5c9e95b7a3",
+  "gate_u": 3.5090609474624728,
+  "gate_u_sha": "3f93251453b09439c04eda7e791abd4d9914f095687bef11d1056d91170e2443"
+}

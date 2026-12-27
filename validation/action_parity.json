@@ -1,0 +1,460 @@
+{
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.9.1+cu128",
+    "device": "cpu"
+  },
+  "scope": "conditional decisions and first 16 conditional samples",
+  "atol": 1e-08,
+  "rtol": 1e-08,
+  "issues": {
+    "11690": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "parent"
+        ],
+        "checked": [
+          0
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 769,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "proposal",
+          "proposal"
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ],
+    "26900": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "parent"
+        ],
+        "checked": [
+          0
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 769,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "parent",
+          "proposal"
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ],
+    "7589": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "parent"
+        ],
+        "checked": [],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 770,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "proposal",
+          "proposal"
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ],
+    "27232": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "parent"
+        ],
+        "checked": [
+          0
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 768,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "parent",
+          "proposal"
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ],
+    "2599": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "parent"
+        ],
+        "checked": [
+          0
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 774,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "proposal",
+          "proposal"
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ],
+    "22879": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "parent"
+        ],
+        "checked": [
+          0
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 775,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "proposal",
+          "proposal"
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ],
+    "7179": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "parent"
+        ],
+        "checked": [
+          0
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 770,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "proposal",
+          "proposal"
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ],
+    "27969": [
+      {
+        "day": 0,
+        "inner": 64,
+        "outer": 1,
+        "labels": [
+          "proposal"
+        ],
+        "checked": [
+          0
+        ],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "guard_mean": 0.0,
+          "guard_upper": 0.0,
+          "guard_delta_mse": 0.0,
+          "guard_delta_tail": 0.0,
+          "guard_accepted": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      },
+      {
+        "day": 773,
+        "inner": 8192,
+        "outer": 3,
+        "labels": [
+          "hold",
+          "parent",
+          "parent"
+        ],
+        "checked": [],
+        "max_abs_diff": {
+          "selected": 0.0,
+          "parent": 0.0,
+          "finalist": 0.0,
+          "candidates": 0.0,
+          "terminal_pnl": 0.0,
+          "cash_derivative": 0.0,
+          "asset_derivative": 0.0,
+          "funded_derivative": 0.0
+        }
+      }
+    ]
+  },
+  "reference_environment": {
+    "python": "3.12.10",
+    "torch": "2.9.1+cu130",
+    "device": "cpu"
+  },
+  "reference_sha256": "84ed059908d99f818090cfb43c1ee0a26143bd72e71081c58a193993eb524319",
+  "passed": true
+}

@@ -1,0 +1,23 @@
+# 1스타 노KI · 교육용 단기 계약 (거래일은 월~금, 평일 휴장은 예제에서 생략)
+# 내부 모든 금액은 액면 100 기준이다. 원화 총액 환산은 notional / 100을 곱한다.
+product:
+  name: DEMO-1
+  issue_date: '2026-01-05'
+  currency: KRW
+  notional: 10000
+  reference_prices: [100]
+  ki_barrier: null
+  schedule:
+    - {date: '2026-01-09', payment_date: '2026-01-13', barrier: 1.0, amount: 100.10}
+    - {date: '2026-01-16', payment_date: '2026-01-20', barrier: 0.96, amount: 100.20}
+
+market:
+  assets: [A]
+  issue_closes: [100]
+  sigma: [0.22]
+  q: [0.015]
+  corr: [[1.0]]
+  zero_curve: {tenors: [0.25, 1], rates: [0.03, 0.032]}
+
+trading: {proportional_cost_bps: 3, position_limit: 48}
+training: {lambda: 1.15}

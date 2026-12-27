@@ -1,0 +1,24 @@
+# 2스타 KI · 교육용 단기 계약. 녹인은 자산별 유효 종가가 기준가의 92% 미만일 때.
+# 회차별 amount는 액면 100당 확정 지급액이며 정상상환 시 별도 쿠폰을 더하지 않는다.
+product:
+  name: DEMO-2
+  issue_date: '2026-01-05'
+  currency: KRW
+  notional: 10000
+  reference_prices: [200, 250]
+  ki_barrier: 0.92
+  ki_comparison: strict_below
+  schedule:
+    - {date: '2026-01-09', payment_date: '2026-01-13', barrier: 1.00, amount: 100.10}
+    - {date: '2026-01-16', payment_date: '2026-01-20', barrier: 0.98, amount: 100.20}
+
+market:
+  assets: [A, B]
+  issue_closes: [200, 250]
+  sigma: [0.22, 0.30]
+  q: [0.015, 0.020]
+  corr: [[1.0, 0.45], [0.45, 1.0]]
+  zero_curve: {tenors: [0.25, 1], rates: [0.03, 0.032]}
+
+trading: {proportional_cost_bps: [3, 3], position_limit: [48, 48]}
+training: {lambda: 1.15}

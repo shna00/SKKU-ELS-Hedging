@@ -1,0 +1,82 @@
+{
+  "11690": {
+    "premium": 100.82012679726184,
+    "se": 0.023449471874957818,
+    "source_sha": "f2b415f03ebf6ce6d33814ed0e92e1576506f29f1db18ef92c5021ae0532e1a0",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 1.4210854715202004e-14
+  },
+  "26900": {
+    "premium": 96.15210530575555,
+    "se": 0.03503690319961436,
+    "source_sha": "f92ac4eb971b4583b44b82e9377e06d71be92bd01d44e49ac52c15abfbbdde5b",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 2.1316282072803006e-14
+  },
+  "7589": {
+    "premium": 98.97559346846421,
+    "se": 0.027635721901770126,
+    "source_sha": "58efc36c9411f00517c7cacf5aa3317b28d42fb2052d5afa89c07b72a31367a1",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 2.842170943040401e-14
+  },
+  "27232": {
+    "premium": 98.8680129124819,
+    "se": 0.022869521361064377,
+    "source_sha": "4e5b24169317703d7e0957fee681a154748487b312559d6af1c68c03a54419c4",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 2.1316282072803006e-14
+  },
+  "2599": {
+    "premium": 99.80779405715555,
+    "se": 0.0302007744428071,
+    "source_sha": "9735230c849ae06595641a0458d482800858bcc3787170436db5841a34165538",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 2.842170943040401e-14
+  },
+  "22879": {
+    "premium": 99.80509647918491,
+    "se": 0.020283631131257678,
+    "source_sha": "46a3261a27dd34d4d4b286803cb92f15521665eab198db33ca8b1609133ccfb9",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 1.4210854715202004e-14
+  },
+  "7179": {
+    "premium": 98.5697871398281,
+    "se": 0.031214884770093425,
+    "source_sha": "457b4ffd006535e68ebc956b708d00839c286ac5f0f38b6e19d7996fb6dda84d",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 2.842170943040401e-14
+  },
+  "27969": {
+    "premium": 100.29747898447101,
+    "se": 0.013705626574572714,
+    "source_sha": "154ef647782d05f2a735c6cb671da713330db396aefbfeafaf8dc60625446d6c",
+    "paths": 262144,
+    "pairs": 131072,
+    "stream": "ens8-price-v1",
+    "seed": 846318177129549998,
+    "max_abs_decomposition": 1.4210854715202004e-14
+  }
+}

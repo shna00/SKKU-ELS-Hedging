@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "job": "7589_anchor",
+    "issue": "7589",
+    "kind": "anchor",
+    "cap": null,
+    "premium": 98.97559346846421,
+    "signature": "2ec352856795121844dc206ad4d0306120519b24af1ba4ca028e6fb9cbed2d2d",
+    "seed": 42,
+    "lam": 0.0,
+    "fee": 0.0,
+    "clock": "same-close"
+  },
+  "best_step": 10000,
+  "attempts": 10000,
+  "completed": 10000,
+  "reason": "budget",
+  "best_score": 2.566977037864623,
+  "u": null,
+  "lineage_steps": 10000,
+  "seconds": 3433.752847928554,
+  "recoveries": 0,
+  "rollbacks": 0,
+  "paths_per_update": 8192,
+  "validation_metrics": {
+    "paths": 65536,
+    "rho": 36.3185897451313,
+    "mean": 0.005098212238350545,
+    "std": 1.6021829531170328,
+    "mse": 2.566977037864623,
+    "he_cvar95": 3.3238748646365828,
+    "he_cvar99": 7.275136190708052,
+    "avg_fees": 0.0,
+    "turnover": 864.6348678059123,
+    "max_holding": 32.48121643066406,
+    "objective": 2.566977037864623
+  },
+  "parent_sha": "4f3b5506fed9a9d600d429469f2a04bb81663cae80bb991b723426caf866ede2"
+}

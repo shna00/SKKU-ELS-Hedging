@@ -1,0 +1,14 @@
+# 별도의 conda 환경을 만든다. 이 파일과 requirements.txt가 있는 배포 폴더에서 실행한다.
+# conda env create --file environment.yml
+name: skku-els311
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --index-url https://pypi.org/simple
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.9.1+cu128
+      - -r requirements.txt

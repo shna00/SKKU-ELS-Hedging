@@ -1,0 +1,106 @@
+{
+  "11690": {
+    "decision": "parent",
+    "holdings": [
+      -0.028748075515148082,
+      0.041192368116635694,
+      0.004972127047091418
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 1.295631277958842e-08,
+    "passed": true
+  },
+  "26900": {
+    "decision": "parent",
+    "holdings": [
+      0.10661528254159741,
+      0.2682895119595092,
+      0.020366752700416386
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 2.464471295093862e-08,
+    "passed": true
+  },
+  "7589": {
+    "decision": "parent",
+    "holdings": [
+      -0.0019125748090776428,
+      0.16414388181577058,
+      -0.007556071544957474
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 2.1353720707677562e-08,
+    "passed": true
+  },
+  "27232": {
+    "decision": "parent",
+    "holdings": [
+      0.02254480831267946,
+      0.10495620837186131,
+      0.054386074485731434
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 2.980332440213895e-08,
+    "passed": true
+  },
+  "2599": {
+    "decision": "parent",
+    "holdings": [
+      0.009375286675632657,
+      0.13229351633573763,
+      0.0
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 2.1784673885985595e-08,
+    "passed": true
+  },
+  "22879": {
+    "decision": "parent",
+    "holdings": [
+      0.054758910066192115,
+      0.02661459925742117,
+      0.022175620040500756
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 1.1923194417895466e-08,
+    "passed": true
+  },
+  "7179": {
+    "decision": "parent",
+    "holdings": [
+      0.060145214734491574,
+      0.13830732918423266,
+      0.010963414686755178
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 1.9212074542362956e-08,
+    "passed": true
+  },
+  "27969": {
+    "decision": "parent",
+    "holdings": [
+      0.018233819971723363,
+      0.003182823352502632,
+      0.00405857514421219
+    ],
+    "inner": 8192,
+    "source_error": 0.0,
+    "same_label": true,
+    "first_block_error": 2.7788706234536942e-08,
+    "passed": true
+  }
+}

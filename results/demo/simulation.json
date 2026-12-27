@@ -1,0 +1,20 @@
+{
+  "version": "transfer-1",
+  "market": "01756aa970450dcdcfee2e91b450f28bebe484632be01da9869139b1dc11f5fa",
+  "model": "726d2f3f85a372792e90b8158d7c6745c49568139bd83ad339b012435138f388",
+  "premium": 99.19747557737287,
+  "u": 0.9009294589187817,
+  "gate": 0.8994494898684451,
+  "seed": 42,
+  "stream": "lesson",
+  "paths": 16,
+  "outer_batch": 16,
+  "inner_paths": 64,
+  "q": 8,
+  "chunk": 64,
+  "strategies": [
+    "none",
+    "ens",
+    "weighted"
+  ]
+}

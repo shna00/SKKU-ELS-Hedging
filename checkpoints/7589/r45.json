@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "job": "7589_r45",
+    "issue": "7589",
+    "kind": "res",
+    "cap": 48,
+    "premium": 98.97559346846421,
+    "signature": "2ec352856795121844dc206ad4d0306120519b24af1ba4ca028e6fb9cbed2d2d",
+    "seed": 45,
+    "lam": 2.603151862464183,
+    "fee": 0.0003,
+    "clock": "same-close"
+  },
+  "best_step": 4250,
+  "attempts": 5750,
+  "completed": 4250,
+  "reason": "early_stop",
+  "best_score": 13.412507445281719,
+  "u": 1.8807561879144614,
+  "lineage_steps": 4250,
+  "seconds": 2963.785892355256,
+  "recoveries": 0,
+  "rollbacks": 0,
+  "paths_per_update": 8192,
+  "validation_metrics": {
+    "paths": 65536,
+    "rho": 20.303975413069576,
+    "mean": -0.19321914649547847,
+    "std": 2.3786931516155057,
+    "mse": 5.69542841112292,
+    "he_cvar95": 1.9264977017316138,
+    "he_cvar99": 2.9645135750373375,
+    "avg_fees": 0.20358997122006733,
+    "turnover": 690.1652687914418,
+    "max_holding": 42.77113134988445,
+    "objective": 13.412507445281719
+  },
+  "parent_sha": "64a5453f26b5a4c3adef5a9491d7fd5d5dd8d57ebc82f279984febd073d1e38c"
+}

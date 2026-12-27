@@ -1,0 +1,123 @@
+{
+  "identity": {
+    "job": "27232_none",
+    "issue": "27232",
+    "kind": "none",
+    "cap": null,
+    "premium": 98.8680129124819,
+    "signature": "2ec352856795121844dc206ad4d0306120519b24af1ba4ca028e6fb9cbed2d2d",
+    "seed": null,
+    "lam": 2.603151862464183,
+    "fee": 0.0003,
+    "clock": "same-close"
+  },
+  "parent_sha": null,
+  "gamma": 1.0523815815174482,
+  "metrics": {
+    "paths": 1000,
+    "rho": 5.509685427060759,
+    "mean": 0.09619916175982905,
+    "std": 12.166684685516024,
+    "mse": 147.88944229925664,
+    "he_cvar95": 8.191324438726264,
+    "he_cvar99": 8.402781305411466,
+    "avg_fees": 0.0,
+    "turnover": 0.0,
+    "max_holding": 0.0,
+    "joint": 21.489007354976923,
+    "objective": 169.7631581043177
+  },
+  "stream": "final",
+  "shock_stream": "ens8-final-v1",
+  "rows": 8192,
+  "event_sha": "a092a0522cce9692a8c9c494f848e76781ae4443413663f1748328fc350d5cd3",
+  "diagnostics": {
+    "holding_limit": 0,
+    "near_cap_rate": null,
+    "saturation_rate": null,
+    "holding_quantiles": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p999": 0.0,
+      "max": 0.0
+    },
+    "events": [
+      {
+        "kind": "regular",
+        "date": "2019-10-22",
+        "n": 606,
+        "rate": 0.606,
+        "mse": 5.5283152718795,
+        "mse_share": 0.0226531319793598
+      },
+      {
+        "kind": "lizard",
+        "date": "2019-10-22",
+        "n": 107,
+        "rate": 0.107,
+        "mse": 5.5283152718795,
+        "mse_share": 0.003999810431999173
+      },
+      {
+        "kind": "regular",
+        "date": "2020-04-22",
+        "n": 33,
+        "rate": 0.033,
+        "mse": 12.712994131764704,
+        "mse_share": 0.002836773199126088
+      },
+      {
+        "kind": "lizard",
+        "date": "2020-04-22",
+        "n": 109,
+        "rate": 0.109,
+        "mse": 12.7129941317647,
+        "mse_share": 0.00936994783953768
+      },
+      {
+        "kind": "regular",
+        "date": "2020-10-21",
+        "n": 22,
+        "rate": 0.022,
+        "mse": 23.13544155152549,
+        "mse_share": 0.0034416230544952096
+      },
+      {
+        "kind": "regular",
+        "date": "2021-04-21",
+        "n": 10,
+        "rate": 0.01,
+        "mse": 36.32044849760506,
+        "mse_share": 0.002455918957629852
+      },
+      {
+        "kind": "regular",
+        "date": "2021-10-20",
+        "n": 11,
+        "rate": 0.011,
+        "mse": 52.244286635903876,
+        "mse_share": 0.0038859241340031153
+      },
+      {
+        "kind": "maturity_normal",
+        "date": "2022-04-20",
+        "n": 41,
+        "rate": 0.041,
+        "mse": 70.60673366657242,
+        "mse_share": 0.019574595963866313
+      },
+      {
+        "kind": "maturity_loss",
+        "date": "2022-04-20",
+        "n": 61,
+        "rate": 0.061,
+        "mse": 2259.0288673977375,
+        "mse_share": 0.931782274439983
+      }
+    ]
+  },
+  "reused_paths": 0,
+  "elapsed_seconds": 0.4189136493951082,
+  "ledger_sha": "82054bbc604c89ffd0e62da39a2ce1b66a01864d0d4df943f618afc4ebda85b5"
+}

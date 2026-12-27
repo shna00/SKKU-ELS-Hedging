@@ -1,0 +1,39 @@
+# 4스타 리자드 노KI · 예약한 전망이 있는 확장 예제. 실제 발행 이력은 아니다.
+# 전망은 1월 5일에 작성되었으므로 1월 9일 시점부터 변동성 가정을 바꿀 수 있다.
+product:
+  name: DEMO-4
+  issue_date: '2026-01-05'
+  currency: KRW
+  notional: 10000
+  reference_prices: [100, 130, 95, 160]
+  ki_barrier: null
+  schedule:
+    - date: '2026-01-09'
+      payment_date: '2026-01-13'
+      barrier: 1.00
+      amount: 100.10
+      lizard_barrier: 0.96
+      lizard_amount: 100.05
+    - {date: '2026-01-16', payment_date: '2026-01-20', barrier: 0.96, amount: 100.20}
+
+market:
+  assets: [A, B, C, D]
+  issue_closes: [100, 130, 95, 160]
+  sigma: [0.22, 0.30, 0.25, 0.20]
+  q: [0.015, 0.020, 0.011, 0.015]
+  corr:
+    - [1.0, 0.45, 0.31, 0.38]
+    - [0.45, 1.0, 0.34, 0.46]
+    - [0.31, 0.34, 1.0, 0.42]
+    - [0.38, 0.46, 0.42, 1.0]
+  zero_curve: {tenors: [0.25, 1], rates: [0.03, 0.032]}
+
+forecast:
+  - as_of: '2026-01-05'
+    from_date: '2026-01-09'
+    sigma: [0.24, 0.32, 0.28, 0.22]
+
+trading:
+  proportional_cost_bps: [3, 5, 2, 4]
+  position_limit: [48, 32, 24, 48]
+training: {lambda: 1.15}

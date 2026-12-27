@@ -1,0 +1,46 @@
+test_1_2_4_assets (test_correction.TestCorrection.test_1_2_4_assets) ... ok
+test_closeout_and_chunk_sizes (test_correction.TestCorrection.test_closeout_and_chunk_sizes) ... ok
+test_independent_check (test_correction.TestCorrection.test_independent_check) ... ok
+test_observation_date_and_forecast (test_correction.TestCorrection.test_observation_date_and_forecast) ... ok
+test_position_limits_and_invalid_settings (test_correction.TestCorrection.test_position_limits_and_invalid_settings) ... ok
+test_variable_lizard_and_non_trading_days (test_correction.TestCorrection.test_variable_lizard_and_non_trading_days) ... ok
+test_holiday_and_knock_in (test_hedging.DailyHedging.test_holiday_and_knock_in) ... ok
+test_live_quantities_partial_fill_and_cash (test_hedging.DailyHedging.test_live_quantities_partial_fill_and_cash) ... ok
+test_load_trained_then_correct_and_resume (test_hedging.DailyHedging.test_load_trained_then_correct_and_resume) ... ok
+test_online_ledger_matches_rollout (test_hedging.DailyHedging.test_online_ledger_matches_rollout) ... ok
+test_out_of_sequence_and_invalid_inputs (test_hedging.DailyHedging.test_out_of_sequence_and_invalid_inputs) ... ok
+test_ready_made_parent_representative (test_hedging.DailyHedging.test_ready_made_parent_representative) ... ok
+test_redemption_closes_inventory_and_pays_once (test_hedging.DailyHedging.test_redemption_closes_inventory_and_pays_once) ... ok
+test_resume_and_market_update (test_hedging.DailyHedging.test_resume_and_market_update) ... ok
+test_custom_coupons_and_ratios (test_market.MarketTests.test_custom_coupons_and_ratios) ... ok
+test_forecast_and_refresh (test_market.MarketTests.test_forecast_and_refresh) ... ok
+test_input_validation (test_market.MarketTests.test_input_validation) ... ok
+test_knock_in_inequality_and_closed_asset (test_market.MarketTests.test_knock_in_inequality_and_closed_asset) ... ok
+test_ledger_and_leg_identity (test_market.MarketTests.test_ledger_and_leg_identity) ... ok
+test_liquidation_and_dates (test_market.MarketTests.test_liquidation_and_dates) ... ok
+test_lizard_priority_expiry_and_multiple_flags (test_market.MarketTests.test_lizard_priority_expiry_and_multiple_flags) ... ok
+test_par_swap_curve (test_market.MarketTests.test_par_swap_curve) ... ok
+test_sba_calibration_guard (test_market.MarketTests.test_sba_calibration_guard) ... ok
+test_all_24_reference_scores (test_report.Reports.test_all_24_reference_scores) ... ok
+test_independent_html_and_csv (test_report.Reports.test_independent_html_and_csv) ... ok
+test_reject_unmatched_or_missing_paths (test_report.Reports.test_reject_unmatched_or_missing_paths) ... ok
+test_calendar_and_many_lizards (test_training.Training.test_calendar_and_many_lizards) ... ok
+test_early_stop_separates_records_and_material_progress (test_training.Training.test_early_stop_separates_records_and_material_progress) ... ok
+test_noninteger_limit_is_strict (test_training.Training.test_noninteger_limit_is_strict) ... ok
+test_reject_invalid_training_inputs (test_training.Training.test_reject_invalid_training_inputs) ... ok
+test_resume_and_change_detection (test_training.Training.test_resume_and_change_detection)
+첫 잔차망의 중간에서 계획적으로 중단한 뒤 처음부터 끝낸 결과와 대조한다. ... ok
+test_sequential_vs_parallel_vjp (test_training.Training.test_sequential_vs_parallel_vjp)
+상관·자산별 수수료·변동성 전망까지 포함한 4스타 원장으로 확인한다. ... ok
+test_ties_retain_inventory_gradient (test_training.Training.test_ties_retain_inventory_gradient) ... ok
+test_variable_dimensions_and_pairing (test_training.Training.test_variable_dimensions_and_pairing) ... ok
+test_empty_strategy (test_workflow.TestWorkflow.test_empty_strategy) ... ok
+test_evaluation_resume (test_workflow.TestWorkflow.test_evaluation_resume) ... ok
+test_exported_contracts (test_workflow.TestWorkflow.test_exported_contracts) ... ok
+test_physical_forecast_removed_for_price (test_workflow.TestWorkflow.test_physical_forecast_removed_for_price) ... ok
+test_provider (test_workflow.TestWorkflow.test_provider) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 10.324s
+
+OK
