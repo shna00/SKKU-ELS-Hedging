@@ -37,10 +37,13 @@ test_variable_dimensions_and_pairing (test_training.Training.test_variable_dimen
 test_empty_strategy (test_workflow.TestWorkflow.test_empty_strategy) ... ok
 test_evaluation_resume (test_workflow.TestWorkflow.test_evaluation_resume) ... ok
 test_exported_contracts (test_workflow.TestWorkflow.test_exported_contracts) ... ok
+test_invalid_external_quote (test_workflow.TestWorkflow.test_invalid_external_quote) ... ok
 test_physical_forecast_removed_for_price (test_workflow.TestWorkflow.test_physical_forecast_removed_for_price) ... ok
 test_provider (test_workflow.TestWorkflow.test_provider) ... ok
+test_quote_provider_cannot_change_reference (test_workflow.TestWorkflow.test_quote_provider_cannot_change_reference) ... ok
+test_quote_request_normalization (test_workflow.TestWorkflow.test_quote_request_normalization) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 10.324s
+Ran 42 tests in 12.427s
 
 OK

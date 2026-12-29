@@ -1,4 +1,5 @@
 """가격팀과 주고받는 단위, 별도 실험과 재실행에 대한 경계 조건."""
+from copy import deepcopy
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,6 +58,55 @@ class TestWorkflow(unittest.TestCase):
         self.raw['training']['lamda']=2
         with self.assertRaises(ValueError):
             config.load(self.raw)
+
+    def test_quote_request_normalization(self):
+        for change in (None, [.50, -.50]):
+            for at_issue in (True, False):
+                raw = deepcopy(self.raw)
+                if at_issue:
+                    raw['market']['mu'] = change
+                else:
+                    raw['forecast'] = [dict(as_of='2026-01-05', from_date='2026-01-08',
+                                            mu=change, sigma=[.25, .32])]
+                m, c = config.load(raw)
+                saved = deepcopy(m.snapshot)
+                req = pricing.request(m, c)
+                self.assertTrue(all('mu' not in r for r in req['market']['forecast']))
+                self.assertEqual(req, pricing.request(*config.risk_neutral(m, c)))
+                if not at_issue:
+                    self.assertEqual(req['market']['forecast'][0]['sigma'], [.25, .32])
+                reply = dict(request_id=req['request_id'], model_version='sample-1',
+                             price=991.2, face=1000, terms_verified=True, payment_dates_verified=True)
+                result = pricing.price(m, c, method='hanyang_deeponet', provider=lambda _: reply)
+                self.assertAlmostEqual(result['premium'], 99.12)
+                self.assertEqual(m.snapshot, saved)
+
+    def test_invalid_external_quote(self):
+        m,c=config.load(self.raw)
+        base = dict(request_id=pricing.request(m,c)['request_id'], model_version='sample-1',
+                    price=991.2, face=1000, terms_verified=True, payment_dates_verified=True)
+        def quote(**changes):
+            return pricing.price(m,c,method='hanyang_deeponet',provider=lambda _: dict(base,**changes))
+        for diff in (dict(face=True),dict(price=True),dict(price=None),dict(price=10**500),
+                     dict(price=1e308,face=1e-200),dict(price=1e-280,face=1e308),
+                     dict(model_version='   '),dict(model_version=True)):
+            with self.assertRaises(ValueError):
+                quote(**diff)
+        self.assertEqual(quote(price=1e308,face=1e308)['premium'],100.)
+        with self.assertRaises(ValueError):
+            pricing.price(m,c,method='manual',initial_premium=True)
+
+    def test_quote_provider_cannot_change_reference(self):
+        m,c=config.load(self.raw)
+        before=pricing.request(m,c)
+        def bad_provider(req):
+            req['terms'].clear()
+            req['request_id']='edited'
+            return dict(request_id=req['request_id'], price=991.2,face=1000,model_version='changed',
+                        terms_verified=True,payment_dates_verified=True)
+        with self.assertRaises(ValueError):
+            pricing.price(m,c,method='hanyang_deeponet',provider=bad_provider)
+        self.assertEqual(pricing.request(m,c),before)
 
     def test_empty_strategy(self):
         desk=Hedger(*reference.load('11690',arm='none'),strategy="none")

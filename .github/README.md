@@ -1,8 +1,12 @@
 # SKKU ELS Hedging
 
-**기술이전 기준판 v1.0.0** · 3년물 ELS 8종 · 계약별 5시드 Residual DH와 Weighted BGDH
+**기술이전 수정판 v1.0.1** · 3년물 ELS 8종 · 계약별 5시드 Residual DH와 Weighted BGDH
 
 발행 조건과 시장 입력을 받아 세 자산의 목표 보유량을 정하고, 거래비용·상환·청산을 반영한 손익을 계산합니다. 교육용 계약과 기존 결과를 함께 제공합니다. 주문을 증권사로 전송하지 않습니다.
+
+**[공식 ZIP과 설치 순서](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.1)** · [기술이전 안내서 및 추가 평가 PDF·CSV](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.0) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
+
+기준판과 같은 동결 모델 및 원장을 사용합니다. v1.0.1에서 외부 견적 확인, 체크포인트 표시와 교정 실습을 보완했습니다. 12월 29일 추가 자료의 누적 2,000경로와 코드에 저장한 기준 1,000경로를 구분해 주세요.
 
 ## 처음 방문하셨다면
 
@@ -17,7 +21,7 @@
 
 ### 1. 배포 파일 검사
 
-공식 ZIP과 같은 이름의 `.sha256` 파일을 내려받습니다. PowerShell에서 `Get-FileHash .\SKKU-ELS-Hedging-Transfer.zip -Algorithm SHA256`을 실행하고 두 값이 같은지 확인합니다. 배포본과 Git 체크아웃에는 동일한 연구 파일 473개가 포함됩니다. Git 전용 안내와 설정은 공식 ZIP에서 제외했습니다.
+공식 ZIP과 같은 이름의 `.sha256` 파일을 내려받습니다. PowerShell에서 `Get-FileHash .\SKKU-ELS-Hedging-Transfer.zip -Algorithm SHA256`을 실행하고 두 값이 같은지 확인합니다. 배포본과 Git 체크아웃에는 동일한 파일 474개(MANIFEST.json 포함)가 포함됩니다. Git 전용 안내와 설정은 공식 ZIP에서 제외했습니다.
 
 압축을 푼 폴더 또는 복제한 저장소에서 `MANIFEST.json`이 보이는 위치로 이동하세요. Python 3.11 표준 라이브러리만으로 보관된 파일과 기록을 검사할 수 있습니다.
 
@@ -32,12 +36,28 @@ py -3.11 -B scripts/check_delivery.py
 ~~~powershell
 python -B scripts/check_env.py
 python -B -m unittest discover -s tests -q
-python -B -m els demo examples/two_star.yaml --model runs/first-model --output runs/first-eval
+python -B -m els demo examples/two_star.yaml --model runs/demo-model --output runs/demo-test
 ~~~
 
-`runs/first-eval/index.html`에서 단기 실습의 손익을 확인합니다. 예제는 2회 갱신과 16개 평가 경로로 동작을 확인합니다.
+`runs/demo-test/index.html`에서 단기 실습의 손익을 확인합니다. 예제는 2회 갱신과 16개 평가 경로로 동작을 확인합니다.
 
-### 3. 대표상품 재현
+이어서 [일별 주문과 체결 기록](../docs/OPERATIONS.md)을 실행할 수 있습니다. 공식 환경 검사는 PyTorch 2.9.1+cu128 설치를 확인합니다. 이 빌드로 GPU가 없는 PC에서도 CPU 실습을 할 수 있습니다.
+
+### 3. 이미 학습한 대표상품의 발행일 주문 조회
+
+프로젝트 폴더에서 다음 Python 코드를 실행하세요. 주문서는 저장되지 않으며 증권사 전송도 없습니다.
+
+~~~python
+from els.hedging import Hedger
+
+desk = Hedger.representative("11690", strategy="ens")
+order = desk.recommend(desk.next_date, list(desk.m.issue_closes))
+print(order["action"], order["target"])
+~~~
+
+첫 주문의 목표 수량은 약 −0.028748, 0.041192, 0.004972입니다. `strategy="weighted"`는 내부 경로를 사용해 후보를 검사하므로 계산 시간이 더 필요합니다. 예제에서는 [07 체크포인트 확인](../notebooks/07_residual_training.ipynb)과 [09 교정 승인·기각 비교](../notebooks/09_weighted_bgdh.ipynb)도 제공합니다.
+
+### 4. 대표상품 재현
 
 ~~~powershell
 python -B -m scripts.reproduce parents --device cpu --threads 2

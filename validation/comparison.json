@@ -12,11 +12,11 @@
  "baselines": {
   "els8_ensemble_20261224": {
    "counts": {
-    "spans": 621,
+    "spans": 625,
     "source_lines": 4842,
-    "delivery_lines": 6137,
+    "delivery_lines": 6210,
     "source_only": 16,
-    "matching_text": 1510,
+    "matching_text": 1512,
     "changed": 21,
     "same": 1,
     "delivery_only": 22,
@@ -3335,8 +3335,8 @@
      },
      "delivery": {
       "name": "els/pricing.py",
-      "lines": 72,
-      "sha256": "fa480cc97192f4669ad43adc8d8005e9ec73f2c67bfd1b8d057923f9dbbecafc"
+      "lines": 95,
+      "sha256": "76f89e0369693d13704bcbb8ace9f3cc675fa20e12e124b34619ed9a3c715516"
      },
      "status": "changed",
      "role": "발행 시 위험중립 할인 평가. 연구 당시 가격은 별도 보존",
@@ -3346,16 +3346,16 @@
        0,
        8,
        0,
-       1,
+       2,
        "505bb3ac225e220dd5d0f7e7df4c34392f454fedded27eff9efadd2d0296404d",
-       "de47c5fbd337fe456f90ccae2ffd9e5bdaa3a053f24f91fc99c463d6b74b7523"
+       "1e951e2b1eb4ccb6ec468cb0e822dba06da2d1467062794598a1d71a33f7d032"
       ],
       [
        "equal",
        8,
        10,
-       1,
-       3,
+       2,
+       4,
        "369c7d1362fe3833b004fe96dbb674373964dc82d24400c60f575c6eb7d276d1",
        "20057bd91eaae6118cfd5aac0d0ee6e61588bb04354954c7468b977d13dbe89c"
       ],
@@ -3363,8 +3363,8 @@
        "replace",
        10,
        13,
-       3,
        4,
+       5,
        "8ca4e2a87ba83a180ccb6366b01484b28a40c96f1b9063fbfbd5030e13583c1d",
        "47d63cf879654d9b6f77efe8998f83f84656e253a7e65d3a91a2bdd71b75cf12"
       ],
@@ -3372,8 +3372,8 @@
        "equal",
        13,
        16,
-       4,
-       7,
+       5,
+       8,
        "8fa6881e905abf900d280cb243bc095d78ad0c17e8fb3c5a6b648e5a63a3578d",
        "56b9c0c8b9f4479ed35b6cf988bdc4ccd83c8a345846c7ab35c67abedbf81114"
       ],
@@ -3381,8 +3381,8 @@
        "replace",
        16,
        21,
-       7,
-       9,
+       8,
+       10,
        "d91209bfcc2275ea8d84404c37f2ba26de2d0fbdd572d1ebbd08c216b300304b",
        "e5a4f781a91f9272ea4ca48e67698ce4f0cfae9130f910966385b339863ed744"
       ],
@@ -3390,8 +3390,8 @@
        "equal",
        21,
        22,
-       9,
        10,
+       11,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -3399,8 +3399,8 @@
        "delete",
        22,
        26,
-       10,
-       10,
+       11,
+       11,
        "fc5af02ed017116c84197191923001b4ad78e6d13a031c856382053ff8f0bf5e",
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       ],
@@ -3408,8 +3408,8 @@
        "equal",
        26,
        27,
-       10,
        11,
+       12,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -3417,17 +3417,17 @@
        "replace",
        27,
        29,
-       11,
-       18,
+       12,
+       23,
        "c559e4ebca7cdbb8f19444d9753daf08953575c89aa557529edace0b23ca2752",
-       "d2552286691a915cff4c133ccde08006e8e020febedd3b90f9da4f5463e86625"
+       "70669d66f96556620168c50bfdc6f25596ccb6f1887a4de6de0b711eb78ef1c0"
       ],
       [
        "equal",
        29,
        30,
-       18,
-       19,
+       23,
+       24,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -3435,8 +3435,8 @@
        "delete",
        30,
        34,
-       19,
-       19,
+       24,
+       24,
        "1b0a5d19cca301dce70fae2ece6b4a5aae1b1472954bb11eb449d2b5bf08d6e9",
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       ],
@@ -3444,8 +3444,8 @@
        "equal",
        34,
        35,
-       19,
-       20,
+       24,
+       25,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -3453,28 +3453,64 @@
        "replace",
        35,
        83,
-       20,
-       23,
+       25,
+       36,
        "acbe76216c638d685dd504b84440c9ef382c87016caea156486408b0710c6430",
-       "5bcd60e4ab996836b83e1103b22d818b77ab5b7053f06e2ca9812fc1bf4e06e5"
+       "f92968f24679f703afcdc2e79417a5fc3966f7d00b831a7cd1103a8646fd6701"
       ],
       [
        "equal",
        83,
        84,
-       23,
-       24,
+       36,
+       37,
+       "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+       "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      ],
+      [
+       "delete",
+       84,
+       93,
+       37,
+       37,
+       "cfdca0df5d8c7e516c68ecf31a526a4bc4e7273e1a85e61c0629d176a71aa994",
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+       "equal",
+       93,
+       94,
+       37,
+       38,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
       [
        "replace",
-       84,
+       94,
+       114,
+       38,
+       41,
+       "3886d647ff540a31504e3f0312fffb971715425a10f7ca277458c9aa6fb44ae3",
+       "5bcd60e4ab996836b83e1103b22d818b77ab5b7053f06e2ca9812fc1bf4e06e5"
+      ],
+      [
+       "equal",
+       114,
+       115,
+       41,
+       42,
+       "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+       "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      ],
+      [
+       "replace",
+       115,
        143,
-       24,
-       72,
-       "6d521cb9d829ab3e324edeaf48174240d4f4460254784cac96376f1e9dbd0036",
-       "ca8d30efacf4af4dcaae1bbf133e19c919545c829cee273c091dbec546658085"
+       42,
+       95,
+       "35d6d884d430b40e639ea7256ae9d41898351cba2f91c8e8dfd09522f0be3477",
+       "63f13179379f664656b68c012b91a278db83d286f2696280e0cd81b970811cd0"
       ]
      ]
     },
@@ -5985,7 +6021,7 @@
      "delivery": {
       "name": "els/__main__.py",
       "lines": 120,
-      "sha256": "749901d7293f4bae5b7bd8990bb7774587af0ff365bb28fa6224220eb3acb607"
+      "sha256": "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -5997,7 +6033,7 @@
        0,
        120,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "749901d7293f4bae5b7bd8990bb7774587af0ff365bb28fa6224220eb3acb607"
+       "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f"
       ]
      ]
     },
@@ -6404,8 +6440,8 @@
      "source": null,
      "delivery": {
       "name": "tests/test_workflow.py",
-      "lines": 87,
-      "sha256": "baf98bd689912836c9d4624b3e8c183d829e3484591394faa03745be846007e8"
+      "lines": 137,
+      "sha256": "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3"
      },
      "status": "delivery_only",
      "role": "이관 모듈 회귀검사",
@@ -6415,9 +6451,9 @@
        0,
        0,
        0,
-       87,
+       137,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "baf98bd689912836c9d4624b3e8c183d829e3484591394faa03745be846007e8"
+       "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3"
       ]
      ]
     }
@@ -6425,11 +6461,11 @@
   },
   "els8_repeat_20261227": {
    "counts": {
-    "spans": 595,
+    "spans": 599,
     "source_lines": 4863,
-    "delivery_lines": 6137,
+    "delivery_lines": 6210,
     "source_only": 16,
-    "matching_text": 1489,
+    "matching_text": 1491,
     "changed": 19,
     "same": 1,
     "delivery_only": 24,
@@ -9708,8 +9744,8 @@
      },
      "delivery": {
       "name": "els/pricing.py",
-      "lines": 72,
-      "sha256": "fa480cc97192f4669ad43adc8d8005e9ec73f2c67bfd1b8d057923f9dbbecafc"
+      "lines": 95,
+      "sha256": "76f89e0369693d13704bcbb8ace9f3cc675fa20e12e124b34619ed9a3c715516"
      },
      "status": "changed",
      "role": "발행 시 위험중립 할인 평가. 연구 당시 가격은 별도 보존",
@@ -9719,16 +9755,16 @@
        0,
        8,
        0,
-       1,
+       2,
        "505bb3ac225e220dd5d0f7e7df4c34392f454fedded27eff9efadd2d0296404d",
-       "de47c5fbd337fe456f90ccae2ffd9e5bdaa3a053f24f91fc99c463d6b74b7523"
+       "1e951e2b1eb4ccb6ec468cb0e822dba06da2d1467062794598a1d71a33f7d032"
       ],
       [
        "equal",
        8,
        10,
-       1,
-       3,
+       2,
+       4,
        "369c7d1362fe3833b004fe96dbb674373964dc82d24400c60f575c6eb7d276d1",
        "20057bd91eaae6118cfd5aac0d0ee6e61588bb04354954c7468b977d13dbe89c"
       ],
@@ -9736,8 +9772,8 @@
        "replace",
        10,
        13,
-       3,
        4,
+       5,
        "8ca4e2a87ba83a180ccb6366b01484b28a40c96f1b9063fbfbd5030e13583c1d",
        "47d63cf879654d9b6f77efe8998f83f84656e253a7e65d3a91a2bdd71b75cf12"
       ],
@@ -9745,8 +9781,8 @@
        "equal",
        13,
        16,
-       4,
-       7,
+       5,
+       8,
        "8fa6881e905abf900d280cb243bc095d78ad0c17e8fb3c5a6b648e5a63a3578d",
        "56b9c0c8b9f4479ed35b6cf988bdc4ccd83c8a345846c7ab35c67abedbf81114"
       ],
@@ -9754,8 +9790,8 @@
        "replace",
        16,
        21,
-       7,
-       9,
+       8,
+       10,
        "d91209bfcc2275ea8d84404c37f2ba26de2d0fbdd572d1ebbd08c216b300304b",
        "e5a4f781a91f9272ea4ca48e67698ce4f0cfae9130f910966385b339863ed744"
       ],
@@ -9763,8 +9799,8 @@
        "equal",
        21,
        22,
-       9,
        10,
+       11,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -9772,8 +9808,8 @@
        "delete",
        22,
        26,
-       10,
-       10,
+       11,
+       11,
        "fc5af02ed017116c84197191923001b4ad78e6d13a031c856382053ff8f0bf5e",
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       ],
@@ -9781,8 +9817,8 @@
        "equal",
        26,
        27,
-       10,
        11,
+       12,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -9790,17 +9826,17 @@
        "replace",
        27,
        29,
-       11,
-       18,
+       12,
+       23,
        "c559e4ebca7cdbb8f19444d9753daf08953575c89aa557529edace0b23ca2752",
-       "d2552286691a915cff4c133ccde08006e8e020febedd3b90f9da4f5463e86625"
+       "70669d66f96556620168c50bfdc6f25596ccb6f1887a4de6de0b711eb78ef1c0"
       ],
       [
        "equal",
        29,
        30,
-       18,
-       19,
+       23,
+       24,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -9808,8 +9844,8 @@
        "delete",
        30,
        34,
-       19,
-       19,
+       24,
+       24,
        "1b0a5d19cca301dce70fae2ece6b4a5aae1b1472954bb11eb449d2b5bf08d6e9",
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       ],
@@ -9817,8 +9853,8 @@
        "equal",
        34,
        35,
-       19,
-       20,
+       24,
+       25,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -9826,28 +9862,64 @@
        "replace",
        35,
        83,
-       20,
-       23,
+       25,
+       36,
        "acbe76216c638d685dd504b84440c9ef382c87016caea156486408b0710c6430",
-       "5bcd60e4ab996836b83e1103b22d818b77ab5b7053f06e2ca9812fc1bf4e06e5"
+       "f92968f24679f703afcdc2e79417a5fc3966f7d00b831a7cd1103a8646fd6701"
       ],
       [
        "equal",
        83,
        84,
-       23,
-       24,
+       36,
+       37,
+       "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+       "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      ],
+      [
+       "delete",
+       84,
+       93,
+       37,
+       37,
+       "cfdca0df5d8c7e516c68ecf31a526a4bc4e7273e1a85e61c0629d176a71aa994",
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+       "equal",
+       93,
+       94,
+       37,
+       38,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
       [
        "replace",
-       84,
+       94,
+       114,
+       38,
+       41,
+       "3886d647ff540a31504e3f0312fffb971715425a10f7ca277458c9aa6fb44ae3",
+       "5bcd60e4ab996836b83e1103b22d818b77ab5b7053f06e2ca9812fc1bf4e06e5"
+      ],
+      [
+       "equal",
+       114,
+       115,
+       41,
+       42,
+       "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+       "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      ],
+      [
+       "replace",
+       115,
        143,
-       24,
-       72,
-       "6d521cb9d829ab3e324edeaf48174240d4f4460254784cac96376f1e9dbd0036",
-       "ca8d30efacf4af4dcaae1bbf133e19c919545c829cee273c091dbec546658085"
+       42,
+       95,
+       "35d6d884d430b40e639ea7256ae9d41898351cba2f91c8e8dfd09522f0be3477",
+       "63f13179379f664656b68c012b91a278db83d286f2696280e0cd81b970811cd0"
       ]
      ]
     },
@@ -12114,7 +12186,7 @@
      "delivery": {
       "name": "els/__main__.py",
       "lines": 120,
-      "sha256": "749901d7293f4bae5b7bd8990bb7774587af0ff365bb28fa6224220eb3acb607"
+      "sha256": "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -12126,7 +12198,7 @@
        0,
        120,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "749901d7293f4bae5b7bd8990bb7774587af0ff365bb28fa6224220eb3acb607"
+       "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f"
       ]
      ]
     },
@@ -12575,8 +12647,8 @@
      "source": null,
      "delivery": {
       "name": "tests/test_workflow.py",
-      "lines": 87,
-      "sha256": "baf98bd689912836c9d4624b3e8c183d829e3484591394faa03745be846007e8"
+      "lines": 137,
+      "sha256": "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3"
      },
      "status": "delivery_only",
      "role": "이관 모듈 회귀검사",
@@ -12586,9 +12658,9 @@
        0,
        0,
        0,
-       87,
+       137,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "baf98bd689912836c9d4624b3e8c183d829e3484591394faa03745be846007e8"
+       "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3"
       ]
      ]
     }

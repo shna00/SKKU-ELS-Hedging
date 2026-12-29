@@ -1,61 +1,61 @@
 {
   "00_environment_setup.ipynb": {
-    "seconds": 5.74,
+    "seconds": 6.5,
     "cells": 3,
     "passed": true
   },
   "01_contract.ipynb": {
-    "seconds": 5.67,
+    "seconds": 7.0,
     "cells": 4,
     "passed": true
   },
   "02_market.ipynb": {
-    "seconds": 6.17,
+    "seconds": 7.22,
     "cells": 4,
     "passed": true
   },
   "03_forecast.ipynb": {
-    "seconds": 4.99,
+    "seconds": 6.18,
     "cells": 4,
     "passed": true
   },
   "04_premium.ipynb": {
-    "seconds": 5.17,
+    "seconds": 6.32,
     "cells": 4,
     "passed": true
   },
   "05_funded_account.ipynb": {
-    "seconds": 5.28,
+    "seconds": 6.11,
     "cells": 4,
     "passed": true
   },
   "06_anchor.ipynb": {
-    "seconds": 5.23,
+    "seconds": 6.27,
     "cells": 3,
     "passed": true
   },
   "07_residual_training.ipynb": {
-    "seconds": 8.6,
+    "seconds": 10.63,
     "cells": 4,
     "passed": true
   },
   "08_ensemble.ipynb": {
-    "seconds": 5.29,
+    "seconds": 6.6,
     "cells": 3,
     "passed": true
   },
   "09_weighted_bgdh.ipynb": {
-    "seconds": 8.92,
-    "cells": 4,
+    "seconds": 12.78,
+    "cells": 5,
     "passed": true
   },
   "10_daily_hedge.ipynb": {
-    "seconds": 8.44,
+    "seconds": 9.51,
     "cells": 4,
     "passed": true
   },
   "11_performance_evaluation.ipynb": {
-    "seconds": 6.52,
+    "seconds": 7.21,
     "cells": 4,
     "passed": true
   }

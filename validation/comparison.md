@@ -10,8 +10,8 @@
 
 | 연구본 | 원본 파일 / 행 | 배포 파일 / 행 | 일치 본문 행 | 비교 구간 | 양쪽 누락 |
 |---|---:|---:|---:|---:|---:|
-| els8_ensemble_20261224 | 38 / 4,842 | 44 / 6,137 | 1,510 | 621 | 0 |
-| els8_repeat_20261227 | 36 / 4,863 | 44 / 6,137 | 1,489 | 595 | 0 |
+| els8_ensemble_20261224 | 38 / 4,842 | 44 / 6,210 | 1,512 | 625 | 0 |
+| els8_repeat_20261227 | 36 / 4,863 | 44 / 6,210 | 1,491 | 599 | 0 |
 
 배포본에서 `python -B scripts/compare_sources.py --verify`로 배포 소스의 파일·구간 지문과 양쪽 행 번호를 다시 검사할 수 있습니다. [구간별 원본·배포본 지문](comparison.json)은 각 행 범위를 0부터 시작하고 끝 번호를 제외하는 파이썬 슬라이스로 표시합니다. 원본 연구 코드는 포함하지 않았습니다.
 
@@ -34,7 +34,7 @@
 | inputs/audit/test_contracts.py | — | 원본 전용 | 63 | 0 | 0 | 연구 환경 전용 QA·데이터 점검. 이관 검사는 별도 구현 |
 | inputs/audit/test_selection.py | — | 원본 전용 | 43 | 0 | 0 | 연구 환경 전용 QA·데이터 점검. 이관 검사는 별도 구현 |
 | inputs/build.py | els/config.py | 내용 변경 | 207 | 244 | 7 | 고정 발행 자료 변환을 사용자 계약·시장·거래 명세 입력으로 교체 |
-| inputs/pricing.py | els/pricing.py | 내용 변경 | 143 | 72 | 10 | 발행 시 위험중립 할인 평가. 연구 당시 가격은 별도 보존 |
+| inputs/pricing.py | els/pricing.py | 내용 변경 | 143 | 95 | 12 | 발행 시 위험중립 할인 평가. 연구 당시 가격은 별도 보존 |
 | joint_stage2.py | els/joint_stage2.py | 내용 변경 | 56 | 65 | 43 | 공동점수와 방향미분. 현물 거래비용을 자산별 입력으로 전환 |
 | launch.py | — | 원본 전용 | 38 | 0 | 0 | 연구실 전용 서버 연결·분산 배정·프로세스 실행 제외 |
 | legacy.py | els/legacy.py | 내용 변경 | 121 | 30 | 21 | 학습망 초기화만 계승. 이전 구성항·KI 분리 부모는 배포 범위에서 제외 |
@@ -78,7 +78,7 @@
 | — | tests/test_market_sba.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_report.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_training.py | 배포본 전용 | 0 | 175 | 0 | 이관 모듈 회귀검사 |
-| — | tests/test_workflow.py | 배포본 전용 | 0 | 87 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_workflow.py | 배포본 전용 | 0 | 137 | 0 | 이관 모듈 회귀검사 |
 
 ## els8_repeat_20261227
 
@@ -99,7 +99,7 @@
 | inputs/audit/test_contracts.py | — | 원본 전용 | 63 | 0 | 0 | 연구 환경 전용 QA·데이터 점검. 이관 검사는 별도 구현 |
 | inputs/audit/test_selection.py | — | 원본 전용 | 43 | 0 | 0 | 연구 환경 전용 QA·데이터 점검. 이관 검사는 별도 구현 |
 | inputs/build.py | els/config.py | 내용 변경 | 207 | 244 | 7 | 고정 발행 자료 변환을 사용자 계약·시장·거래 명세 입력으로 교체 |
-| inputs/pricing.py | els/pricing.py | 내용 변경 | 143 | 72 | 10 | 발행 시 위험중립 할인 평가. 연구 당시 가격은 별도 보존 |
+| inputs/pricing.py | els/pricing.py | 내용 변경 | 143 | 95 | 12 | 발행 시 위험중립 할인 평가. 연구 당시 가격은 별도 보존 |
 | inputs/repeat.py | — | 원본 전용 | 156 | 0 | 0 | 후속 연구에서만 사용한 추가 경로·민감도 생성 제외 |
 | joint_stage2.py | els/joint_stage2.py | 내용 변경 | 56 | 65 | 43 | 공동점수와 방향미분. 현물 거래비용을 자산별 입력으로 전환 |
 | launch.py | — | 원본 전용 | 38 | 0 | 0 | 연구실 전용 서버 연결·분산 배정·프로세스 실행 제외 |
@@ -143,4 +143,4 @@
 | — | tests/test_market_sba.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_report.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_training.py | 배포본 전용 | 0 | 175 | 0 | 이관 모듈 회귀검사 |
-| — | tests/test_workflow.py | 배포본 전용 | 0 | 87 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_workflow.py | 배포본 전용 | 0 | 137 | 0 | 이관 모듈 회귀검사 |

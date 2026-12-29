@@ -54,7 +54,7 @@ def main():
         torch.set_num_threads(min(torch.get_num_threads(),4))
     spec,device=args.spec,args.device
     if args.task=="request":
-        m,c=config.risk_neutral(*config.load(spec,device))
+        m,c=config.load(spec,device)  # 발행 시 위험중립 변환은 pricing.request에서 공통 처리
         if args.output.exists():
             raise FileExistsError("기존 요청을 보존하도록 새 파일명을 지정하세요.")
         save_json(args.output,pricing.request(m,c))

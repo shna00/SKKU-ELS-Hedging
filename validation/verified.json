@@ -48,7 +48,7 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 1.0966789000667632
+    "seconds": 1.339957999996841
   },
   "26900_weighted": {
     "passed": true,
@@ -99,7 +99,7 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 1.436910199932754
+    "seconds": 1.5306233000010252
   },
   "7589_weighted": {
     "passed": true,
@@ -150,7 +150,7 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 1.0994881000369787
+    "seconds": 1.1858230999205261
   },
   "27232_weighted": {
     "passed": true,
@@ -201,7 +201,7 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 1.0693026999942958
+    "seconds": 1.1241184000391513
   },
   "2599_weighted": {
     "passed": true,
@@ -252,7 +252,7 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 1.378144200076349
+    "seconds": 1.4486346000339836
   },
   "22879_weighted": {
     "passed": true,
@@ -303,7 +303,7 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 1.0284261000342667
+    "seconds": 1.1220762999728322
   },
   "7179_weighted": {
     "passed": true,
@@ -354,7 +354,7 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 1.298039500019513
+    "seconds": 1.5147605000529438
   },
   "27969_weighted": {
     "passed": true,
@@ -405,6 +405,6 @@
     "regenerated": 0,
     "device": "cpu",
     "inner": 8192,
-    "seconds": 0.6709864999866113
+    "seconds": 0.719449499854818
   }
 }

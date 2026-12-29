@@ -7,7 +7,25 @@
 3. 거래비용 단위는 편도 bp입니다. 3은 0.03%입니다. 보유 한도는 발행일 가격을 100으로 맞춘 자산 수량입니다.
 4. 발행일 자본을 한 번 정합니다. 위험중립 MC가 기본이며, 직접 입력과 외부 견적 중 하나도 선택할 수 있습니다. 모의실험의 모든 전략에 같은 자본을 넣습니다.
 
+## 대표상품 첫 주문 조회
+
+기존 가중치로 첫 주문을 조회하려면 아래처럼 실행합니다. 조회만으로 현금이나 보유량은 변하지 않습니다.
+
+~~~python
+from els.hedging import Hedger
+
+desk = Hedger.representative("11690", strategy="ens")
+row = desk.recommend(desk.next_date, list(desk.m.issue_closes))
+print(row["action"], row["target"])
+~~~
+
+`strategy="ens"`는 5시드 부모의 제안입니다. `strategy="weighted"`는 같은 상태에서 내부 모의계산을 추가합니다. 모델 선택 시 `"11690"` 자리에 26900, 7589, 27232, 2599, 22879, 7179, 27969 중 하나를 문자열로 넣어도 됩니다.
+
+`checkpoints/<회차>`는 보관용입니다. `els daily`와 `els evaluate`의 `--model`은 `training.json`이 있는 `demo` 또는 `train`의 출력 폴더를 받습니다. 교육용 2자산 계약은 아래 3절과 같은 `runs/demo-model`을 사용합니다.
+
 ## 2. 가격팀과 연결
+
+발행가를 전달하기 전에 [한양대 가격모형과 대조할 항목](PRICING_HANDOFF.md)을 확인하세요.
 
 코드와 패키지 버전만 맞춰도 지급식이 다를 수 있습니다. KI 미발생, 만기 정규기준 미달, 리자드 우선순위, 실제 지급일, 배당 대용 자산, 할인곡선의 마지막 지점을 대조합니다.
 
@@ -17,7 +35,7 @@ python -m els price examples/two_star.yaml --quote quote.json
 python -m els train examples/two_star.yaml --model runs/quoted --quote quote.json
 ~~~
 
-가격 제공자가 아래 필드로 `quote.json`을 반환합니다. 숫자는 형식을 보여주는 예시입니다. 요청 ID는 전달받은 요청과 일치해야 합니다.
+가격 제공자가 아래 필드로 `quote.json`을 반환합니다. 숫자는 형식을 보여주는 예시입니다. 요청 ID는 전달받은 요청과 일치해야 합니다. 모형 버전은 비어 있지 않은 문자열로 기재하세요. 가격과 액면, 환산가는 유한한 양수여야 합니다.
 
 ~~~json
 {
