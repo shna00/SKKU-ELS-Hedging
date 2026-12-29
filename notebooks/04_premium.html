@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>04  |  초기 프리미엄을 한 번 정해 모든 전략에 적용하기 · SKKU ELS</title><style>
+:root{color-scheme:only light;--ink:#152b41;--blue:#005ca8;--line:#dce6ee}
+*{box-sizing:border-box}
+html,body{background:#fff;color:var(--ink);margin:0}
+body{font:16px/1.78 'Segoe UI','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,nav,footer{max-width:990px;margin:0 auto;padding:0 30px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+nav{margin-top:26px;border-bottom:1px solid var(--line);padding-bottom:18px}
+footer{margin:50px auto 32px;border-top:1px solid var(--line);padding-top:20px}
+a{color:var(--blue);text-underline-offset:.23em;text-decoration-thickness:1px}
+nav a,footer a{font-weight:600;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+.counter,.label{font-size:13px;color:#47627a;font-weight:600;letter-spacing:.025em}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em}
+h1{font-size:clamp(24px,3.5vw,32px);margin:28px 0 16px}
+h2{font-size:22px;margin:38px 0 10px}
+p,ul,ol{margin:10px 0}li{margin-bottom:6px}
+.notice{color:#395974;font-size:14px;margin-top:20px}
+.cell{margin:22px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.input{border-top:3px solid #729fca;background:#f5f9fc}
+.label{display:block;padding:10px 17px 0;color:#1c5d94}
+.output{border-top:1px solid var(--line);background:white;padding:0 17px 14px;overflow:auto}
+.output .label{color:#116853;padding-left:0}
+code,pre{font:14px/1.65 Consolas,'Liberation Mono',monospace;tab-size:4}
+pre{margin:0;overflow:auto;color:#132f49;white-space:pre;padding:10px 17px 15px}
+.output pre{white-space:pre-wrap;padding:8px 0 0;word-break:normal}
+p code,li code{background:#edf3f8;padding:2px 4px;border-radius:4px}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;white-space:nowrap;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,.text td,.text th{text-align:left}
+thead{background:#eef4f9}tbody tr:hover{background:#f2f9ff}
+img.plot{display:block;max-width:100%;height:auto;margin:14px auto 0;background:white}
+.eq{vertical-align:middle;max-width:100%;height:auto}
+.display{display:block;margin:16px 0;overflow:auto}
+@media(max-width:600px){main,nav,footer{padding-left:16px;padding-right:16px}nav{gap:8px}body{font-size:15px}pre{font-size:13px}}
+@media print{nav,footer,.notice{display:none}pre{white-space:pre-wrap}h1,h2,.label{break-after:avoid}.cell,img{break-inside:avoid}table{font-size:10px}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.python .hll { background-color: #ffffcc }
+.python { background: #f8f8f8; }
+.python .c { color: #3D7B7B; font-style: italic } /* Comment */
+.python .err { border: 1px solid #F00 } /* Error */
+.python .k { color: #008000; font-weight: bold } /* Keyword */
+.python .o { color: #666 } /* Operator */
+.python .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.python .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.python .cp { color: #9C6500 } /* Comment.Preproc */
+.python .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.python .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.python .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.python .gd { color: #A00000 } /* Generic.Deleted */
+.python .ge { font-style: italic } /* Generic.Emph */
+.python .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.python .gr { color: #E40000 } /* Generic.Error */
+.python .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.python .gi { color: #008400 } /* Generic.Inserted */
+.python .go { color: #717171 } /* Generic.Output */
+.python .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.python .gs { font-weight: bold } /* Generic.Strong */
+.python .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.python .gt { color: #04D } /* Generic.Traceback */
+.python .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.python .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.python .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.python .kp { color: #008000 } /* Keyword.Pseudo */
+.python .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.python .kt { color: #B00040 } /* Keyword.Type */
+.python .m { color: #666 } /* Literal.Number */
+.python .s { color: #BA2121 } /* Literal.String */
+.python .na { color: #687822 } /* Name.Attribute */
+.python .nb { color: #008000 } /* Name.Builtin */
+.python .nc { color: #00F; font-weight: bold } /* Name.Class */
+.python .no { color: #800 } /* Name.Constant */
+.python .nd { color: #A2F } /* Name.Decorator */
+.python .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.python .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.python .nf { color: #00F } /* Name.Function */
+.python .nl { color: #767600 } /* Name.Label */
+.python .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.python .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.python .nv { color: #19177C } /* Name.Variable */
+.python .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.python .w { color: #BBB } /* Text.Whitespace */
+.python .mb { color: #666 } /* Literal.Number.Bin */
+.python .mf { color: #666 } /* Literal.Number.Float */
+.python .mh { color: #666 } /* Literal.Number.Hex */
+.python .mi { color: #666 } /* Literal.Number.Integer */
+.python .mo { color: #666 } /* Literal.Number.Oct */
+.python .sa { color: #BA2121 } /* Literal.String.Affix */
+.python .sb { color: #BA2121 } /* Literal.String.Backtick */
+.python .sc { color: #BA2121 } /* Literal.String.Char */
+.python .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.python .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.python .s2 { color: #BA2121 } /* Literal.String.Double */
+.python .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.python .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.python .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.python .sx { color: #008000 } /* Literal.String.Other */
+.python .sr { color: #A45A77 } /* Literal.String.Regex */
+.python .s1 { color: #BA2121 } /* Literal.String.Single */
+.python .ss { color: #19177C } /* Literal.String.Symbol */
+.python .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.python .fm { color: #00F } /* Name.Function.Magic */
+.python .vc { color: #19177C } /* Name.Variable.Class */
+.python .vg { color: #19177C } /* Name.Variable.Global */
+.python .vi { color: #19177C } /* Name.Variable.Instance */
+.python .vm { color: #19177C } /* Name.Variable.Magic */
+.python .il { color: #666 } /* Literal.Number.Integer.Long */
+.python .c1,.python .c,.python .ch{color:#356358}
+.python .mi,.python .mf,.python .o{color:#3d5871}
+</style></head><body>
+<nav><a href="../START_HERE.html#notebooks">실습 목록</a><span class="counter">SKKU ELS　·　5 / 12</span>
+<a href="04_premium.ipynb" download>실행용 .ipynb 저장 ↓</a></nav>
+<main><p class="notice">저장된 코드와 실행 결과를 보여주는 읽기용 화면입니다. 직접 실행하려면 압축을 푼 폴더의
+<strong>notebooks/04_premium.ipynb</strong> 파일을 Jupyter 또는 VS Code에서 여세요.</p>
+<div class="text"><h1>04  |  초기 프리미엄을 한 번 정해 모든 전략에 적용하기</h1>
+<p>각 경로에서 최초 상환으로 확정된 지급액 <img class="eq" alt="H" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjEwcHQiIGhlaWdodD0iOXB0IiB2aWV3Qm94PSIwIDAgMTAgOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiPgogPG1ldGFkYXRhPgogIDxyZGY6UkRGIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6Y2M9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL25zIyIgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgPGNjOldvcms+CiAgICA8ZGM6dHlwZSByZGY6cmVzb3VyY2U9Imh0dHA6Ly9wdXJsLm9yZy9kYy9kY21pdHlwZS9TdGlsbEltYWdlIi8+CiAgICAKICAgIDxkYzpmb3JtYXQ+aW1hZ2Uvc3ZnK3htbDwvZGM6Zm9ybWF0PgogICAgPGRjOmNyZWF0b3I+CiAgICAgPGNjOkFnZW50PgogICAgICA8ZGM6dGl0bGU+TWF0cGxvdGxpYiB2My45LjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCA5IApMIDEwIDkgCkwgMTAgMCAKTCAwIDAgCnoKIiBzdHlsZT0iZmlsbDogI2ZmZmZmZiIvPgogIDwvZz4KICA8ZyBpZD0idGV4dF8xIj4KICAgPCEtLSAkSCQgLS0+CiAgIDxnIHN0eWxlPSJmaWxsOiAjMTQyZjRjIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDkpIHNjYWxlKDAuMTIgLTAuMTIpIj4KICAgIDxkZWZzPgogICAgIDxwYXRoIGlkPSJEZWphVnVTYW5zLU9ibGlxdWUtNDgiIGQ9Ik0gMTA4MSA0NjY2IApMIDE3MTYgNDY2NiAKTCAxMzQ0IDI3NTMgCkwgMzYzNCAyNzUzIApMIDQwMDYgNDY2NiAKTCA0NjQxIDQ2NjYgCkwgMzczMSAwIApMIDMwOTcgMCAKTCAzNTMxIDIyMjIgCkwgMTI0MSAyMjIyIApMIDgwNiAwIApMIDE3MiAwIApMIDEwODEgNDY2NiAKegoiIHRyYW5zZm9ybT0ic2NhbGUoMC4wMTU2MjUpIi8+CiAgICA8L2RlZnM+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNEZWphVnVTYW5zLU9ibGlxdWUtNDgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMC4wOTM3NSkiLz4KICAgPC9nPgogIDwvZz4KIDwvZz4KPC9zdmc+Cg==">를 실제 지급일까지 할인합니다. 발행가 추정치는 <img class="eq" alt="\frac{1}{N}\sum_j D(0,p_j)H_j" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9Ijc0cHQiIGhlaWdodD0iMjdwdCIgdmlld0JveD0iMCAwIDc0IDI3IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIAogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjkuMiwgaHR0cHM6Ly9tYXRwbG90bGliLm9yZy88L2RjOnRpdGxlPgogICAgIDwvY2M6QWdlbnQ+CiAgICA8L2RjOmNyZWF0b3I+CiAgIDwvY2M6V29yaz4KICA8L3JkZjpSREY+CiA8L21ldGFkYXRhPgogPGRlZnM+CiAgPHN0eWxlIHR5cGU9InRleHQvY3NzIj4qe3N0cm9rZS1saW5lam9pbjogcm91bmQ7IHN0cm9rZS1saW5lY2FwOiBidXR0fTwvc3R5bGU+CiA8L2RlZnM+CiA8ZyBpZD0iZmlndXJlXzEiPgogIDxnIGlkPSJwYXRjaF8xIj4KICAgPHBhdGggZD0iTSAwIDI3IApMIDc0IDI3IApMIDc0IDAgCkwgMCAwIAp6CiIgc3R5bGU9ImZpbGw6ICNmZmZmZmYiLz4KICA8L2c+CiAgPGcgaWQ9InRleHRfMSI+CiAgIDwhLS0gJFxmcmFjezF9e059XHN1bV9qIEQoMCxwX2opSF9qJCAtLT4KICAgPGcgc3R5bGU9ImZpbGw6ICMxNDJmNGMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTMpIHNjYWxlKDAuMTIgLTAuMTIpIj4KICAgIDxkZWZzPgogICAgIDxwYXRoIGlkPSJEZWphVnVTYW5zLTMxIiBkPSJNIDc5NCA1MzEgCkwgMTgyNSA1MzEgCkwgMTgyNSA0MDkxIApMIDcwMyAzODY2IApMIDcwMyA0NDQxIApMIDE4MTkgNDY2NiAKTCAyNDUwIDQ2NjYgCkwgMjQ1MCA1MzEgCkwgMzQ4MSA1MzEgCkwgMzQ4MSAwIApMIDc5NCAwIApMIDc5NCA1MzEgCnoKIiB0cmFuc2Zvcm09InNjYWxlKDAuMDE1NjI1KSIvPgogICAgIDxwYXRoIGlkPSJEZWphVnVTYW5zLU9ibGlxdWUtNGUiIGQ9Ik0gMTA4MSA0NjY2IApMIDE5MzEgNDY2NiAKTCAzMjE5IDY2NiAKTCA0MDAwIDQ2NjYgCkwgNDYxNiA0NjY2IApMIDM3MDYgMCAKTCAyODUzIDAgCkwgMTU2OSA0MDI1IApMIDc4OCAwIApMIDE3MiAwIApMIDEwODEgNDY2NiAKegoiIHRyYW5zZm9ybT0ic2NhbGUoMC4wMTU2MjUpIi8+CiAgICAgPHBhdGggaWQ9IkRlamFWdVNhbnNEaXNwbGF5LTIyMTEiIGQ9Ik0gMjQ0IDY1MDkgCkwgNTgwMyA2NTA5IApMIDU4MDMgNTY1NiAKTCAxNTY2IDU2NTYgCkwgNDUzNCAyNDg4IApMIDE0NjkgLTg4OCAKTCA1OTE5IC04ODggCkwgNTkxOSAtMTczOCAKTCAxMDkgLTE3MzggCkwgMTA5IC0xMDc4IApMIDMzMTYgMjQ2MyAKTCAyNDQgNTcyOCAKTCAyNDQgNjUwOSAKegoiIHRyYW5zZm9ybT0ic2NhbGUoMC4wMTU2MjUpIi8+CiAgICAgPHBhdGggaWQ9IkRlamFWdVNhbnMtT2JsaXF1ZS02YSIgZD0iTSA5MjggMzUwMCAKTCAxNTAzIDM1MDAgCkwgODEzIC02MyAKTCA4MDkgLTc4IApRIDY5NCAtNjc1IDU0NCAtODk3IApRIDQwMyAtMTEwNiAxMzIgLTEyMTggClEgLTEzOCAtMTMzMSAtNTA2IC0xMzMxIApMIC03MjIgLTEzMzEgCkwgLTYyOCAtODQ0IApMIC00ODEgLTg0NCAKUSAtMTQ0IC04NDQgLTEgLTcwMyAKUSAxNDEgLTU2MyAyMzggLTYzIApMIDkyOCAzNTAwIAp6Ck0gMTE5NyA0ODYzIApMIDE3NzIgNDg2MyAKTCAxNjMxIDQxMzQgCkwgMTA1NiA0MTM0IApMIDExOTcgNDg2MyAKegoiIHRyYW5zZm9ybT0ic2NhbGUoMC4wMTU2MjUpIi8+CiAgICAgPHBhdGggaWQ9IkRlamFWdVNhbnMtT2JsaXF1ZS00NCIgZD0iTSAxMDgxIDQ2NjYgCkwgMjQzOCA0NjY2IApRIDM1MTkgNDY2NiA0MDcwIDQyMDggClEgNDYyMiAzNzUwIDQ2MjIgMjg0NyAKUSA0NjIyIDIyNTAgNDQxMiAxNjk4IApRIDQyMDMgMTE0NyAzODM0IDc2OSAKUSAzNDYzIDM4MSAyODkxIDE5MCAKUSAyMzE5IDAgMTUzOCAwIApMIDE3MiAwIApMIDEwODEgNDY2NiAKegpNIDE2MTMgNDE0NyAKTCA5MDkgNTE5IApMIDE3MzQgNTE5IApRIDI3OTQgNTE5IDMzNzUgMTEyOCAKUSAzOTU2IDE3MzggMzk1NiAyODQ3IApRIDM5NTYgMzUxOSAzNTgxIDM4MzMgClEgMzIwNiA0MTQ3IDI0MDYgNDE0NyAKTCAxNjEzIDQxNDcgCnoKIiB0cmFuc2Zvcm09InNjYWxlKDAuMDE1NjI1KSIvPgogICAgIDxwYXRoIGlkPSJEZWphVnVTYW5zLTI4IiBkPSJNIDE5ODQgNDg1NiAKUSAxNTY2IDQxMzggMTM2MiAzNDM0IApRIDExNTkgMjczMSAxMTU5IDIwMDkgClEgMTE1OSAxMjg4IDEzNjQgNTgwIApRIDE1NjkgLTEyOCAxOTg0IC04NDQgCkwgMTQ4NCAtODQ0IApRIDEwMTYgLTEwOSA3ODMgNjAwIApRIDU1MCAxMzA5IDU1MCAyMDA5IApRIDU1MCAyNzA2IDc4MSAzNDEyIApRIDEwMTMgNDExOSAxNDg0IDQ4NTYgCkwgMTk4NCA0ODU2IAp6CiIgdHJhbnNmb3JtPSJzY2FsZSgwLjAxNTYyNSkiLz4KICAgICA8cGF0aCBpZD0iRGVqYVZ1U2Fucy0zMCIgZD0iTSAyMDM0IDQyNTAgClEgMTU0NyA0MjUwIDEzMDEgMzc3MCAKUSAxMDU2IDMyOTEgMTA1NiAyMzI4IApRIDEwNTYgMTM2OSAxMzAxIDg4OSAKUSAxNTQ3IDQwOSAyMDM0IDQwOSAKUSAyNTI1IDQwOSAyNzcwIDg4OSAKUSAzMDE2IDEzNjkgMzAxNiAyMzI4IApRIDMwMTYgMzI5MSAyNzcwIDM3NzAgClEgMjUyNSA0MjUwIDIwMzQgNDI1MCAKegpNIDIwMzQgNDc1MCAKUSAyODE5IDQ3NTAgMzIzMyA0MTI5IApRIDM2NDcgMzUwOSAzNjQ3IDIzMjggClEgMzY0NyAxMTUwIDMyMzMgNTI5IApRIDI4MTkgLTkxIDIwMzQgLTkxIApRIDEyNTAgLTkxIDgzNiA1MjkgClEgNDIyIDExNTAgNDIyIDIzMjggClEgNDIyIDM1MDkgODM2IDQxMjkgClEgMTI1MCA0NzUwIDIwMzQgNDc1MCAKegoiIHRyYW5zZm9ybT0ic2NhbGUoMC4wMTU2MjUpIi8+CiAgICAgPHBhdGggaWQ9IkRlamFWdVNhbnMtMmMiIGQ9Ik0gNzUwIDc5NCAKTCAxNDA5IDc5NCAKTCAxNDA5IDI1NiAKTCA4OTcgLTc0NCAKTCA0OTQgLTc0NCAKTCA3NTAgMjU2IApMIDc1MCA3OTQgCnoKIiB0cmFuc2Zvcm09InNjYWxlKDAuMDE1NjI1KSIvPgogICAgIDxwYXRoIGlkPSJEZWphVnVTYW5zLU9ibGlxdWUtNzAiIGQ9Ik0gMzE3NSAyMTU2IApRIDMxNzUgMjYxNiAyOTc1IDI4NTkgClEgMjc3NSAzMTAzIDI0MDAgMzEwMyAKUSAyMTQ0IDMxMDMgMTkxMSAyOTcyIApRIDE2NzggMjg0MSAxNDk3IDI1OTEgClEgMTMxOSAyMzQ0IDEyMTIgMTk5NCAKUSAxMTA2IDE2NDQgMTEwNiAxMzAwIApRIDExMDYgODYzIDEzMDYgNjI3IApRIDE1MDYgMzkxIDE4NzUgMzkxIApRIDIxNDcgMzkxIDIzODAgNTE5IApRIDI2MTMgNjQ3IDI3NzggODkxIApRIDI5NTYgMTE0NyAzMDY1IDE0OTQgClEgMzE3NSAxODQxIDMxNzUgMjE1NiAKegpNIDEzOTQgMjk2OSAKUSAxNjI1IDMyNzIgMTkzOSAzNDI4IApRIDIyNTMgMzU4NCAyNjM4IDM1ODQgClEgMzE3NSAzNTg0IDM0NzIgMzIzMiAKUSAzNzY5IDI4ODEgMzc2OSAyMjQ3IApRIDM3NjkgMTcyOCAzNTg0IDEyNTggClEgMzQwMCA3ODggMzA1MyA0MTYgClEgMjgyMiAxNjkgMjUzMSAzOSAKUSAyMjQxIC05MSAxOTE5IC05MSAKUSAxNTQ3IC05MSAxMjk0IDY0IApRIDEwNDEgMjE5IDkxNiA1MjUgCkwgNTU2IC0xMzMxIApMIC0xOSAtMTMzMSAKTCA5MjIgMzUwMCAKTCAxNDk3IDM1MDAgCkwgMTM5NCAyOTY5IAp6CiIgdHJhbnNmb3JtPSJzY2FsZSgwLjAxNTYyNSkiLz4KICAgICA8cGF0aCBpZD0iRGVqYVZ1U2Fucy0yOSIgZD0iTSA1MTMgNDg1NiAKTCAxMDEzIDQ4NTYgClEgMTQ4MSA0MTE5IDE3MTQgMzQxMiAKUSAxOTQ3IDI3MDYgMTk0NyAyMDA5IApRIDE5NDcgMTMwOSAxNzE0IDYwMCAKUSAxNDgxIC0xMDkgMTAxMyAtODQ0IApMIDUxMyAtODQ0IApRIDkyOCAtMTI4IDExMzMgNTgwIApRIDEzMzggMTI4OCAxMzM4IDIwMDkgClEgMTMzOCAyNzMxIDExMzMgMzQzNCAKUSA5MjggNDEzOCA1MTMgNDg1NiAKegoiIHRyYW5zZm9ybT0ic2NhbGUoMC4wMTU2MjUpIi8+CiAgICAgPHBhdGggaWQ9IkRlamFWdVNhbnMtT2JsaXF1ZS00OCIgZD0iTSAxMDgxIDQ2NjYgCkwgMTcxNiA0NjY2IApMIDEzNDQgMjc1MyAKTCAzNjM0IDI3NTMgCkwgNDAwNiA0NjY2IApMIDQ2NDEgNDY2NiAKTCAzNzMxIDAgCkwgMzA5NyAwIApMIDM1MzEgMjIyMiAKTCAxMjQxIDIyMjIgCkwgODA2IDAgCkwgMTcyIDAgCkwgMTA4MSA0NjY2IAp6CiIgdHJhbnNmb3JtPSJzY2FsZSgwLjAxNTYyNSkiLz4KICAgIDwvZGVmcz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI0RlamFWdVNhbnMtMzEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNDQuMDkzNzUpIHNjYWxlKDAuNykiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI0RlamFWdVNhbnMtT2JsaXF1ZS00ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAtMzguMTkwNjI1KSBzY2FsZSgwLjcpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNEZWphVnVTYW5zRGlzcGxheS0yMjExIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NC44NjMyODEgMC4yOTY4NzUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNEZWphVnVTYW5zLU9ibGlxdWUtNmEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2Ljg2MzI4MSAtOTguNzk4NDM4KSBzY2FsZSgwLjcpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNEZWphVnVTYW5zLU9ibGlxdWUtNDQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1NS42Mjg5MDYgMC4yOTY4NzUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNEZWphVnVTYW5zLTI4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzIuNjMwODU5IDAuMjk2ODc1KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjRGVqYVZ1U2Fucy0zMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcxLjY0NDUzMSAwLjI5Njg3NSkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI0RlamFWdVNhbnMtMmMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzNS4yNjc1NzggMC4yOTY4NzUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNEZWphVnVTYW5zLU9ibGlxdWUtNzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM4Ni41MzcxMDkgMC4yOTY4NzUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNEZWphVnVTYW5zLU9ibGlxdWUtNmEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MC4wMTM2NzIgLTE2LjEwOTM3NSkgc2NhbGUoMC43KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjRGVqYVZ1U2Fucy0yOSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDcyLjE5NjI4OSAwLjI5Njg3NSkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI0RlamFWdVNhbnMtT2JsaXF1ZS00OCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTExLjIwOTk2MSAwLjI5Njg3NSkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI0RlamFWdVNhbnMtT2JsaXF1ZS02YSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTg2LjQwNTI3MyAtMTYuMTA5Mzc1KSBzY2FsZSgwLjcpIi8+CiAgICA8cGF0aCBkPSJNIDAgMTkuMDkzNzUgCkwgMCAyNS4zNDM3NSAKTCA1Mi4zNjMyODEgMjUuMzQzNzUgCkwgNTIuMzYzMjgxIDE5LjA5Mzc1IApMIDAgMTkuMDkzNzUgCnoKIi8+CiAgIDwvZz4KICA8L2c+CiA8L2c+Cjwvc3ZnPgo=">입니다. <img class="eq" alt="p_j" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjExcHQiIGhlaWdodD0iMTFwdCIgdmlld0JveD0iMCAwIDExIDExIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIAogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjkuMiwgaHR0cHM6Ly9tYXRwbG90bGliLm9yZy88L2RjOnRpdGxlPgogICAgIDwvY2M6QWdlbnQ+CiAgICA8L2RjOmNyZWF0b3I+CiAgIDwvY2M6V29yaz4KICA8L3JkZjpSREY+CiA8L21ldGFkYXRhPgogPGRlZnM+CiAgPHN0eWxlIHR5cGU9InRleHQvY3NzIj4qe3N0cm9rZS1saW5lam9pbjogcm91bmQ7IHN0cm9rZS1saW5lY2FwOiBidXR0fTwvc3R5bGU+CiA8L2RlZnM+CiA8ZyBpZD0iZmlndXJlXzEiPgogIDxnIGlkPSJwYXRjaF8xIj4KICAgPHBhdGggZD0iTSAwIDExIApMIDExIDExIApMIDExIDAgCkwgMCAwIAp6CiIgc3R5bGU9ImZpbGw6ICNmZmZmZmYiLz4KICA8L2c+CiAgPGcgaWQ9InRleHRfMSI+CiAgIDwhLS0gJHBfaiQgLS0+CiAgIDxnIHN0eWxlPSJmaWxsOiAjMTQyZjRjIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDcpIHNjYWxlKDAuMTIgLTAuMTIpIj4KICAgIDxkZWZzPgogICAgIDxwYXRoIGlkPSJEZWphVnVTYW5zLU9ibGlxdWUtNzAiIGQ9Ik0gMzE3NSAyMTU2IApRIDMxNzUgMjYxNiAyOTc1IDI4NTkgClEgMjc3NSAzMTAzIDI0MDAgMzEwMyAKUSAyMTQ0IDMxMDMgMTkxMSAyOTcyIApRIDE2NzggMjg0MSAxNDk3IDI1OTEgClEgMTMxOSAyMzQ0IDEyMTIgMTk5NCAKUSAxMTA2IDE2NDQgMTEwNiAxMzAwIApRIDExMDYgODYzIDEzMDYgNjI3IApRIDE1MDYgMzkxIDE4NzUgMzkxIApRIDIxNDcgMzkxIDIzODAgNTE5IApRIDI2MTMgNjQ3IDI3NzggODkxIApRIDI5NTYgMTE0NyAzMDY1IDE0OTQgClEgMzE3NSAxODQxIDMxNzUgMjE1NiAKegpNIDEzOTQgMjk2OSAKUSAxNjI1IDMyNzIgMTkzOSAzNDI4IApRIDIyNTMgMzU4NCAyNjM4IDM1ODQgClEgMzE3NSAzNTg0IDM0NzIgMzIzMiAKUSAzNzY5IDI4ODEgMzc2OSAyMjQ3IApRIDM3NjkgMTcyOCAzNTg0IDEyNTggClEgMzQwMCA3ODggMzA1MyA0MTYgClEgMjgyMiAxNjkgMjUzMSAzOSAKUSAyMjQxIC05MSAxOTE5IC05MSAKUSAxNTQ3IC05MSAxMjk0IDY0IApRIDEwNDEgMjE5IDkxNiA1MjUgCkwgNTU2IC0xMzMxIApMIC0xOSAtMTMzMSAKTCA5MjIgMzUwMCAKTCAxNDk3IDM1MDAgCkwgMTM5NCAyOTY5IAp6CiIgdHJhbnNmb3JtPSJzY2FsZSgwLjAxNTYyNSkiLz4KICAgICA8cGF0aCBpZD0iRGVqYVZ1U2Fucy1PYmxpcXVlLTZhIiBkPSJNIDkyOCAzNTAwIApMIDE1MDMgMzUwMCAKTCA4MTMgLTYzIApMIDgwOSAtNzggClEgNjk0IC02NzUgNTQ0IC04OTcgClEgNDAzIC0xMTA2IDEzMiAtMTIxOCAKUSAtMTM4IC0xMzMxIC01MDYgLTEzMzEgCkwgLTcyMiAtMTMzMSAKTCAtNjI4IC04NDQgCkwgLTQ4MSAtODQ0IApRIC0xNDQgLTg0NCAtMSAtNzAzIApRIDE0MSAtNTYzIDIzOCAtNjMgCkwgOTI4IDM1MDAgCnoKTSAxMTk3IDQ4NjMgCkwgMTc3MiA0ODYzIApMIDE2MzEgNDEzNCAKTCAxMDU2IDQxMzQgCkwgMTE5NyA0ODYzIAp6CiIgdHJhbnNmb3JtPSJzY2FsZSgwLjAxNTYyNSkiLz4KICAgIDwvZGVmcz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI0RlamFWdVNhbnMtT2JsaXF1ZS03MCIvPgogICAgPHVzZSB4bGluazpocmVmPSIjRGVqYVZ1U2Fucy1PYmxpcXVlLTZhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2My40NzY1NjIgLTE2LjQwNjI1KSBzY2FsZSgwLjcpIi8+CiAgIDwvZz4KICA8L2c+CiA8L2c+Cjwvc3ZnPgo=">는 평가일과 다를 수 있습니다.</p>
+<p><strong>준비</strong><br />
+첫 셀부터 아래로 실행합니다. 앞 노트북의 변수나 인터넷 접속은 필요하지 않습니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 1</span><pre class="python"><code><span class="c1"># 이 셀은 어느 실습에서 시작하셔도 같습니다. 현재 폴더 또는 한 단계 위에서 코드를 찾습니다.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span><span class="o">/</span><span class="s1">'els'</span><span class="o">/</span><span class="s1">'hedging.py'</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">els</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span><span class="p">,</span> <span class="n">pricing</span><span class="p">,</span> <span class="n">reference</span> <span class="k">as</span> <span class="n">ref</span>
+<span class="n">EX</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'examples'</span>
+</code></pre></div></section><div class="text"><h2>1. 독립 가격 표본과 표준오차</h2>
+<p>Z와 −Z는 서로 연결돼 있으므로 두 지급액의 평균을 관측치 한 개로 봅니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 2</span><pre class="python"><code><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">EX</span><span class="o">/</span><span class="s1">'two_star.yaml'</span><span class="p">)</span>
+<span class="n">a</span><span class="o">=</span><span class="n">pricing</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">paths</span><span class="o">=</span><span class="mi">8192</span><span class="p">,</span><span class="n">stream</span><span class="o">=</span><span class="s1">'lesson-price'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'발행가'</span><span class="p">,</span><span class="n">a</span><span class="p">[</span><span class="s1">'premium'</span><span class="p">],</span><span class="s1">'표준오차'</span><span class="p">,</span><span class="n">a</span><span class="p">[</span><span class="s1">'se'</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">pricing</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">'manual'</span><span class="p">,</span><span class="n">initial_premium</span><span class="o">=</span><span class="n">a</span><span class="p">[</span><span class="s1">'premium'</span><span class="p">])[</span><span class="s1">'premium'</span><span class="p">]</span><span class="o">==</span><span class="n">a</span><span class="p">[</span><span class="s1">'premium'</span><span class="p">]</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>발행가 99.2174077926944 표준오차 0.028485038928215214</pre></div></section><div class="text"><h2>2. 가격팀의 견적을 받을 때</h2>
+<p>아래 응답은 계약번호와 단위 확인을 위해 만든 예시입니다. 실제 PI-DeepONet 추론은 수행하지 않습니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 3</span><pre class="python"><code><span class="k">def</span><span class="w"> </span><span class="nf">example_reply</span><span class="p">(</span><span class="n">req</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="n">req</span><span class="p">[</span><span class="s1">'request_id'</span><span class="p">],</span><span class="n">price</span><span class="o">=</span><span class="mi">10</span><span class="o">*</span><span class="n">a</span><span class="p">[</span><span class="s1">'premium'</span><span class="p">],</span><span class="n">face</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+                <span class="n">terms_verified</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">payment_dates_verified</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">model_version</span><span class="o">=</span><span class="s1">'example-only'</span><span class="p">)</span>
+<span class="n">quoted</span><span class="o">=</span><span class="n">pricing</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">'hanyang_deeponet'</span><span class="p">,</span><span class="n">provider</span><span class="o">=</span><span class="n">example_reply</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">quoted</span><span class="p">[</span><span class="s1">'premium'</span><span class="p">],</span><span class="n">a</span><span class="p">[</span><span class="s1">'premium'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">quoted</span><span class="p">)</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>{&#x27;method&#x27;: &#x27;hanyang_deeponet&#x27;, &#x27;premium&#x27;: 99.2174077926944, &#x27;se&#x27;: None, &#x27;model_version&#x27;: &#x27;example-only&#x27;, &#x27;request_id&#x27;: &#x27;30d0fcfb9a41700ae54d9ae7001354b1aa611d4d624e9470616093fdd32b1ea5&#x27;}</pre></div></section><div class="text"><h2>3. 대표 8종 가격 검증 기록 확인</h2>
+<p>각 상품에 262,144경로를 적용한 별도 검증 기록입니다. 아래 셀은 검증 결과를 읽습니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 4</span><pre class="python"><code><span class="kn">from</span><span class="w"> </span><span class="nn">els.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">read</span>
+<span class="n">audit</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'validation'</span><span class="o">/</span><span class="s1">'prices.json'</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>
+<span class="k">assert</span> <span class="n">audit</span><span class="o">.</span><span class="n">passed</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="n">audit</span><span class="p">[[</span><span class="s1">'premium'</span><span class="p">,</span><span class="s1">'se'</span><span class="p">,</span><span class="s1">'paths'</span><span class="p">,</span><span class="s1">'error'</span><span class="p">,</span><span class="s1">'identical_pv_sha'</span><span class="p">]]</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>premium</th>
+<th>se</th>
+<th>paths</th>
+<th>error</th>
+<th>identical_pv_sha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>11690</th>
+<td>100.820127</td>
+<td>0.023449</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>26900</th>
+<td>96.152105</td>
+<td>0.035037</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>7589</th>
+<td>98.975593</td>
+<td>0.027636</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>27232</th>
+<td>98.868013</td>
+<td>0.02287</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>2599</th>
+<td>99.807794</td>
+<td>0.030201</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>22879</th>
+<td>99.805096</td>
+<td>0.020284</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>7179</th>
+<td>98.569787</td>
+<td>0.031215</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>27969</th>
+<td>100.297479</td>
+<td>0.013706</td>
+<td>262144</td>
+<td>0.0</td>
+<td>True</td>
+</tr>
+</tbody>
+</table></div></div></section><div class="text"><h2>직접 확인하기</h2>
+<p>가격팀과 계약서를 맞출 때는 KI 미발생·만기 기준 미달의 정상 지급액과 지급 지연을 꼭 확인하세요. 가격 차이 자체가 헤징 성과 차이로 보일 수 있습니다.</p>
+</div></main><footer><a href="03_forecast.html">← 이전 실습</a><a href="05_funded_account.html">다음 실습 →</a></footer></body></html>

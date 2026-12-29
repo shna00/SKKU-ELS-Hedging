@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>00  |  실습 환경과 결과물을 먼저 확인합니다 · SKKU ELS</title><style>
+:root{color-scheme:only light;--ink:#152b41;--blue:#005ca8;--line:#dce6ee}
+*{box-sizing:border-box}
+html,body{background:#fff;color:var(--ink);margin:0}
+body{font:16px/1.78 'Segoe UI','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,nav,footer{max-width:990px;margin:0 auto;padding:0 30px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+nav{margin-top:26px;border-bottom:1px solid var(--line);padding-bottom:18px}
+footer{margin:50px auto 32px;border-top:1px solid var(--line);padding-top:20px}
+a{color:var(--blue);text-underline-offset:.23em;text-decoration-thickness:1px}
+nav a,footer a{font-weight:600;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+.counter,.label{font-size:13px;color:#47627a;font-weight:600;letter-spacing:.025em}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em}
+h1{font-size:clamp(24px,3.5vw,32px);margin:28px 0 16px}
+h2{font-size:22px;margin:38px 0 10px}
+p,ul,ol{margin:10px 0}li{margin-bottom:6px}
+.notice{color:#395974;font-size:14px;margin-top:20px}
+.cell{margin:22px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.input{border-top:3px solid #729fca;background:#f5f9fc}
+.label{display:block;padding:10px 17px 0;color:#1c5d94}
+.output{border-top:1px solid var(--line);background:white;padding:0 17px 14px;overflow:auto}
+.output .label{color:#116853;padding-left:0}
+code,pre{font:14px/1.65 Consolas,'Liberation Mono',monospace;tab-size:4}
+pre{margin:0;overflow:auto;color:#132f49;white-space:pre;padding:10px 17px 15px}
+.output pre{white-space:pre-wrap;padding:8px 0 0;word-break:normal}
+p code,li code{background:#edf3f8;padding:2px 4px;border-radius:4px}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;white-space:nowrap;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,.text td,.text th{text-align:left}
+thead{background:#eef4f9}tbody tr:hover{background:#f2f9ff}
+img.plot{display:block;max-width:100%;height:auto;margin:14px auto 0;background:white}
+.eq{vertical-align:middle;max-width:100%;height:auto}
+.display{display:block;margin:16px 0;overflow:auto}
+@media(max-width:600px){main,nav,footer{padding-left:16px;padding-right:16px}nav{gap:8px}body{font-size:15px}pre{font-size:13px}}
+@media print{nav,footer,.notice{display:none}pre{white-space:pre-wrap}h1,h2,.label{break-after:avoid}.cell,img{break-inside:avoid}table{font-size:10px}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.python .hll { background-color: #ffffcc }
+.python { background: #f8f8f8; }
+.python .c { color: #3D7B7B; font-style: italic } /* Comment */
+.python .err { border: 1px solid #F00 } /* Error */
+.python .k { color: #008000; font-weight: bold } /* Keyword */
+.python .o { color: #666 } /* Operator */
+.python .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.python .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.python .cp { color: #9C6500 } /* Comment.Preproc */
+.python .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.python .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.python .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.python .gd { color: #A00000 } /* Generic.Deleted */
+.python .ge { font-style: italic } /* Generic.Emph */
+.python .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.python .gr { color: #E40000 } /* Generic.Error */
+.python .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.python .gi { color: #008400 } /* Generic.Inserted */
+.python .go { color: #717171 } /* Generic.Output */
+.python .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.python .gs { font-weight: bold } /* Generic.Strong */
+.python .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.python .gt { color: #04D } /* Generic.Traceback */
+.python .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.python .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.python .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.python .kp { color: #008000 } /* Keyword.Pseudo */
+.python .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.python .kt { color: #B00040 } /* Keyword.Type */
+.python .m { color: #666 } /* Literal.Number */
+.python .s { color: #BA2121 } /* Literal.String */
+.python .na { color: #687822 } /* Name.Attribute */
+.python .nb { color: #008000 } /* Name.Builtin */
+.python .nc { color: #00F; font-weight: bold } /* Name.Class */
+.python .no { color: #800 } /* Name.Constant */
+.python .nd { color: #A2F } /* Name.Decorator */
+.python .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.python .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.python .nf { color: #00F } /* Name.Function */
+.python .nl { color: #767600 } /* Name.Label */
+.python .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.python .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.python .nv { color: #19177C } /* Name.Variable */
+.python .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.python .w { color: #BBB } /* Text.Whitespace */
+.python .mb { color: #666 } /* Literal.Number.Bin */
+.python .mf { color: #666 } /* Literal.Number.Float */
+.python .mh { color: #666 } /* Literal.Number.Hex */
+.python .mi { color: #666 } /* Literal.Number.Integer */
+.python .mo { color: #666 } /* Literal.Number.Oct */
+.python .sa { color: #BA2121 } /* Literal.String.Affix */
+.python .sb { color: #BA2121 } /* Literal.String.Backtick */
+.python .sc { color: #BA2121 } /* Literal.String.Char */
+.python .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.python .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.python .s2 { color: #BA2121 } /* Literal.String.Double */
+.python .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.python .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.python .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.python .sx { color: #008000 } /* Literal.String.Other */
+.python .sr { color: #A45A77 } /* Literal.String.Regex */
+.python .s1 { color: #BA2121 } /* Literal.String.Single */
+.python .ss { color: #19177C } /* Literal.String.Symbol */
+.python .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.python .fm { color: #00F } /* Name.Function.Magic */
+.python .vc { color: #19177C } /* Name.Variable.Class */
+.python .vg { color: #19177C } /* Name.Variable.Global */
+.python .vi { color: #19177C } /* Name.Variable.Instance */
+.python .vm { color: #19177C } /* Name.Variable.Magic */
+.python .il { color: #666 } /* Literal.Number.Integer.Long */
+.python .c1,.python .c,.python .ch{color:#356358}
+.python .mi,.python .mf,.python .o{color:#3d5871}
+</style></head><body>
+<nav><a href="../START_HERE.html#notebooks">실습 목록</a><span class="counter">SKKU ELS　·　1 / 12</span>
+<a href="00_environment_setup.ipynb" download>실행용 .ipynb 저장 ↓</a></nav>
+<main><p class="notice">저장된 코드와 실행 결과를 보여주는 읽기용 화면입니다. 직접 실행하려면 압축을 푼 폴더의
+<strong>notebooks/00_environment_setup.ipynb</strong> 파일을 Jupyter 또는 VS Code에서 여세요.</p>
+<div class="text"><h1>00  |  실습 환경과 결과물을 먼저 확인합니다</h1>
+<p>이 패키지는 발행 약관으로 시나리오를 만들고, 한 계약의 헤지 정책을 학습하고, 주문을 제안합니다.
+첫 실습은 저장된 모델을 불러오기만 합니다. GPU가 없는 노트북에서도 진행할 수 있습니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>순서</th>
+  <th>배울 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>01–04</td>
+  <td>계약과 달력, 시장 추정, 전망, 초기 프리미엄</td>
+</tr>
+<tr>
+  <td>05–08</td>
+  <td>현금계정, 앵커, 잔차망 학습, 5시드 집계</td>
+</tr>
+<tr>
+  <td>09–11</td>
+  <td>후보 교정, 체결·상환 기록, 성과표 해석</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>준비</strong><br />
+첫 셀부터 아래로 실행합니다. 앞 노트북의 변수나 인터넷 접속은 필요하지 않습니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 1</span><pre class="python"><code><span class="c1"># 이 셀은 어느 실습에서 시작하셔도 같습니다. 현재 폴더 또는 한 단계 위에서 코드를 찾습니다.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span><span class="o">/</span><span class="s1">'els'</span><span class="o">/</span><span class="s1">'hedging.py'</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">els</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span><span class="p">,</span> <span class="n">pricing</span><span class="p">,</span> <span class="n">reference</span> <span class="k">as</span> <span class="n">ref</span>
+<span class="n">EX</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'examples'</span>
+</code></pre></div></section><div class="text"><h2>1. 실제로 불러온 버전 읽기</h2>
+<p>Python 3.11과 한양대 가격팀의 지정 패키지 13개를 확인합니다. CUDA 휠의 +cu128은 추가 빌드 정보입니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 2</span><pre class="python"><code><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span>
+<span class="n">pins</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'#'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'=='</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'requirements.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8-sig'</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="s1">'=='</span> <span class="ow">in</span> <span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'#'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([(</span><span class="n">p</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">version</span><span class="p">(</span><span class="n">p</span><span class="p">))</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">pins</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'패키지'</span><span class="p">,</span><span class="s1">'기준'</span><span class="p">,</span><span class="s1">'설치'</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">11</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">version</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'+'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">v</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">pins</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Python'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">' / torch'</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="n">table</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>Python 3.11.18  / torch 2.9.1+cu128</pre><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>패키지</th>
+<th>기준</th>
+<th>설치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>numpy</td>
+<td>2.3.0</td>
+<td>2.3.0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>pandas</td>
+<td>2.3.0</td>
+<td>2.3.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>scipy</td>
+<td>1.16.0</td>
+<td>1.16.0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>scikit-learn</td>
+<td>1.7.1</td>
+<td>1.7.1</td>
+</tr>
+<tr>
+<th>4</th>
+<td>pyarrow</td>
+<td>20.0.0</td>
+<td>20.0.0</td>
+</tr>
+<tr>
+<th>5</th>
+<td>PyYAML</td>
+<td>6.0.2</td>
+<td>6.0.2</td>
+</tr>
+<tr>
+<th>6</th>
+<td>torch</td>
+<td>2.9.1</td>
+<td>2.9.1+cu128</td>
+</tr>
+<tr>
+<th>7</th>
+<td>lightgbm</td>
+<td>4.6.0</td>
+<td>4.6.0</td>
+</tr>
+<tr>
+<th>8</th>
+<td>xgboost</td>
+<td>3.2.0</td>
+<td>3.2.0</td>
+</tr>
+<tr>
+<th>9</th>
+<td>matplotlib</td>
+<td>3.9.2</td>
+<td>3.9.2</td>
+</tr>
+<tr>
+<th>10</th>
+<td>ipykernel</td>
+<td>6.29.5</td>
+<td>6.29.5</td>
+</tr>
+<tr>
+<th>11</th>
+<td>nbconvert</td>
+<td>7.17.1</td>
+<td>7.17.1</td>
+</tr>
+<tr>
+<th>12</th>
+<td>jupyter-core</td>
+<td>5.8.1</td>
+<td>5.8.1</td>
+</tr>
+</tbody>
+</table></div></div></section><div class="text"><h2>2. 대표 한 종목에서 모형을 여는 순서</h2>
+<p>계약 → 발행 시장 → 앙상블과 두 임계값 → 기존 평가 장부 순으로 봅니다. 아래는 이미 학습된 모형입니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 3</span><pre class="python"><code><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">net</span><span class="p">,</span><span class="n">premium</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">gate</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'11690'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">issue</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">assets</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">T</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'초기 자본'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">premium</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span> <span class="s1">'시드 수'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">nets</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'시험 경로 수'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref</span><span class="o">.</span><span class="n">ledger</span><span class="p">(</span><span class="s1">'11690'</span><span class="p">,</span><span class="s1">'ens'</span><span class="p">)[</span><span class="s1">'path_id'</span><span class="p">]))</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">nets</span><span class="p">)</span><span class="o">==</span><span class="mi">5</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>11690 (&#x27;EU0009658145&#x27;, &#x27;HK0000004330&#x27;, &#x27;US78378X1072&#x27;) 2019-04-09 2022-04-04
+초기 자본 100.8201 시드 수 5
+시험 경로 수 1000</pre></div></section><div class="text"><h2>직접 확인하기</h2>
+<p>아래 실습에서 숫자가 다르다면 먼저 13개 행과 실행 커널을 비교하세요. 새 계약에 적용할 때는 07번에서 직접 학습할 수 있습니다.</p>
+</div></main><footer><a href="../START_HERE.html#notebooks">실습 목록</a><a href="01_contract.html">다음 실습 →</a></footer></body></html>

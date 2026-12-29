@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>03  |  현재 가정과 미래 전망을 구분하기 · SKKU ELS</title><style>
+:root{color-scheme:only light;--ink:#152b41;--blue:#005ca8;--line:#dce6ee}
+*{box-sizing:border-box}
+html,body{background:#fff;color:var(--ink);margin:0}
+body{font:16px/1.78 'Segoe UI','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,nav,footer{max-width:990px;margin:0 auto;padding:0 30px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+nav{margin-top:26px;border-bottom:1px solid var(--line);padding-bottom:18px}
+footer{margin:50px auto 32px;border-top:1px solid var(--line);padding-top:20px}
+a{color:var(--blue);text-underline-offset:.23em;text-decoration-thickness:1px}
+nav a,footer a{font-weight:600;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+.counter,.label{font-size:13px;color:#47627a;font-weight:600;letter-spacing:.025em}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em}
+h1{font-size:clamp(24px,3.5vw,32px);margin:28px 0 16px}
+h2{font-size:22px;margin:38px 0 10px}
+p,ul,ol{margin:10px 0}li{margin-bottom:6px}
+.notice{color:#395974;font-size:14px;margin-top:20px}
+.cell{margin:22px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.input{border-top:3px solid #729fca;background:#f5f9fc}
+.label{display:block;padding:10px 17px 0;color:#1c5d94}
+.output{border-top:1px solid var(--line);background:white;padding:0 17px 14px;overflow:auto}
+.output .label{color:#116853;padding-left:0}
+code,pre{font:14px/1.65 Consolas,'Liberation Mono',monospace;tab-size:4}
+pre{margin:0;overflow:auto;color:#132f49;white-space:pre;padding:10px 17px 15px}
+.output pre{white-space:pre-wrap;padding:8px 0 0;word-break:normal}
+p code,li code{background:#edf3f8;padding:2px 4px;border-radius:4px}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;white-space:nowrap;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,.text td,.text th{text-align:left}
+thead{background:#eef4f9}tbody tr:hover{background:#f2f9ff}
+img.plot{display:block;max-width:100%;height:auto;margin:14px auto 0;background:white}
+.eq{vertical-align:middle;max-width:100%;height:auto}
+.display{display:block;margin:16px 0;overflow:auto}
+@media(max-width:600px){main,nav,footer{padding-left:16px;padding-right:16px}nav{gap:8px}body{font-size:15px}pre{font-size:13px}}
+@media print{nav,footer,.notice{display:none}pre{white-space:pre-wrap}h1,h2,.label{break-after:avoid}.cell,img{break-inside:avoid}table{font-size:10px}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.python .hll { background-color: #ffffcc }
+.python { background: #f8f8f8; }
+.python .c { color: #3D7B7B; font-style: italic } /* Comment */
+.python .err { border: 1px solid #F00 } /* Error */
+.python .k { color: #008000; font-weight: bold } /* Keyword */
+.python .o { color: #666 } /* Operator */
+.python .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.python .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.python .cp { color: #9C6500 } /* Comment.Preproc */
+.python .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.python .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.python .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.python .gd { color: #A00000 } /* Generic.Deleted */
+.python .ge { font-style: italic } /* Generic.Emph */
+.python .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.python .gr { color: #E40000 } /* Generic.Error */
+.python .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.python .gi { color: #008400 } /* Generic.Inserted */
+.python .go { color: #717171 } /* Generic.Output */
+.python .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.python .gs { font-weight: bold } /* Generic.Strong */
+.python .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.python .gt { color: #04D } /* Generic.Traceback */
+.python .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.python .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.python .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.python .kp { color: #008000 } /* Keyword.Pseudo */
+.python .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.python .kt { color: #B00040 } /* Keyword.Type */
+.python .m { color: #666 } /* Literal.Number */
+.python .s { color: #BA2121 } /* Literal.String */
+.python .na { color: #687822 } /* Name.Attribute */
+.python .nb { color: #008000 } /* Name.Builtin */
+.python .nc { color: #00F; font-weight: bold } /* Name.Class */
+.python .no { color: #800 } /* Name.Constant */
+.python .nd { color: #A2F } /* Name.Decorator */
+.python .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.python .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.python .nf { color: #00F } /* Name.Function */
+.python .nl { color: #767600 } /* Name.Label */
+.python .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.python .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.python .nv { color: #19177C } /* Name.Variable */
+.python .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.python .w { color: #BBB } /* Text.Whitespace */
+.python .mb { color: #666 } /* Literal.Number.Bin */
+.python .mf { color: #666 } /* Literal.Number.Float */
+.python .mh { color: #666 } /* Literal.Number.Hex */
+.python .mi { color: #666 } /* Literal.Number.Integer */
+.python .mo { color: #666 } /* Literal.Number.Oct */
+.python .sa { color: #BA2121 } /* Literal.String.Affix */
+.python .sb { color: #BA2121 } /* Literal.String.Backtick */
+.python .sc { color: #BA2121 } /* Literal.String.Char */
+.python .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.python .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.python .s2 { color: #BA2121 } /* Literal.String.Double */
+.python .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.python .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.python .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.python .sx { color: #008000 } /* Literal.String.Other */
+.python .sr { color: #A45A77 } /* Literal.String.Regex */
+.python .s1 { color: #BA2121 } /* Literal.String.Single */
+.python .ss { color: #19177C } /* Literal.String.Symbol */
+.python .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.python .fm { color: #00F } /* Name.Function.Magic */
+.python .vc { color: #19177C } /* Name.Variable.Class */
+.python .vg { color: #19177C } /* Name.Variable.Global */
+.python .vi { color: #19177C } /* Name.Variable.Instance */
+.python .vm { color: #19177C } /* Name.Variable.Magic */
+.python .il { color: #666 } /* Literal.Number.Integer.Long */
+.python .c1,.python .c,.python .ch{color:#356358}
+.python .mi,.python .mf,.python .o{color:#3d5871}
+</style></head><body>
+<nav><a href="../START_HERE.html#notebooks">실습 목록</a><span class="counter">SKKU ELS　·　4 / 12</span>
+<a href="03_forecast.ipynb" download>실행용 .ipynb 저장 ↓</a></nav>
+<main><p class="notice">저장된 코드와 실행 결과를 보여주는 읽기용 화면입니다. 직접 실행하려면 압축을 푼 폴더의
+<strong>notebooks/03_forecast.ipynb</strong> 파일을 Jupyter 또는 VS Code에서 여세요.</p>
+<div class="text"><h1>03  |  현재 가정과 미래 전망을 구분하기</h1>
+<p>기본 설정은 현재 변동성·배당률·상관을 유지하고, 금리는 오늘 관측한 만기별 곡선을 따릅니다. 전망에는 작성일과 적용 시작일이 모두 필요합니다.</p>
+<p><strong>준비</strong><br />
+첫 셀부터 아래로 실행합니다. 앞 노트북의 변수나 인터넷 접속은 필요하지 않습니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 1</span><pre class="python"><code><span class="c1"># 이 셀은 어느 실습에서 시작하셔도 같습니다. 현재 폴더 또는 한 단계 위에서 코드를 찾습니다.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span><span class="o">/</span><span class="s1">'els'</span><span class="o">/</span><span class="s1">'hedging.py'</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">els</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span><span class="p">,</span> <span class="n">pricing</span><span class="p">,</span> <span class="n">reference</span> <span class="k">as</span> <span class="n">ref</span>
+<span class="n">EX</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'examples'</span>
+</code></pre></div></section><div class="text"><h2>1. 오늘 작성한 장래 전망</h2>
+<p>1월 5일에 이미 확보한 가정이 1월 9일부터 적용됩니다. 날짜는 구간의 시작일입니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 2</span><pre class="python"><code><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">EX</span><span class="o">/</span><span class="s1">'four_star.yaml'</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">sigmas</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span><span class="n">index</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">dates</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">columns</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">assets</span><span class="p">)</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-01-05</th>
+<td>0.22</td>
+<td>0.30</td>
+<td>0.25</td>
+<td>0.20</td>
+</tr>
+<tr>
+<th>2026-01-06</th>
+<td>0.22</td>
+<td>0.30</td>
+<td>0.25</td>
+<td>0.20</td>
+</tr>
+<tr>
+<th>2026-01-07</th>
+<td>0.22</td>
+<td>0.30</td>
+<td>0.25</td>
+<td>0.20</td>
+</tr>
+<tr>
+<th>2026-01-08</th>
+<td>0.22</td>
+<td>0.30</td>
+<td>0.25</td>
+<td>0.20</td>
+</tr>
+<tr>
+<th>2026-01-09</th>
+<td>0.24</td>
+<td>0.32</td>
+<td>0.28</td>
+<td>0.22</td>
+</tr>
+<tr>
+<th>2026-01-12</th>
+<td>0.24</td>
+<td>0.32</td>
+<td>0.28</td>
+<td>0.22</td>
+</tr>
+<tr>
+<th>2026-01-13</th>
+<td>0.24</td>
+<td>0.32</td>
+<td>0.28</td>
+<td>0.22</td>
+</tr>
+<tr>
+<th>2026-01-14</th>
+<td>0.24</td>
+<td>0.32</td>
+<td>0.28</td>
+<td>0.22</td>
+</tr>
+<tr>
+<th>2026-01-15</th>
+<td>0.24</td>
+<td>0.32</td>
+<td>0.28</td>
+<td>0.22</td>
+</tr>
+</tbody>
+</table></div></div></section><div class="text"><h2>2. 운용 중 시장을 다시 측정한 경우</h2>
+<p>발행일 가격을 고정한 채, 이미 끝난 구간을 그대로 유지하고 남은 구간만 바꿉니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 3</span><pre class="python"><code><span class="n">day</span><span class="o">=</span><span class="mi">2</span>
+<span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s1">'as_of'</span><span class="p">:</span><span class="n">m</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="n">day</span><span class="p">],</span> <span class="s1">'sigma'</span><span class="p">:[</span><span class="mf">.33</span><span class="p">,</span><span class="mf">.25</span><span class="p">,</span><span class="mf">.22</span><span class="p">,</span><span class="mf">.18</span><span class="p">],</span> <span class="s1">'forecast'</span><span class="p">:[],</span>
+        <span class="s1">'zero_curve'</span><span class="p">:{</span><span class="s1">'tenors'</span><span class="p">:[</span><span class="mf">.25</span><span class="p">,</span><span class="mf">1.</span><span class="p">],</span><span class="s1">'rates'</span><span class="p">:[</span><span class="mf">.01</span><span class="p">,</span><span class="mf">.015</span><span class="p">]}}</span>
+<span class="n">m2</span><span class="p">,</span><span class="n">c2</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">refresh</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">day</span><span class="p">,</span><span class="n">update</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_close</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">discount</span><span class="p">[:</span><span class="n">day</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span><span class="n">m</span><span class="o">.</span><span class="n">discount</span><span class="p">[:</span><span class="n">day</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_close</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">sigmas</span><span class="p">[:</span><span class="n">day</span><span class="p">],</span><span class="n">m</span><span class="o">.</span><span class="n">sigmas</span><span class="p">[:</span><span class="n">day</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="n">day</span><span class="p">],</span><span class="n">m2</span><span class="o">.</span><span class="n">sigmas</span><span class="p">[</span><span class="n">day</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'만기 지급 할인'</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">pay_df</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">T</span><span class="p">],</span> <span class="s1">'→'</span><span class="p">,</span> <span class="n">c2</span><span class="o">.</span><span class="n">pay_df</span><span class="p">[</span><span class="n">c2</span><span class="o">.</span><span class="n">T</span><span class="p">])</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>2026-01-07 [0.33, 0.25, 0.22, 0.18]
+만기 지급 할인 0.9987678829679357 → 0.9994795875163703</pre></div></section><div class="text"><h2>3. 미래 정보를 넣으면 어떻게 될까요?</h2>
+<p>의도적으로 하루 늦게 만들어진 자료를 넣어 봅니다. 예외가 발생해야 통과한 것입니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 4</span><pre class="python"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">refresh</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">day</span><span class="p">,</span><span class="nb">dict</span><span class="p">(</span><span class="n">update</span><span class="p">,</span><span class="n">as_of</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">dates</span><span class="p">[</span><span class="n">day</span><span class="o">+</span><span class="mi">1</span><span class="p">]))</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'입력 거절'</span><span class="p">,</span><span class="n">error</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s1">'미래의 자료를 허용했습니다.'</span><span class="p">)</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>입력 거절 관측일과 운용일이 일치하지 않습니다.</pre></div></section><div class="text"><h2>직접 확인하기</h2>
+<p>실현 정보가 사후에 수정되었다면 날짜 표시만으로는 선행정보 사용을 막을 수 없습니다. 제공자가 실제 입수 시각도 별도 기록해야 합니다. 부모 가중치는 자동으로 바뀌지 않습니다.</p>
+</div></main><footer><a href="02_market.html">← 이전 실습</a><a href="04_premium.html">다음 실습 →</a></footer></body></html>

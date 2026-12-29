@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>09  |  후보 제안과 독립 검사를 분리하기 · SKKU ELS</title><style>
+:root{color-scheme:only light;--ink:#152b41;--blue:#005ca8;--line:#dce6ee}
+*{box-sizing:border-box}
+html,body{background:#fff;color:var(--ink);margin:0}
+body{font:16px/1.78 'Segoe UI','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,nav,footer{max-width:990px;margin:0 auto;padding:0 30px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+nav{margin-top:26px;border-bottom:1px solid var(--line);padding-bottom:18px}
+footer{margin:50px auto 32px;border-top:1px solid var(--line);padding-top:20px}
+a{color:var(--blue);text-underline-offset:.23em;text-decoration-thickness:1px}
+nav a,footer a{font-weight:600;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+.counter,.label{font-size:13px;color:#47627a;font-weight:600;letter-spacing:.025em}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em}
+h1{font-size:clamp(24px,3.5vw,32px);margin:28px 0 16px}
+h2{font-size:22px;margin:38px 0 10px}
+p,ul,ol{margin:10px 0}li{margin-bottom:6px}
+.notice{color:#395974;font-size:14px;margin-top:20px}
+.cell{margin:22px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.input{border-top:3px solid #729fca;background:#f5f9fc}
+.label{display:block;padding:10px 17px 0;color:#1c5d94}
+.output{border-top:1px solid var(--line);background:white;padding:0 17px 14px;overflow:auto}
+.output .label{color:#116853;padding-left:0}
+code,pre{font:14px/1.65 Consolas,'Liberation Mono',monospace;tab-size:4}
+pre{margin:0;overflow:auto;color:#132f49;white-space:pre;padding:10px 17px 15px}
+.output pre{white-space:pre-wrap;padding:8px 0 0;word-break:normal}
+p code,li code{background:#edf3f8;padding:2px 4px;border-radius:4px}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;white-space:nowrap;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,.text td,.text th{text-align:left}
+thead{background:#eef4f9}tbody tr:hover{background:#f2f9ff}
+img.plot{display:block;max-width:100%;height:auto;margin:14px auto 0;background:white}
+.eq{vertical-align:middle;max-width:100%;height:auto}
+.display{display:block;margin:16px 0;overflow:auto}
+@media(max-width:600px){main,nav,footer{padding-left:16px;padding-right:16px}nav{gap:8px}body{font-size:15px}pre{font-size:13px}}
+@media print{nav,footer,.notice{display:none}pre{white-space:pre-wrap}h1,h2,.label{break-after:avoid}.cell,img{break-inside:avoid}table{font-size:10px}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.python .hll { background-color: #ffffcc }
+.python { background: #f8f8f8; }
+.python .c { color: #3D7B7B; font-style: italic } /* Comment */
+.python .err { border: 1px solid #F00 } /* Error */
+.python .k { color: #008000; font-weight: bold } /* Keyword */
+.python .o { color: #666 } /* Operator */
+.python .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.python .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.python .cp { color: #9C6500 } /* Comment.Preproc */
+.python .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.python .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.python .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.python .gd { color: #A00000 } /* Generic.Deleted */
+.python .ge { font-style: italic } /* Generic.Emph */
+.python .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.python .gr { color: #E40000 } /* Generic.Error */
+.python .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.python .gi { color: #008400 } /* Generic.Inserted */
+.python .go { color: #717171 } /* Generic.Output */
+.python .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.python .gs { font-weight: bold } /* Generic.Strong */
+.python .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.python .gt { color: #04D } /* Generic.Traceback */
+.python .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.python .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.python .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.python .kp { color: #008000 } /* Keyword.Pseudo */
+.python .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.python .kt { color: #B00040 } /* Keyword.Type */
+.python .m { color: #666 } /* Literal.Number */
+.python .s { color: #BA2121 } /* Literal.String */
+.python .na { color: #687822 } /* Name.Attribute */
+.python .nb { color: #008000 } /* Name.Builtin */
+.python .nc { color: #00F; font-weight: bold } /* Name.Class */
+.python .no { color: #800 } /* Name.Constant */
+.python .nd { color: #A2F } /* Name.Decorator */
+.python .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.python .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.python .nf { color: #00F } /* Name.Function */
+.python .nl { color: #767600 } /* Name.Label */
+.python .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.python .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.python .nv { color: #19177C } /* Name.Variable */
+.python .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.python .w { color: #BBB } /* Text.Whitespace */
+.python .mb { color: #666 } /* Literal.Number.Bin */
+.python .mf { color: #666 } /* Literal.Number.Float */
+.python .mh { color: #666 } /* Literal.Number.Hex */
+.python .mi { color: #666 } /* Literal.Number.Integer */
+.python .mo { color: #666 } /* Literal.Number.Oct */
+.python .sa { color: #BA2121 } /* Literal.String.Affix */
+.python .sb { color: #BA2121 } /* Literal.String.Backtick */
+.python .sc { color: #BA2121 } /* Literal.String.Char */
+.python .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.python .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.python .s2 { color: #BA2121 } /* Literal.String.Double */
+.python .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.python .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.python .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.python .sx { color: #008000 } /* Literal.String.Other */
+.python .sr { color: #A45A77 } /* Literal.String.Regex */
+.python .s1 { color: #BA2121 } /* Literal.String.Single */
+.python .ss { color: #19177C } /* Literal.String.Symbol */
+.python .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.python .fm { color: #00F } /* Name.Function.Magic */
+.python .vc { color: #19177C } /* Name.Variable.Class */
+.python .vg { color: #19177C } /* Name.Variable.Global */
+.python .vi { color: #19177C } /* Name.Variable.Instance */
+.python .vm { color: #19177C } /* Name.Variable.Magic */
+.python .il { color: #666 } /* Literal.Number.Integer.Long */
+.python .c1,.python .c,.python .ch{color:#356358}
+.python .mi,.python .mf,.python .o{color:#3d5871}
+</style></head><body>
+<nav><a href="../START_HERE.html#notebooks">실습 목록</a><span class="counter">SKKU ELS　·　10 / 12</span>
+<a href="09_weighted_bgdh.ipynb" download>실행용 .ipynb 저장 ↓</a></nav>
+<main><p class="notice">저장된 코드와 실행 결과를 보여주는 읽기용 화면입니다. 직접 실행하려면 압축을 푼 폴더의
+<strong>notebooks/09_weighted_bgdh.ipynb</strong> 파일을 Jupyter 또는 VS Code에서 여세요.</p>
+<div class="text"><h1>09  |  후보 제안과 독립 검사를 분리하기</h1>
+<p>Weighted BGDH는 오늘의 보유량만 바꾸고 내일부터 같은 부모가 헤지한다는 가정으로 평가합니다. 실제 내일이 되면 그 시점의 가격을 다시 관측해 교정합니다. 먼저 2자산 연습용 모형과 내부 경로 64개로 절차를 확인합니다. 마지막에는 11690회에 저장된 앙상블을 불러와 기각과 승인 사례를 비교합니다.</p>
+<p><strong>준비</strong><br />
+첫 셀부터 아래로 실행합니다. 앞 노트북의 변수나 인터넷 접속은 필요하지 않습니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 1</span><pre class="python"><code><span class="c1"># 이 셀은 어느 실습에서 시작하셔도 같습니다. 현재 폴더 또는 한 단계 위에서 코드를 찾습니다.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span><span class="o">/</span><span class="s1">'els'</span><span class="o">/</span><span class="s1">'hedging.py'</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">els</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span><span class="p">,</span> <span class="n">pricing</span><span class="p">,</span> <span class="n">reference</span> <span class="k">as</span> <span class="n">ref</span>
+<span class="n">EX</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'examples'</span>
+</code></pre></div></section><div class="text"><h2>1. 연습용 앙상블 만들기</h2>
+</div><section class="cell"><div class="input"><span class="label">코드 2</span><pre class="python"><code><span class="kn">from</span><span class="w"> </span><span class="nn">els</span><span class="w"> </span><span class="kn">import</span> <span class="n">experiment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+    <span class="n">bundle</span><span class="o">=</span><span class="n">experiment</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">EX</span><span class="o">/</span><span class="s1">'two_star.yaml'</span><span class="p">,</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span><span class="o">/</span><span class="s1">'model'</span><span class="p">,</span><span class="n">price_options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">paths</span><span class="o">=</span><span class="mi">2048</span><span class="p">),</span>
+         <span class="n">fit_options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">batch_paths</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span><span class="n">max_updates</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">validation_paths</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span><span class="n">calibration_paths</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span><span class="n">validate_every</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">net</span><span class="p">,</span><span class="n">premium</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">g</span><span class="o">=</span><span class="n">bundle</span>
+</code></pre></div></section><div class="text"><h2>2. 현재 보유, 부모 주문, 교정 후보의 비교</h2>
+<p>첫 난수 A를 공유해 후보를 비교합니다. 선택된 한 후보만 독립 난수 B로 검사합니다. 정식 계산은 각각 8,192경로입니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 3</span><pre class="python"><code><span class="kn">from</span><span class="w"> </span><span class="nn">els.stable48</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">els.correction</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeightedPolicy</span>
+<span class="n">p</span><span class="o">=</span><span class="n">Parent</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">net</span><span class="p">)</span>
+<span class="n">policy</span><span class="o">=</span><span class="n">WeightedPolicy</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">,</span><span class="n">gate_u</span><span class="o">=</span><span class="n">g</span><span class="p">,</span><span class="n">inner_paths</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span><span class="n">scenario_chunk</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span><span class="n">record_candidates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">s</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">sigma</span><span class="o">.</span><span class="n">new_full</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="n">m</span><span class="o">.</span><span class="n">dim</span><span class="p">),</span><span class="mf">100.</span><span class="p">)</span>
+<span class="n">y</span><span class="p">,</span><span class="n">_</span><span class="o">=</span><span class="n">policy</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">c</span><span class="o">.</span><span class="n">initial_hit</span><span class="p">]),</span><span class="n">c</span><span class="o">.</span><span class="n">initial_eligibility</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+               <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="n">cash</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">new_tensor</span><span class="p">([</span><span class="n">premium</span><span class="p">]))</span>
+<span class="n">diag</span><span class="o">=</span><span class="n">policy</span><span class="o">.</span><span class="n">last_diagnostic</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'parent_target'</span><span class="p">,</span><span class="s1">'screen_target'</span><span class="p">,</span><span class="s1">'checked_rows'</span><span class="p">,</span><span class="s1">'labels'</span><span class="p">,</span><span class="s1">'selected_target'</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">diag</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>parent_target [[0.0012034532963880562, 0.0018074590501646437]]
+screen_target [[0.0012034532963880562, 0.0018074590501646437]]
+checked_rows []
+labels [&#x27;parent&#x27;]
+selected_target [[0.0012034532963880562, 0.0018074590501646437]]</pre></div></section><div class="text"><h2>3. 독립 검사를 해석하는 방법</h2>
+<p>점수 차이는 후보의 공동점수에서 부모의 공동점수를 뺀 값입니다. 음수일수록 후보에 유리합니다. 표본 B에서 대칭 경로 두 개를 한 쌍으로 묶어 차이의 평균과 불확실성을 계산합니다. 평균이 최소 개선폭을 넘을 만큼 음수이고 95% 단측 근사 상한이 0 이하일 때만 후보를 채택합니다.</p>
+<p>위에서 checked_rows가 비어 있다면 표본 A의 선별을 통과한 후보가 없어 B 검사를 생략한 것입니다. 아래에서 screened가 0인지 확인하세요. B 검사에서 기각된 경우와 구분해야 합니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 4</span><pre class="python"><code><span class="nb">print</span><span class="p">(</span><span class="n">diag</span><span class="p">[</span><span class="s1">'gate_counts'</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">torch</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">&lt;=</span><span class="n">m</span><span class="o">.</span><span class="n">cap</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">bank</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">m</span><span class="o">.</span><span class="n">device</span><span class="p">),</span><span class="n">policy</span><span class="o">.</span><span class="n">guard_bank</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">m</span><span class="o">.</span><span class="n">device</span><span class="p">))</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><pre>{&#x27;decisions&#x27;: 1, &#x27;screen_none&#x27;: 1, &#x27;screened&#x27;: 0, &#x27;accepted_hold&#x27;: 0, &#x27;accepted_proposal&#x27;: 0, &#x27;screen_candidates&#x27;: 3, &#x27;screen_weighted&#x27;: 3, &#x27;accepted&#x27;: 0, &#x27;reject_weighted&#x27;: 0, &#x27;inconclusive&#x27;: 0}</pre></div></section><div class="text"><h2>4. 11690회 모형으로 기각과 승인을 비교하기</h2>
+<p>11690회의 발행 조건과 학습된 앙상블을 사용합니다. <strong>만기 직전의 가격, KI 이력, 보유량과 현금은 실습을 위해 설정한 가상 상태입니다.</strong> 발행일부터 만기까지 이어진 실제 관측 경로나 공식 성과표의 평가 경로로 해석하지 마세요.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>시점</th>
+  <th>비교할 상태</th>
+  <th style="text-align:right">A 탐색용 내부 경로</th>
+  <th style="text-align:right">B 검사 대상 한 건당 독립 경로</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>발행일</td>
+  <td>최초 상태 1개</td>
+  <td style="text-align:right">64개</td>
+  <td style="text-align:right">64개</td>
+</tr>
+<tr>
+  <td>만기 직전</td>
+  <td>서로 다른 가상 상태 3개</td>
+  <td style="text-align:right">8,192개</td>
+  <td style="text-align:right">8,192개</td>
+</tr>
+</tbody>
+</table></div>
+<p>발행일에는 남은 기간이 길어 실습 시간을 줄이려고 내부 경로를 64개로 줄였습니다. 만기 직전에는 정식 계산과 같은 8,192개를 사용합니다. B에서는 A에서 선별한 후보와 부모를 같은 가격 경로에 놓고 비교합니다.</p>
+</div><section class="cell"><div class="input"><span class="label">코드 5</span><pre class="python"><code><span class="kn">from</span><span class="w"> </span><span class="nn">scripts.check_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot</span>
+
+<span class="c1"># 배포된 앙상블을 CPU에서 불러와 두 시점의 주문을 새로 계산합니다.</span>
+<span class="n">cases</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">(</span><span class="s1">'11690'</span><span class="p">,</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">early_n</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span>
+    <span class="c1"># guard에는 실제로 B 검사를 받은 상태만 순서대로 들어 있습니다.</span>
+    <span class="n">guard</span> <span class="o">=</span> <span class="n">case</span><span class="p">[</span><span class="s1">'guard'</span><span class="p">]</span>
+    <span class="n">checked</span> <span class="o">=</span> <span class="p">{</span><span class="n">state</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">state</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">case</span><span class="p">[</span><span class="s1">'checked'</span><span class="p">])}</span>
+    <span class="k">for</span> <span class="n">state</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">case</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]):</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">checked</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="s1">'검사 생략'</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="s1">'승인'</span> <span class="k">if</span> <span class="n">guard</span><span class="p">[</span><span class="s1">'accepted'</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">else</span> <span class="s1">'기각'</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s1">'시점'</span><span class="p">:</span> <span class="s1">'발행일'</span> <span class="k">if</span> <span class="n">case</span><span class="p">[</span><span class="s1">'day'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s1">'만기 직전'</span><span class="p">,</span>
+            <span class="s1">'상태 번호'</span><span class="p">:</span> <span class="n">state</span><span class="p">,</span> <span class="s1">'A 경로 수'</span><span class="p">:</span> <span class="n">case</span><span class="p">[</span><span class="s1">'inner'</span><span class="p">],</span>
+            <span class="s1">'B 경로 수'</span><span class="p">:</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">case</span><span class="p">[</span><span class="s1">'inner'</span><span class="p">],</span>
+            <span class="s1">'점수 차이 평균'</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">guard</span><span class="p">[</span><span class="s1">'mean'</span><span class="p">][</span><span class="n">k</span><span class="p">],</span>
+            <span class="s1">'단측 95% 상한'</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">guard</span><span class="p">[</span><span class="s1">'upper'</span><span class="p">][</span><span class="n">k</span><span class="p">],</span>
+            <span class="s1">'B 판정'</span><span class="p">:</span> <span class="n">decision</span><span class="p">,</span> <span class="s1">'최종 행동'</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span>
+        <span class="p">})</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">'—'</span><span class="p">)</span>
+</code></pre></div><div class="output"><span class="label">실행 결과</span><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>시점</th>
+<th>상태 번호</th>
+<th>A 경로 수</th>
+<th>B 경로 수</th>
+<th>점수 차이 평균</th>
+<th>단측 95% 상한</th>
+<th>B 판정</th>
+<th>최종 행동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>발행일</td>
+<td>0</td>
+<td>64</td>
+<td>64</td>
+<td>0.15287</td>
+<td>0.33518</td>
+<td>기각</td>
+<td>parent</td>
+</tr>
+<tr>
+<th>1</th>
+<td>만기 직전</td>
+<td>0</td>
+<td>8192</td>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+<td>검사 생략</td>
+<td>hold</td>
+</tr>
+<tr>
+<th>2</th>
+<td>만기 직전</td>
+<td>1</td>
+<td>8192</td>
+<td>8192</td>
+<td>-3.03649</td>
+<td>-2.51269</td>
+<td>승인</td>
+<td>proposal</td>
+</tr>
+<tr>
+<th>3</th>
+<td>만기 직전</td>
+<td>2</td>
+<td>8192</td>
+<td>8192</td>
+<td>-0.02727</td>
+<td>-0.02427</td>
+<td>승인</td>
+<td>proposal</td>
+</tr>
+</tbody>
+</table></div></div></section><div class="text"><h3>표 읽기</h3>
+<ul>
+<li>발행일에는 A에서 선별한 후보가 B에서 부모보다 높은 점수를 받아 기각됩니다. 최종 행동은 부모 주문을 따르는 parent입니다.</li>
+<li>만기 직전 상태 0은 부모가 직전 보유량을 유지하는 경우입니다. B 검사를 생략해 점수 차이는 공란으로 두고 hold로 표시합니다.</li>
+<li>만기 직전 상태 1과 2에서는 점수 차이 평균과 단측 상한이 모두 음수여서 수정 주문을 승인합니다. 최종 행동은 proposal입니다.</li>
+</ul>
+<p>이 판정은 각 상태에서 후보와 부모를 비교한 결과입니다. 경로 수를 늘리면 항상 승인된다는 의미는 없습니다. 두 시점에서는 시장 상태와 잔여 기간도 다릅니다.</p>
+</div><div class="text"><h2>직접 확인하기</h2>
+<p>독립 검사는 매 시점의 조건부 공동점수에 적용합니다. 최종 MSE와 CVaR99가 모두 좋아진다는 보장은 없습니다. 표본 수·거래비용·경계 근처의 주문 부호에 민감할 수 있습니다.</p>
+</div></main><footer><a href="08_ensemble.html">← 이전 실습</a><a href="10_daily_hedge.html">다음 실습 →</a></footer></body></html>

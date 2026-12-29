@@ -1,5 +1,9 @@
 # 기술이전 당일 시연 순서
 
+**오프라인 실습**　[최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)을 모두 풀고 `START_HERE.html`을 브라우저에서 여세요. **실습 노트 12개 보기**를 누르면 흰 배경에 설명, 코드, 표와 그림이 함께 열립니다. 코드를 실행하려면 Jupyter 또는 VS Code에서 `notebooks` 폴더의 `.ipynb` 파일을 여세요.
+
+[주제별 실습](../notebooks/README.md) · [상품별 그림](../results/reference/README.md)
+
 ## 추천 진행 시간은 40분입니다
 
 전체 학습을 기다릴 필요 없이 미리 실행한 노트북과 배포한 체크포인트로 진행합니다. 대면 실습은 기업 환경에서 새 가상환경을 만든 뒤 시작하세요.

@@ -21,9 +21,14 @@ test_liquidation_and_dates (test_market.MarketTests.test_liquidation_and_dates) 
 test_lizard_priority_expiry_and_multiple_flags (test_market.MarketTests.test_lizard_priority_expiry_and_multiple_flags) ... ok
 test_par_swap_curve (test_market.MarketTests.test_par_swap_curve) ... ok
 test_sba_calibration_guard (test_market.MarketTests.test_sba_calibration_guard) ... ok
+test_code_cells_and_light_theme (test_reading.TestReading.test_code_cells_and_light_theme) ... ok
+test_home_opens_html (test_reading.TestReading.test_home_opens_html) ... ok
+test_performance_figure (test_reading.TestReading.test_performance_figure) ... ok
 test_all_24_reference_scores (test_report.Reports.test_all_24_reference_scores) ... ok
 test_independent_html_and_csv (test_report.Reports.test_independent_html_and_csv) ... ok
+test_new_product_outside_zoom_window (test_report.Reports.test_new_product_outside_zoom_window) ... ok
 test_reject_unmatched_or_missing_paths (test_report.Reports.test_reject_unmatched_or_missing_paths) ... ok
+test_zoom_and_full_range_keep_boundary_and_tail_counts (test_report.Reports.test_zoom_and_full_range_keep_boundary_and_tail_counts) ... ok
 test_calendar_and_many_lizards (test_training.Training.test_calendar_and_many_lizards) ... ok
 test_early_stop_separates_records_and_material_progress (test_training.Training.test_early_stop_separates_records_and_material_progress) ... ok
 test_noninteger_limit_is_strict (test_training.Training.test_noninteger_limit_is_strict) ... ok
@@ -44,6 +49,6 @@ test_quote_provider_cannot_change_reference (test_workflow.TestWorkflow.test_quo
 test_quote_request_normalization (test_workflow.TestWorkflow.test_quote_request_normalization) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 12.427s
+Ran 47 tests in 11.293s
 
 OK

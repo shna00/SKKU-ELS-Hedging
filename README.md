@@ -1,14 +1,18 @@
 # ELS 헤징 의사결정 시스템
 
-**v1.0.1 · 2026-12-29**  [가격팀과 계약·가격 확인하기](docs/PRICING_HANDOFF.md) · [배포본 검증](validation/REPORT.md) · [학습된 8종으로 바로 주문 조회하기](docs/OPERATIONS.md#대표상품-첫-주문-조회)
+**기술이전 실습 및 성과 자료**  [가격팀과 계약·가격 확인하기](docs/PRICING_HANDOFF.md) · [배포본 검증](validation/REPORT.md) · [학습된 8종으로 바로 주문 조회하기](docs/OPERATIONS.md#대표상품-첫-주문-조회)
 
 계약을 한 번 등록하고 발행일 시장과 비용 조건을 정합니다. 미래 경로를 모의 생성해 **계약별 앵커와 5시드 Residual DH**를 학습하고, **Weighted BGDH**로 오늘의 목표 보유량을 검사합니다. 운용 중에는 다음 날짜의 종가와 체결 내역을 받아 포지션과 현금을 갱신합니다. 상환이 확정된 날 전량 청산하고 지급일까지의 현금흐름을 구분합니다.
+
+**오프라인 실습**　[최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)을 모두 풀고 `START_HERE.html`을 브라우저에서 여세요. **실습 노트 12개 보기**를 누르면 흰 배경에 설명, 코드, 표와 그림이 함께 열립니다. 코드를 실행하려면 Jupyter 또는 VS Code에서 `notebooks` 폴더의 `.ipynb` 파일을 여세요.
+
+[실습 목록](notebooks/README.md) · [8개 상품의 산점도와 PnL 분포](results/reference/README.md)
 
 **이 패키지에서 바로 할 수 있는 일**
 
 |목적|먼저 열 파일|
 |---|---|
-|8개 대표상품의 성과와 PnL 그림 보기|[기존 결과 열기](results/reference/index.html) · [수치표 CSV](results/reference/summary.csv)|
+|8개 대표상품의 성과와 PnL 그림 보기|[상품별 그림](results/reference/README.md) · 압축 해제 후 `results/reference/index.html` 열기 · [수치표 CSV](results/reference/summary.csv)|
 |재현 수준과 남은 차이 확인|[검증 보고서](validation/REPORT.md) · [원본 코드 대조](validation/comparison.md) · [민감도 사례](docs/NUMERICS.md)|
 |가격팀과 같은 환경으로 준비|[설치 안내](docs/INSTALL.md) · [환경 점검 결과](validation/environment_cuda.json)|
 |교안으로 기술이전 진행|[수업 순서와 발표 시연](docs/WORKSHOP.md) · [첫 노트북](notebooks/00_environment_setup.ipynb)|

@@ -12,16 +12,16 @@
  "baselines": {
   "els8_ensemble_20261224": {
    "counts": {
-    "spans": 625,
+    "spans": 627,
     "source_lines": 4842,
-    "delivery_lines": 6210,
+    "delivery_lines": 6522,
     "source_only": 16,
     "matching_text": 1512,
     "changed": 21,
     "same": 1,
-    "delivery_only": 22,
+    "delivery_only": 24,
     "source_files": 38,
-    "delivery_files": 44
+    "delivery_files": 46
    },
    "files": [
     {
@@ -6062,8 +6062,8 @@
      "source": null,
      "delivery": {
       "name": "els/report.py",
-      "lines": 304,
-      "sha256": "8dc1f616cab03a0bb6df8c0d905286303747b63f4321eda39b2236ed052f11fe"
+      "lines": 374,
+      "sha256": "e28a8ee546af68ed3c8e5b5d793072a17b18927a83685f66651d164ddf00a482"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -6073,9 +6073,9 @@
        0,
        0,
        0,
-       304,
+       374,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "8dc1f616cab03a0bb6df8c0d905286303747b63f4321eda39b2236ed052f11fe"
+       "e28a8ee546af68ed3c8e5b5d793072a17b18927a83685f66651d164ddf00a482"
       ]
      ]
     },
@@ -6250,6 +6250,27 @@
     {
      "source": null,
      "delivery": {
+      "name": "scripts/render_notes.py",
+      "lines": 151,
+      "sha256": "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       151,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
       "name": "scripts/run_notebooks.py",
       "lines": 57,
       "sha256": "ca3fb515fc45831092c0dd9ff9d4f173977a0f3491e61e05d4a76d7c405a8788"
@@ -6397,9 +6418,9 @@
     {
      "source": null,
      "delivery": {
-      "name": "tests/test_report.py",
-      "lines": 63,
-      "sha256": "3ac3f7becc3a93131a64a5641941197fcee5ff62bce58fcf9a2521b2c15e911d"
+      "name": "tests/test_reading.py",
+      "lines": 42,
+      "sha256": "50cd9c0641c7ef2b5083f1170ab91b5c679b1e26ceac7fc1c44fee5c55666e89"
      },
      "status": "delivery_only",
      "role": "이관 모듈 회귀검사",
@@ -6409,9 +6430,30 @@
        0,
        0,
        0,
-       63,
+       42,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "3ac3f7becc3a93131a64a5641941197fcee5ff62bce58fcf9a2521b2c15e911d"
+       "50cd9c0641c7ef2b5083f1170ab91b5c679b1e26ceac7fc1c44fee5c55666e89"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "tests/test_report.py",
+      "lines": 112,
+      "sha256": "fde80c6dbc3091f3dd03fe7fdd092ed0f9105795f40938597aee6d53048b1959"
+     },
+     "status": "delivery_only",
+     "role": "이관 모듈 회귀검사",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       112,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "fde80c6dbc3091f3dd03fe7fdd092ed0f9105795f40938597aee6d53048b1959"
       ]
      ]
     },
@@ -6461,16 +6503,16 @@
   },
   "els8_repeat_20261227": {
    "counts": {
-    "spans": 599,
+    "spans": 601,
     "source_lines": 4863,
-    "delivery_lines": 6210,
+    "delivery_lines": 6522,
     "source_only": 16,
     "matching_text": 1491,
     "changed": 19,
     "same": 1,
-    "delivery_only": 24,
+    "delivery_only": 26,
     "source_files": 36,
-    "delivery_files": 44
+    "delivery_files": 46
    },
    "files": [
     {
@@ -12248,8 +12290,8 @@
      "source": null,
      "delivery": {
       "name": "els/report.py",
-      "lines": 304,
-      "sha256": "8dc1f616cab03a0bb6df8c0d905286303747b63f4321eda39b2236ed052f11fe"
+      "lines": 374,
+      "sha256": "e28a8ee546af68ed3c8e5b5d793072a17b18927a83685f66651d164ddf00a482"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -12259,9 +12301,9 @@
        0,
        0,
        0,
-       304,
+       374,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "8dc1f616cab03a0bb6df8c0d905286303747b63f4321eda39b2236ed052f11fe"
+       "e28a8ee546af68ed3c8e5b5d793072a17b18927a83685f66651d164ddf00a482"
       ]
      ]
     },
@@ -12457,6 +12499,27 @@
     {
      "source": null,
      "delivery": {
+      "name": "scripts/render_notes.py",
+      "lines": 151,
+      "sha256": "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       151,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
       "name": "scripts/run_notebooks.py",
       "lines": 57,
       "sha256": "ca3fb515fc45831092c0dd9ff9d4f173977a0f3491e61e05d4a76d7c405a8788"
@@ -12604,9 +12667,9 @@
     {
      "source": null,
      "delivery": {
-      "name": "tests/test_report.py",
-      "lines": 63,
-      "sha256": "3ac3f7becc3a93131a64a5641941197fcee5ff62bce58fcf9a2521b2c15e911d"
+      "name": "tests/test_reading.py",
+      "lines": 42,
+      "sha256": "50cd9c0641c7ef2b5083f1170ab91b5c679b1e26ceac7fc1c44fee5c55666e89"
      },
      "status": "delivery_only",
      "role": "이관 모듈 회귀검사",
@@ -12616,9 +12679,30 @@
        0,
        0,
        0,
-       63,
+       42,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "3ac3f7becc3a93131a64a5641941197fcee5ff62bce58fcf9a2521b2c15e911d"
+       "50cd9c0641c7ef2b5083f1170ab91b5c679b1e26ceac7fc1c44fee5c55666e89"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "tests/test_report.py",
+      "lines": 112,
+      "sha256": "fde80c6dbc3091f3dd03fe7fdd092ed0f9105795f40938597aee6d53048b1959"
+     },
+     "status": "delivery_only",
+     "role": "이관 모듈 회귀검사",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       112,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "fde80c6dbc3091f3dd03fe7fdd092ed0f9105795f40938597aee6d53048b1959"
       ]
      ]
     },

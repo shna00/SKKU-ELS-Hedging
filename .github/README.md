@@ -1,19 +1,29 @@
 # SKKU ELS Hedging
 
-**기술이전 수정판 v1.0.1** · 3년물 ELS 8종 · 계약별 5시드 Residual DH와 Weighted BGDH
+**기술이전 실습 및 성과 자료** · 3년물 ELS 8종 · 계약별 5시드 Residual DH와 Weighted BGDH
 
 발행 조건과 시장 입력을 받아 세 자산의 목표 보유량을 정하고, 거래비용·상환·청산을 반영한 손익을 계산합니다. 교육용 계약과 기존 결과를 함께 제공합니다. 주문을 증권사로 전송하지 않습니다.
 
-**[공식 ZIP과 설치 순서](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.1)** · [기술이전 안내서 및 추가 평가 PDF·CSV](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.0) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
+**[최신 코드와 실습 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)** · [설치 순서](../docs/INSTALL.md) · [기술이전 안내서 및 추가 평가 PDF·CSV](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.0) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
 
 기준판과 같은 동결 모델 및 원장을 사용합니다. v1.0.1에서 외부 견적 확인, 체크포인트 표시와 교정 실습을 보완했습니다. 12월 29일 추가 자료의 누적 2,000경로와 코드에 저장한 기준 1,000경로를 구분해 주세요.
+
+## 실습 노트와 그래프
+
+**오프라인 실습**　[최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)을 모두 풀고 `START_HERE.html`을 브라우저에서 여세요. **실습 노트 12개 보기**를 누르면 흰 배경에 설명, 코드, 표와 그림이 함께 열립니다. 코드를 실행하려면 Jupyter 또는 VS Code에서 `notebooks` 폴더의 `.ipynb` 파일을 여세요.
+
+**[8개 상품의 산점도와 PnL 분포 보기](../results/reference/README.md)** · [실습 목록](../notebooks/README.md) · [실습 11에서 그림 그리기](../notebooks/11_performance_evaluation.ipynb)
+
+![한국투자증권 11690회 상환 시점 산점도와 할인 손익 분포](../results/reference/figures/11690.svg)
+
+왼쪽은 무헤지를 포함한 세 전략의 같은 경로를 보여줍니다. 오른쪽은 두 헤지 전략의 손익을 40개 구간으로 나누어 비교합니다. ZIP의 `results/reference/index.html`에서는 전체 범위로 전환할 수 있습니다.
 
 ## 처음 방문하셨다면
 
 | 하고 싶은 일 | 시작할 곳 |
 |---|---|
 | 결과만 확인 | [8종 성과 CSV](../results/reference/summary.csv) · [검증 범위와 수치 차이](../validation/REPORT.md) |
-| PnL 분포와 산점도 열기 | 저장소 **Releases**에서 `SKKU-ELS-Hedging-Transfer.zip`을 내려받고 압축을 모두 푼 뒤 `START_HERE.html`을 브라우저로 엽니다. GitHub의 HTML 파일 화면에서는 그래프가 실행되지 않습니다. |
+| PnL 분포와 산점도 열기 | [상품별 그림](../results/reference/README.md) · ZIP을 푼 뒤 `START_HERE.html`에서 **대표상품 성과표와 PnL 그림**을 선택하세요. |
 | 실행 환경과 설치 | [Windows 및 Linux 설치](../docs/INSTALL.md) · [전체 명령 모음](../README.md) |
 | 실습 수업 진행 | [기술이전 실습안](../docs/WORKSHOP.md) · [첫 번째 노트북](../notebooks/00_environment_setup.ipynb) |
 | 계약·모수 변경 | [입력 규격](../docs/INPUTS.md) · [대표상품 11690회](../config/11690.yaml) · [2자산 단기 예시](../examples/two_star.yaml) |
