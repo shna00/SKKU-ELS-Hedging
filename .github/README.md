@@ -2,9 +2,27 @@
 
 **기술이전 실습 및 성과 자료** · 3년물 ELS 8종 · 계약별 5시드 Residual DH와 Weighted BGDH
 
-발행 조건과 시장 입력을 받아 세 자산의 목표 보유량을 정하고, 거래비용·상환·청산을 반영한 손익을 계산합니다. 교육용 계약과 기존 결과를 함께 제공합니다. 주문을 증권사로 전송하지 않습니다.
+발행 조건과 시장 입력을 받아 자산별 목표 보유량을 정하고, 거래비용·상환·청산을 반영한 손익을 계산합니다. 교육용 계약과 기존 결과를 함께 제공합니다. 주문을 증권사로 전송하지 않습니다.
 
-**[최신 코드와 실습 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)** · [설치 순서](../docs/INSTALL.md) · [과거 v1.0.0 자료](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.0) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
+**[최신 코드와 실습 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)** · [설치 순서](../docs/INSTALL.md) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
+
+## [새 상품 실행 가이드 · 7단계 바로가기](../docs/QUICKSTART.md)
+
+**처음이라면 1~4단계부터 시작하세요.** 4스타 예제로 입력과 실행을 확인할 수 있습니다. 학습한 모델이 있다면 [7단계 일별 헤징](../docs/QUICKSTART.md#7-일별-헤징-수량-조회)으로 바로 이동하세요.
+
+| 단계별 명령 보기 | 할 일 |
+|---|---|
+| [1. 프로그램 폴더로 이동](../docs/QUICKSTART.md#1-프로그램-폴더로-이동) | Python 환경과 CUDA를 확인합니다. |
+| [2. 새 상품 입력 파일 만들기](../docs/QUICKSTART.md#2-새-상품-입력-파일-만들기) | 4스타 예제를 `runs/my_product.yaml`로 복사합니다. |
+| [3. 상품 조건 수정](../docs/QUICKSTART.md#3-상품-조건-수정) | 계약·조기상환·시장 모수·거래비용을 입력합니다. |
+| [4. 소규모 실행 확인](../docs/QUICKSTART.md#4-소규모-실행-확인) | CPU에서 16경로로 학습과 평가를 시험합니다. |
+| [5. 정규 학습과 평가 실행](../docs/QUICKSTART.md#5-정규-학습과-평가-실행) | GPU에서 새 모델을 학습하고 1,000경로를 평가합니다. |
+| [6. 결과 확인](../docs/QUICKSTART.md#6-결과-확인) | 성과표 `summary.csv`와 그림 `index.html`을 엽니다. |
+| [7. 일별 헤징 수량 조회](../docs/QUICKSTART.md#7-일별-헤징-수량-조회) | `runs/today.json`에 관측일과 종가를 넣고 `order`를 확인합니다. |
+
+[신규 상품 학습 안내서](../docs/NEW_PRODUCT.md) · [상품 및 시장 입력 안내서](../docs/INPUTS.md) · [일별 헤징 운용 안내서](../docs/OPERATIONS.md)
+
+**기존 발표 결과를 확인하시나요?**　[8종 · 2,000경로 재현 명령](../docs/REPRODUCTION.md) · [누적 성과표와 그림](../results/reference/README.md#combined)
 
 ## 실습 노트와 그래프
 
@@ -13,12 +31,6 @@
 [추가 일별 시세 8개](../reference/repeat/markets/) · [경로별 할인손익 16,000행](../results/samples/paths.csv) · [전략별 지표 216행](../results/samples/strategies.csv) · [재현 명령과 확인 순서](../docs/REPRODUCTION.md)
 
 누적 Weighted BGDH의 상품별 평균 MSE는 **5.7711**, 상품별 CVaR99 평균은 **2.7521**입니다. 16,000행의 손실을 한데 모은 CVaR99는 **3.4954**로 3.49를 소폭 넘습니다. 실습 11에서 각 집계 과정을 볼 수 있습니다.
-
-**[새 계약을 새 난수로 처음부터 학습하기](../docs/NEW_PRODUCT.md)**　대표상품의 가중치와 경로 파일을 그대로 두세요. 새 출력 폴더를 지정하면 가격 산출부터 앵커와 잔차망 학습, 교정 및 평가까지 별도로 실행합니다.
-
-~~~console
-python -B -m scripts.new_product examples/two_star.yaml --smoke --output runs/fresh_demo
-~~~
 
 **오프라인 실습**　[최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)을 모두 풀고 `START_HERE.html`을 브라우저에서 여세요. **실습 노트 12개 보기**를 누르면 흰 배경에 설명, 코드, 표와 그림이 함께 열립니다. 코드를 실행하려면 Jupyter 또는 VS Code에서 `notebooks` 폴더의 `.ipynb` 파일을 여세요.
 
@@ -33,15 +45,13 @@ python -B -m scripts.new_product examples/two_star.yaml --smoke --output runs/fr
 | 하고 싶은 일 | 시작할 곳 |
 |---|---|
 | 결과만 확인 | [누적 성과 CSV](../results/reference/combined/summary.csv) · [검증 범위와 수치 차이](../validation/REPORT.md) |
-| PnL 분포와 산점도 열기 | [상품별 그림](../results/reference/README.md) · ZIP을 푼 뒤 `START_HERE.html`에서 **대표상품 성과표와 PnL 그림**을 선택하세요. |
+| PnL 분포와 산점도 열기 | [상품별 그림](../results/reference/README.md) · ZIP을 푼 뒤 `START_HERE.html`에서 **누적 2,000경로 성과와 그림**을 선택하세요. |
 | 실행 환경과 설치 | [Windows 및 Linux 설치](../docs/INSTALL.md) · [전체 명령 모음](../README.md) |
 | 실습 수업 진행 | [기술이전 실습안](../docs/WORKSHOP.md) · [첫 번째 노트북](../notebooks/00_environment_setup.ipynb) |
 | 계약·모수 변경 | [입력 규격](../docs/INPUTS.md) · [대표상품 11690회](../config/11690.yaml) · [2자산 단기 예시](../examples/two_star.yaml) |
 | 수식·주문 확인 | [네트워크와 회계](../docs/ARCHITECTURE.md) · [일별 운용](../docs/OPERATIONS.md) · [수치 민감도](../docs/NUMERICS.md) |
 
 ### 1. 배포 파일 검사
-
-공식 ZIP과 같은 이름의 `.sha256` 파일을 내려받습니다. PowerShell에서 `Get-FileHash .\SKKU-ELS-Hedging-Transfer.zip -Algorithm SHA256`을 실행하고 두 값이 같은지 확인합니다. 배포본과 Git 체크아웃에는 동일한 파일 474개(MANIFEST.json 포함)가 포함됩니다. Git 전용 안내와 설정은 공식 ZIP에서 제외했습니다.
 
 압축을 푼 폴더 또는 복제한 저장소에서 `MANIFEST.json`이 보이는 위치로 이동하세요. Python 3.11 표준 라이브러리만으로 보관된 파일과 기록을 검사할 수 있습니다.
 
