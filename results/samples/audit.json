@@ -1,0 +1,73 @@
+{
+  "unique_shocks": 2000,
+  "contracts": {
+    "11690": {
+      "original": {
+        "max_abs_worst_error": 6.328271240363392e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 5.995204332975845e-15
+      }
+    },
+    "26900": {
+      "original": {
+        "max_abs_worst_error": 3.552713678800501e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 3.552713678800501e-15
+      }
+    },
+    "7589": {
+      "original": {
+        "max_abs_worst_error": 1.6653345369377348e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 1.7763568394002505e-15
+      }
+    },
+    "27232": {
+      "original": {
+        "max_abs_worst_error": 8.548717289613705e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 8.43769498715119e-15
+      }
+    },
+    "2599": {
+      "original": {
+        "max_abs_worst_error": 5.773159728050814e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 5.995204332975845e-15
+      }
+    },
+    "22879": {
+      "original": {
+        "max_abs_worst_error": 3.1086244689504383e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 3.1086244689504383e-15
+      }
+    },
+    "7179": {
+      "original": {
+        "max_abs_worst_error": 4.218847493575595e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 4.773959005888173e-15
+      }
+    },
+    "27969": {
+      "original": {
+        "max_abs_worst_error": 4.551914400963142e-15
+      },
+      "repeat": {
+        "max_abs_worst_error": 5.10702591327572e-15
+      }
+    }
+  },
+  "sample_hashes": {
+    "original": "0161abeaabfcdfbc8ac11467abae781e81dcd2b924844d1a48595298817d4ee1",
+    "repeat": "555f29e5aefde5a1d4259a3327cea0440ca3947ceb5ac90edd10ac69c0322267"
+  }
+}

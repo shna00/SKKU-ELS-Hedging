@@ -110,3 +110,53 @@ class Reports(unittest.TestCase):
                     rec = read(reference.REF / "ledger" / f"{issue}_{key}_final.json")
                     for field in ("mse", "he_cvar99", "rho", "joint", "avg_fees", "mean", "std"):
                         self.assertAlmostEqual(float(row[field]), rec["metrics"][field], places=11)
+
+    def test_repeat_and_combined_reports(self):
+        # 원본 두 회차를 직접 연결하여 누적 경로 수·MSE·최악 1%를 독립적으로 대조한다.
+        with tempfile.TemporaryDirectory() as folder:
+            root = report.references(folder).parent
+            gallery = (root / "README.md").read_text(encoding="utf-8")
+            links = re.findall(r'\]\(([^#)]*)\)', gallery)
+            self.assertEqual(len({k for k in links if k.endswith(".svg")}), 24)
+            self.assertEqual(len({k for k in links if k.endswith(".csv")}), 6)
+            self.assertTrue(all((root / k).is_file() for k in links))
+            for sample, n in (("original", 1000), ("repeat", 1000), ("combined", 2000)):
+                base = root if sample == "original" else root / sample
+                page = (base / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(page.count('aria-current="page"'), 1)
+                self.assertEqual(page.count("<circle "), 8 * 3 * n)
+                links = re.findall('href="([^"]*index.html)"', page)
+                self.assertEqual({(base / k).resolve() for k in links},
+                                 {(root / k / "index.html").resolve() for k in ("", "repeat", "combined")})
+                for csv_name in ("summary.csv", "aggregate.csv"):
+                    attachment = re.search(f'download="{csv_name}" href="data:text/csv;base64,([^"]+)"', page)
+                    self.assertEqual(base64.b64decode(attachment.group(1)), (base / csv_name).read_bytes())
+                with (base / "summary.csv").open(encoding="utf-8-sig") as f:
+                    rows = list(csv.DictReader(f))
+                self.assertEqual(len(rows), 24)
+                all_pnl = {key: [] for key in report.LABELS}
+                for issue, panel in zip(reference.ISSUES, page.split("<section ")[1:]):
+                    image = (base / "figures" / f"{issue}.svg").read_text(encoding="utf-8")
+                    self.assertIn(report.SAMPLES[sample], image)
+                    scatter, zoom, full = re.findall(r'<svg .*?</svg>', panel)
+                    self.assertIn(scatter, image)
+                    self.assertIn(zoom, image)
+                    for key in report.LABELS:
+                        row = rows.pop(0)
+                        series = ("original", "repeat") if sample == "combined" else (sample,)
+                        x = np.concatenate([reference.ledger(issue, key, sample=s)["discounted_pnl"]
+                                            for s in series])
+                        all_pnl[key].append(x)
+                        self.assertEqual(int(row["paths"]), n)
+                        self.assertAlmostEqual(float(row["mse"]), (x*x).mean(), places=11)
+                        self.assertAlmostEqual(float(row["he_cvar99"]), -np.sort(x)[:n//100].mean(), places=11)
+                with (base / "aggregate.csv").open(encoding="utf-8-sig") as f:
+                    summary = list(csv.DictReader(f))
+                self.assertEqual(len(summary), 3)
+                for values in summary:
+                    x = np.stack(all_pnl[values["strategy"]])
+                    avg = -np.sort(x, axis=1)[:, :n//100].mean()
+                    pooled = -np.sort(x.ravel())[:x.size//100].mean()
+                    self.assertAlmostEqual(float(values["mse"]), (x*x).mean(), places=11)
+                    self.assertAlmostEqual(float(values["mean_product_cvar99"]), avg, places=11)
+                    self.assertAlmostEqual(float(values["pooled_cvar99"]), pooled, places=11)

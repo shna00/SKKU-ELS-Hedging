@@ -4,7 +4,7 @@
     books = {k: reference.ledger("11690", k) for k in ("none", "ens", "weighted")}
     html = report.make(books, "results/example", title="한국투자증권 11690회")
 
-python -m els.report 명령은 저장된 연구 원장으로 대표 8개 사례를 한 파일에 출력한다.
+python -m els.report 명령은 대표 8개 상품의 기존·신규·누적 원장으로 세 보고서를 만든다.
 새 평가 결과는 별도 폴더에서 make로 작성한다. 입력 손익은 액면 100당 발행일 가치다.
 """
 import argparse
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .metrics import atomic, metrics, read
+from .metrics import atomic, metrics, read, tail_mean
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("path_id", "redemption_day", "redemption_worst", "event_code", "payout", "ki_hit",
@@ -33,6 +33,7 @@ HEADERS = (("mse", "HE-MSE ↓"), ("he_cvar99", "HE-CVaR99 ↓"), ("joint", "공
            ("avg_fees", "평균 비용"), ("max_holding", "최대 |보유량|"))
 FAMILIES = {"step_ki": "스텝다운 KI", "step_no": "스텝다운 노KI",
             "liz_ki": "리자드 KI", "liz_no": "리자드 노KI"}
+SAMPLES = {"original": "기존 1,000경로", "repeat": "신규 1,000경로", "combined": "누적 2,000경로"}
 
 
 def _align(books):
@@ -219,9 +220,9 @@ def _panel(books, title, gamma, lam, index, note="", *, reference_axes=False):
     return text, rows, scatter, zoom
 
 
-def _figure(name, data, scatter, zoom):
+def _figure(name, data, scatter, zoom, sample):
     """웹 보고서에 표시한 두 SVG를 한 이미지로 묶는다. 별도 집계나 외부 테마가 필요 없다."""
-    title = escape(name)
+    title = escape(f"{name} · {SAMPLES[sample]}")
     by_key = {row["strategy"]: row for row in data}
     tails = "　·　".join(f'{label} {by_key[key]["below"]:,} / {by_key[key]["above"]:,}'
                        for key, label in (("ens", "DH"), ("weighted", "BGDH")))
@@ -262,6 +263,10 @@ header{padding:16px 4px} h1,h2,h3,p{margin:0 0 10px}
 h1{font-size:30px;letter-spacing:-1px} h2{font-size:22px} h3{font-size:17px}
 section,details{background:white;border:1px solid #dce4f0;border-radius:13px;margin:15px 0;padding:22px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
+nav.samples{margin:15px 0}
+nav.samples a[aria-current]{background:#174c81;color:white;border-color:#174c81;font-weight:700}
+.overview{padding:18px 22px;border:1px solid #dce4f0;border-radius:13px;background:white}
+.overview h2{font-size:18px}.overview p{margin:12px 0 0;font-size:14px}
 a{color:#135387;background:white;padding:5px 12px;border:1px solid #cbdcf0;text-decoration:none;border-radius:6px}
 a.download{background:#134c84;color:white;border-color:#134c84}
 summary,label{cursor:pointer}summary{font-weight:bold}details p{margin-top:12px}
@@ -286,7 +291,59 @@ input{accent-color:#135387;margin:0 2px 0 0}label{font-size:13px;margin-right:10
 """
 
 
-def _write(folder, title, subtitle, panels):
+def _table_bytes(rows):
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+    writer.writeheader()
+    for row in rows:
+        # 사용자 정의 전략명과 계약명이 표 계산 프로그램의 수식으로 실행되지 않도록 한다.
+        writer.writerow({k: "'"+v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@"))
+                         else v for k, v in row.items()})
+    return stream.getvalue().encode("utf-8-sig")
+
+
+def _sample_links(sample):
+    # 로컬 파일로 열어도 회차 사이를 오갈 수 있도록 상대 경로만 쓴다.
+    root = "" if sample == "original" else "../"
+    links = []
+    for key, label in SAMPLES.items():
+        current = ' aria-current="page"' if key == sample else ''
+        target = root + ("" if key == "original" else key+"/") + "index.html"
+        links.append(f'<a{current} href="{target}">{label}</a>')
+    return '<nav class="samples" aria-label="평가 표본">'+"".join(links)+"</nav>"
+
+
+def _overview(folder, sample, panels, rows):
+    """상품별 CVaR의 평균과 전체 경로의 CVaR를 따로 구한다. 두 값의 모집단이 다르다."""
+    summaries = []
+    body = ""
+    for strategy, label in LABELS.items():
+        records = [r for r in rows if r["strategy"] == strategy]
+        pnl = np.concatenate([books[strategy]["discounted_pnl"] for books, *_ in panels])
+        n = records[0]["paths"]
+        average = float(np.mean([r["he_cvar99"] for r in records]))
+        pooled = tail_mean(np.sort(-pnl)[::-1], .01)
+        mse = float(np.square(pnl).mean())
+        summaries.append(dict(sample=sample, strategy=strategy, products=len(records),
+                              paths_per_product=n, pooled_paths=len(pnl), mse=mse,
+                              mean_product_cvar99=average, pooled_cvar99=pooled))
+        body += (f'<tr><th scope="row">{label}</th><td>{mse:.4f}</td>'
+                 f'<td>{average:.4f}</td><td>{pooled:.4f}</td></tr>')
+    table = _table_bytes(summaries)
+    atomic(folder/"aggregate.csv", lambda f: f.write(table))
+    encoded = base64.b64encode(table).decode()
+    return f"""
+    <aside class="overview"><h2>8개 상품 요약 · {SAMPLES[sample]}</h2>
+    <div class="wide"><table><thead><tr><th>전략</th><th>HE-MSE ($²)</th>
+    <th>상품별 CVaR99 평균 ($)</th><th>전체 경로 CVaR99 ($)</th></tr></thead>
+    <tbody>{body}</tbody></table></div>
+    <p>상품별 CVaR99는 상품마다 손실이 가장 큰 {n//100}경로를 평균합니다. 이 값을 8종에서 동일한 비중으로 평균한 결과와
+    {len(pnl):,}개 손익을 한데 모아 가장 큰 손실 {len(pnl)//100}개로 다시 구한 결과를 구분했습니다.
+    각 상품의 경로 수가 같아 HE-MSE는 두 집계가 같습니다.</p>
+    <p><a download="aggregate.csv" href="data:text/csv;base64,{encoded}">8종 요약 CSV</a></p></aside>"""
+
+
+def _write(folder, title, subtitle, panels, *, sample=None):
     folder = Path(folder)
     rows, content, links = [], [], []
     for i, (books, name, gamma, lam, note, issue) in enumerate(panels):
@@ -295,29 +352,26 @@ def _write(folder, title, subtitle, panels):
         content.append(html)
         if issue:
             links.append(f'<a href="#p{i}">{escape(issue)}회</a>')
-            image = _figure(name, data, scatter, zoom).encode("utf-8")
+            image = _figure(name, data, scatter, zoom, sample).encode("utf-8")
             atomic(folder/"figures"/f"{issue}.svg", lambda f: f.write(image))
-    stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
-    writer.writeheader()
-    for row in rows:
-        # 사용자 정의 전략명과 계약명이 표 계산 프로그램의 수식으로 실행되지 않도록 한다.
-        writer.writerow({k: "'"+v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@"))
-                         else v for k, v in row.items()})
-    table = stream.getvalue().encode("utf-8-sig")
+    table = _table_bytes(rows)
     payload = base64.b64encode(table).decode()
+    switch = _sample_links(sample) if sample else ""
+    overview = _overview(folder, sample, panels, rows) if sample else ""
+    description = ("1,000경로에서 10개, 2,000경로에서 20개 손실을 사용합니다."
+                   if sample else "1,000경로라면 10경로에 해당합니다.")
     doc = f"""<!doctype html><html lang="ko"><head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light">
     <title>{escape(title)}</title><style>{_STYLE}</style></head>
     <body><main>
-    <header><h1>{escape(title)}</h1><p>{escape(subtitle)}</p>
+    <header><h1>{escape(title)}</h1><p>{escape(subtitle)}</p>{switch}
     <nav><a class="download" download="summary.csv" href="data:text/csv;base64,{payload}">성과표 CSV</a>
-    {"".join(links)}</nav></header>
+    {"".join(links)}</nav></header>{overview}
     <details><summary>지표와 그림 읽는 방법</summary>
     <p>모든 금액은 액면 100당 발행일 현재가치입니다. 손익에는 초기 프리미엄과 거래비용이 포함됩니다.
     헤징 오차는 손익의 반대 부호입니다. HE-MSE는 오차 제곱의 평균이며 HE-CVaR99는 가장 큰 손실 1%의
-    평균입니다. 1,000경로라면 10경로에 해당합니다. ρ는 지수 위험 측도입니다.</p>
+    평균입니다. {description} ρ는 지수 위험 측도입니다.</p>
     <p>공동 점수는 HE-MSE / 7.9 + λ × HE-CVaR99 / 3.49입니다. 각 지표는 작을수록 좋습니다.
     최대 |보유량|은 모든 시점과 자산에 걸쳐 관측한 보유 수량 절댓값의 최댓값입니다.</p>
     <p>확대 분포는 할인 PnL {PNL_WINDOW[0]:g}부터 {PNL_WINDOW[1]:g}까지를 {N_BINS}개 구간으로 나누어
@@ -326,7 +380,7 @@ def _write(folder, title, subtitle, panels):
     전체 범위로 바꾸면 꼬리까지 확인할 수 있습니다. 두 그림은 전략별로 축을 공유합니다.
     점 하나는 한 경로입니다. 산점도만 최대 10,000개 경로를 고정 추출하고,
     성과표와 전체 분포에는 모든 경로를 반영합니다.</p></details>
-    {"".join(content)}</main></body></html>"""
+{"".join(content)}</main></body></html>"""
     atomic(folder/"summary.csv", lambda f: f.write(table))
     atomic(folder/"index.html", lambda f: f.write(doc.encode("utf-8")))
     return folder/"index.html"
@@ -343,8 +397,8 @@ def make(books, folder, *, gamma=1., lam=1.15, title="ELS"):
                   [(books, title, gamma, lam, "", "")])
 
 
-def references(folder=ROOT/"results"/"reference"):
-    """8개 상품의 기존 원장으로 요약표, HTML 보고서와 GitHub용 SVG 8장을 만든다."""
+def _reference_panels(sample):
+    """두 회차는 같은 계약과 동결 정책으로 별도 평가했다. 누적 지표는 연결한 손익에서 구한다."""
     from . import reference
     terms = read(reference.REF/"issuance.json")["issues"]
     panels = []
@@ -352,10 +406,20 @@ def references(folder=ROOT/"results"/"reference"):
         t = terms[issue]
         name = f'{t["issuer"]} {issue}회 · {FAMILIES[t["family"]]}'
         rec = read(reference.REF/"ledger"/f"{issue}_weighted_final.json")
+        if sample != "original":
+            fresh = read(reference.sample_root("repeat")/"ledger"/f"{issue}_weighted_final.json")
+            same = ("issue", "arm", "identity", "parent_sha", "threshold_sha", "u", "gate_u",
+                    "gamma", "paths", "inner", "gate_inner")
+            if not all(rec[k] == fresh[k] for k in same) or rec["shock_stream"] == fresh["shock_stream"]:
+                raise ValueError(f"{issue}의 두 회차 설정이나 신규 시장 난수를 확인하세요.")
+            rec = fresh
         identity = rec["identity"]
         note = (f'발행일 {t["issue_date"]} · 초기 프리미엄 {identity["premium"]:.5f} · '
                 f'편도 {identity["fee"]*10000:g}bp')
-        books = {k: reference.ledger(issue, k) for k in LABELS}
+        books = {k: reference.ledger(issue, k, sample=sample) for k in LABELS}
+        expected = 2000 if sample == "combined" else 1000
+        if any(len(book["discounted_pnl"]) != expected for book in books.values()):
+            raise ValueError(f"{issue} {sample} 경로 수가 {expected}개와 다릅니다.")
         # 저장 원장의 identity.lam은 MSE에 직접 더하는 CVaR의 계수다.
         # 정규화 공동 점수의 λ를 복원하고, 기존 결과와 동일한지도 확인한다.
         lam = identity["lam"] * 3.49 / 7.9
@@ -363,12 +427,68 @@ def references(folder=ROOT/"results"/"reference"):
         if not math.isclose(score, rec["metrics"]["joint"], rel_tol=1.e-12):
             raise ValueError(f"{issue}의 저장 공동 점수와 가중치가 일치하지 않습니다.")
         panels.append((books, name, rec["gamma"], lam, note, issue))
-    return _write(folder, "대표 ELS 8종 · 헤징 성과",
-                  "기존 3년물 모의실험의 저장 원장으로 집계했습니다. 새 학습이나 교정 재실행, 실제 시세 백테스트를 수행하지 않았습니다.",
-                  panels)
+    return panels
+
+
+def _gallery(folder, panels):
+    """GitHub에도 같은 수치와 그림을 표시한다. HTML과 마찬가지로 회차를 구분한다."""
+    lines = [
+        "# 대표 ELS 8종의 할인 손익", "",
+        "실제 발행 약관과 발행 시점의 시장 모수를 사용한 3년 모의실험입니다. "
+        "두 회차에서 같은 동결 모델과 교정 설정을 사용하고 시장 난수를 달리했습니다. "
+        "손익에는 액면 100당 초기 프리미엄과 거래비용이 반영됩니다.", "",
+        "## Weighted BGDH의 8종 요약", "",
+        "|상품별 표본과 그림|HE-MSE ($²)|상품별 CVaR99 평균 ($)|전체 경로 CVaR99 ($)|CSV|",
+        "|---|---:|---:|---:|---|",
+    ]
+    for sample, label in SAMPLES.items():
+        sub = "" if sample == "original" else sample+"/"
+        with (folder/sub/"aggregate.csv").open(encoding="utf-8-sig") as f:
+            row = next(r for r in csv.DictReader(f) if r["strategy"] == "weighted")
+        values = "|".join(f"{float(row[key]):.4f}" for key in ("mse", "mean_product_cvar99", "pooled_cvar99"))
+        lines.append(f"|[{label}](#{sample})|{values}|[상품별]({sub}summary.csv) · [8종]({sub}aggregate.csv)|")
+    lines += [
+        "",
+        "누적 성과는 상품별 두 회차의 손익을 연결한 뒤 다시 계산했습니다. "
+        "상품별 CVaR99 평균은 각 상품의 손실 상위 20경로 평균을 8종에 걸쳐 평균한 값입니다. "
+        "전체 경로 CVaR99는 16,000개 손익 중 손실이 가장 큰 160개를 평균한 값입니다.", "",
+        "**산점도**의 가로축은 상환 평가일에 최초 가격 대비 비율이 가장 낮은 자산의 비율입니다. "
+        "왼쪽에는 무헤지와 두 헤지 전략의 모든 경로가 표시됩니다. "
+        "오른쪽 **분포도**는 두 헤지 전략의 할인 손익을 −3부터 +2까지 40개 구간으로 비교합니다. "
+        "그림 아래에 구간 밖 경로 수도 표시했습니다.", "",
+        "ZIP을 모두 푼 후 `results/reference/index.html`을 브라우저로 열고 표본을 선택하세요. "
+        "**모든 전략 · 전체 범위**로 바꾸면 무헤지와 꼬리손익까지 볼 수 있습니다. "
+        "GPU 없이 프로젝트 최상위에서 `python -B -m els.report`를 실행하면 "
+        "저장 원장으로 HTML 3개, CSV 6개와 SVG 24장을 다시 만듭니다.",
+    ]
+    for sample, label in SAMPLES.items():
+        sub = "" if sample == "original" else sample+"/"
+        lines.extend(["", f'<a id="{sample}"></a>', "", f"## {label}", "",
+                      f"[상품별 CSV]({sub}summary.csv) · [8종 요약 CSV]({sub}aggregate.csv) · "
+                      "[기존](#original) · [신규](#repeat) · [누적](#combined)"])
+        for _, name, _, _, _, issue in panels:
+            lines.extend(["", f"![{name} · {label}]({sub}figures/{issue}.svg)"])
+    doc = ("\n".join(lines)+"\n").encode("utf-8")
+    atomic(folder/"README.md", lambda f: f.write(doc))
+
+
+def references(folder=ROOT/"results"/"reference"):
+    """기존 1,000경로, 신규 1,000경로, 누적 2,000경로의 HTML·CSV·SVG를 각각 만든다."""
+    folder = Path(folder)
+    for sample, label in SAMPLES.items():
+        dst = folder if sample == "original" else folder/sample
+        subtitle = {"original": "첫 회차의 기준 결과입니다.",
+                    "repeat": "같은 계약과 동결 모델을 사용하고 기존과 다른 시장 난수로 평가한 회차입니다.",
+                    "combined": "두 회차의 경로별 손익을 연결해 모든 지표를 다시 계산했습니다."}[sample]
+        panels = _reference_panels(sample)
+        _write(dst, f"대표 ELS 8종 · {label}",
+               "실제 약관에 따른 3년 모의실험입니다. "+subtitle+" 저장된 원장에서 집계합니다.",
+               panels, sample=sample)
+    _gallery(folder, panels)
+    return folder/"index.html"
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="저장 원장으로 대표 8개 상품의 성과표를 출력합니다.")
+    parser = argparse.ArgumentParser(description="저장 원장으로 대표 8개 상품의 기존·신규·누적 성과표와 그림을 출력합니다.")
     parser.add_argument("--output", type=Path, default=ROOT/"results"/"reference")
     print(references(parser.parse_args().output))

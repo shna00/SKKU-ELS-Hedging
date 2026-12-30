@@ -1,5 +1,9 @@
 """8개 대표 상품 대조. 전량 신규 계산, 기존 주문 재생, 저장 원장 검산은 구분합니다.
 
+--sample original 은 기존 1,000경로, repeat 은 추가 1,000경로입니다.
+both 는 두 번의 독립 결산을 차례대로 수행합니다. 추가 회차 결과는 출력 폴더 아래
+repeat 폴더에 기록해 같은 번호의 기존 경로나 주문과 섞이지 않게 합니다.
+
 verified  저장된 앞부분 + 검증 당시 복원한 뒷부분으로 할인 원장을 독립 결산
 grouped   각 16경로 묶음의 원래 Q와 C로 미저장 주문을 직접 재탐색
 parents   5시드·무헤지·앵커·앙상블을 동결 가중치로 다시 계산
@@ -16,14 +20,14 @@ import torch
 from els import reference as ref, fast, engine
 from els.correction import WeightedPolicy
 from els.stable48 import Parent
-from els.metrics import save_json, read
+from els.metrics import atomic, save_json, read, sha
 
 VAL = ref.ROOT/"validation"
 
 
-def checkbook(i,arm,book):
-    before=ref.ledger(i,arm)
-    meta=read(ref.REF/"ledger"/f"{i}_{arm}_final.json")
+def checkbook(i,arm,book,sample="original"):
+    before=ref.ledger(i,arm,sample)
+    meta=read(ref.sample_root(sample)/"ledger"/f"{i}_{arm}_final.json")
     scores=ref.summary(book,meta["gamma"])
     # 각 지표의 최대 오차와 1,000개 경로 전체의 최대 오차를 분리합니다.
     errors={k:abs(scores[k]-v) for k,v in meta["metrics"].items()}
@@ -33,46 +37,91 @@ def checkbook(i,arm,book):
     valid=(exact and max(diffs[k] for k in ("redemption_worst","payout"))<1e-9
            and diffs["discounted_pnl"]<1e-3 and diffs["discounted_fees"]<1e-4
            and diffs["max_holding"]<1e-3 and max(errors[k] for k in ("mse","he_cvar99","joint"))<1e-4)
-    return dict(passed=valid,events_equal=exact,scores=scores,metric_error=errors,max_error=diffs)
+    # 허용 오차를 넘은 경로와 묶음은 장치별 재검증을 위해 남긴다.
+    bad = np.zeros(len(book["path_id"]), dtype=bool)
+    for key,limit in (("discounted_pnl",1e-3),("discounted_fees",1e-4),("max_holding",1e-3),
+                      ("redemption_worst",1e-9),("payout",1e-9)):
+        bad |= np.abs(book[key]-before[key]) >= limit
+    for key in ("redemption_day","event_code","ki_hit","path_id"):
+        bad |= book[key] != before[key]
+    return dict(passed=valid,events_equal=exact,scores=scores,metric_error=errors,max_error=diffs,
+                sample=sample,failed_path_ids=np.flatnonzero(bad).tolist(),
+                failed_blocks=np.unique(np.flatnonzero(bad)//16).tolist())
 
 
-def targets(i, c, extend):
+def targets(i, c, extend, sample="original"):
     """각 묶음 내에서 생존한 순서대로 저장된 주문을 경로 번호에 맞춰 정렬합니다."""
     n=1000
     table=np.full((c.T,n,3),np.nan)
     day=np.arange(c.T)
-    end=ref.ledger(i,'ens')['redemption_day']
+    end=ref.ledger(i,'ens',sample)['redemption_day']
     needed=(day[:,None]<end[None,:]) & np.asarray(c.hedge_days[:c.T])[:,None]
     if extend:
-        z=np.load(ref.REF/'ledger'/f'{i}_orders.npz')
+        with np.load(ref.sample_root(sample)/'ledger'/f'{i}_orders.npz',allow_pickle=False) as z:
+            blocks,orders=z["blocks"],z["orders"]
+        if blocks.shape!=(63,5) or not np.issubdtype(blocks.dtype,np.integer):
+            raise ValueError("주문 묶음 형식 오류")
+        if orders.shape!=(len(orders),3) or not np.isfinite(orders).all() or np.any(np.abs(orders)>48):
+            raise ValueError("저장 주문 형식 또는 보유량 오류")
         offset=0
-        for b,(done,steps,q,chunk,stop) in enumerate(z["blocks"]):
+        for b,(done,steps,q,chunk,stop) in enumerate(blocks):
             sl=slice(16*b,min(n,16*b+16))
             mask=needed[:,sl].copy()
             rows=np.where(mask.any(1))[0]
-            if len(rows)!=steps: raise ValueError("거래 달력이 원장과 다릅니다.")
+            if len(rows)!=steps or not 0<=done<=steps or min(q,chunk)<1:
+                raise ValueError("거래 달력 또는 주문 묶음이 원장과 다릅니다.")
             mask[rows[done:]]=False
-            table[:,sl][mask]=z["orders"][offset:stop]
+            if not offset<=stop<=len(orders) or stop-offset!=int(mask.sum()):
+                raise ValueError("주문 묶음의 경로 수 불일치")
+            table[:,sl][mask]=orders[offset:stop]
             offset=stop
-        if offset!=len(z['orders']): raise ValueError("주문 수 오류")
+        if offset!=len(orders): raise ValueError("주문 수 오류")
     return table,needed
 
 
 @torch.no_grad()
-def run_weighted(i,device,mode,q,chunk,folder):
+def run_weighted(i,device,mode,q,chunk,folder,sample="original",export_suffix=None):
     m,c,net,premium,u,gate=ref.load(i,device)
-    inner=WeightedPolicy(m,c,Parent(m,c,net),u=u,gate_u=gate,inner_paths=8192,
-                         query_batch=q,scenario_chunk=chunk)
-    z=torch.from_numpy(ref.shocks()).to(device)
-    table,mask=targets(i,c,mode in ("resume","grouped","verified"))
+    ledger_dir=ref.sample_root(sample)/"ledger"
+    meta=read(ledger_dir/f"{i}_weighted_final.json")
+    if (meta["seed"],meta["phase"],meta["inner"],meta["gate_inner"],meta["u"],meta["gate_u"])!=(
+            42,"simulation",8192,8192,u,gate):
+        raise ValueError("교정 난수와 부모 임계값을 확인하세요.")
+    def make_policy(query,width):
+        return WeightedPolicy(m,c,Parent(m,c,net),u=u,gate_u=gate,inner_paths=8192,
+                              query_batch=int(query),scenario_chunk=int(width),
+                              phase=meta["phase"],seed=meta["seed"])
+    z=torch.from_numpy(ref.shocks(sample)).to(device)
+    if mode=="full":
+        # 전량 재탐색은 Q·C만 가져옵니다. 저장 주문과 기존 상환일은 읽지 않습니다.
+        # 원래 계산처럼 묶음 간 발행일 주문 캐시를 공유하지 않습니다.
+        with np.load(ledger_dir/f"{i}_orders.npz",allow_pickle=False) as rec:
+            groups=rec["blocks"]
+        if (groups.shape!=(63,5) or not np.issubdtype(groups.dtype,np.integer)
+                or np.any(groups[:,2:4]<1)):
+            raise ValueError("원래 계산의 내부 경로 묶음이 올바르지 않습니다.")
+        chunks=[]
+        generated=0
+        for b,(query,width) in enumerate(groups[:,2:4]):
+            inner=make_policy(query,width)
+            chunks.append(engine.rollout(m,c,inner,z[16*b:16*(b+1)],premium=premium))
+            generated+=int(inner.gate_counts['decisions'])
+        book={key:torch.cat([row[key] for row in chunks]).cpu().numpy() for key in chunks[0]}
+        book["path_id"]=np.arange(1000)
+        result=checkbook(i,"weighted",book,sample)
+        result.update(mode=mode,actions=generated,regenerated=generated,device=str(device),inner=8192)
+        return result
+    inner=make_policy(q,chunk)
+    table,mask=targets(i,c,mode in ("resume","grouped","verified"),sample)
+    needed=mask & np.isnan(table[:,:,0])
     if mode=="grouped":
-        with np.load(ref.REF/"ledger"/f"{i}_orders.npz") as source:
+        with np.load(ledger_dir/f"{i}_orders.npz",allow_pickle=False) as source:
             blocks=source["blocks"]
     if mode=="verified":
         # 단 하나의 관측치도 과거의 PnL을 대입하지 않습니다. 복원한 주문만 이용합니다.
-        needed=mask & np.isnan(table[:,:,0])
-        with np.load(ref.REF/"ledger"/f"{i}_suffix.npz",allow_pickle=False) as recorded:
-            if not np.array_equal(np.argwhere(needed),recorded["index"]):
+        with np.load(ledger_dir/f"{i}_suffix.npz",allow_pickle=False) as recorded:
+            if (not np.array_equal(np.argwhere(needed),recorded["index"]) or
+                    recorded["orders"].shape!=(int(needed.sum()),3)):
                 raise ValueError("주문 좌표와 약정 일정 불일치")
             table[needed]=recorded["orders"]
         if not np.isfinite(table[mask]).all() or np.max(np.abs(table[mask]))>48:
@@ -80,10 +129,13 @@ def run_weighted(i,device,mode,q,chunk,folder):
     trace=folder/f"{i}_completed_orders.npy"
     if mode in ("grouped","group_replay"):trace=folder/f"{i}_group_orders.npy"
     if mode in ('replay','group_replay'):
-        table[mask]=np.load(trace,allow_pickle=False)
+        saved=np.load(trace,allow_pickle=False)
+        if saved.shape!=(int(mask.sum()),3) or not np.isfinite(saved).all() or np.any(np.abs(saved)>48):
+            raise ValueError("재생 주문의 수량이나 회차가 일치하지 않습니다.")
+        table[mask]=saved
     # 재생시 ID는 주문 행을 찾는 데만 쓰며 시나리오 생성 및 후보 점수에 전달하지 않습니다.
     live_id=np.arange(1000)
-    expected_days=ref.ledger(i,'ens')['redemption_day']
+    expected_days=ref.ledger(i,'ens',sample)['redemption_day']
     generated=0
     class Policy:
         def act(self,day,spot,hit,elig,h,sleeves=None,*,cash):
@@ -106,23 +158,19 @@ def run_weighted(i,device,mode,q,chunk,folder):
                     table[day,ids[rows]]=target.cpu().numpy()
                     generated+=len(ix)
             return torch.as_tensor(table[day,ids],device=spot.device),None
-    # 전체 재탐색은 조건부 상태에서 사용 가능한 정보만 사용하며, 과거 주문을 참조하지 않습니다.
-    if mode=="full":
-        with np.load(ref.REF/"ledger"/f"{i}_orders.npz") as rec:
-            groups=rec["blocks"]
-        chunks=[]
-        for b,(_,_,query,width,_) in enumerate(groups):
-            inner.query_batch,inner.scenario_chunk=int(query),int(width)
-            chunks.append(engine.rollout(m,c,inner,z[16*b:16*(b+1)],premium=premium))
-        data={key:torch.cat([row[key] for row in chunks]) for key in chunks[0]}
-        generated=int(inner.gate_counts['decisions'])
-    else:
-        data=engine.rollout(m,c,Policy(),z,premium=premium)
+    data=engine.rollout(m,c,Policy(),z,premium=premium)
     book={k:v.cpu().numpy() for k,v in data.items()}
     book['path_id']=live_id
-    result=checkbook(i,"weighted",book)
+    result=checkbook(i,"weighted",book,sample)
     if mode in ("resume","grouped"):
-        np.save(trace,table[mask],allow_pickle=False)
+        atomic(trace,lambda f: np.save(f,table[mask],allow_pickle=False))
+    if export_suffix is not None:
+        if mode!="grouped" or generated!=int(needed.sum()) or not np.isfinite(table[needed]).all():
+            raise ValueError("미저장 주문 복원 수 불일치")
+        # 재계산 기록은 입력 디렉터리와 분리한다. 대조 실패도 결과 JSON에 남긴다.
+        item=export_suffix/f"{i}_suffix.npz"
+        atomic(item,lambda f:np.savez_compressed(f,index=np.argwhere(needed),orders=table[needed]))
+        result["suffix_sha256"]=sha(item)
     result.update(mode=mode,actions=int(mask.sum()),regenerated=generated,device=str(device),inner=8192)
     return result
 
@@ -136,11 +184,30 @@ def main():
     ap.add_argument('--chunk',type=int,default=4096)
     ap.add_argument('--threads',type=int,default=3)
     ap.add_argument('--output',type=Path,default=ref.ROOT/'results'/'verification')
+    ap.add_argument('--sample',choices=['original','repeat','both'],default='original',
+                    help='기존 original, 신규 repeat, 두 회차 각각 both')
+    ap.add_argument('--export-suffix',type=Path,
+                    help='grouped 한 회차에서 재계산한 미저장 주문을 지정 폴더에 내보냅니다.')
     args=ap.parse_args()
-    args.output.mkdir(parents=True,exist_ok=True)
+    if args.export_suffix is not None:
+        if args.mode!='grouped' or args.sample=='both':
+            ap.error('--export-suffix는 grouped 한 회차에만 사용하세요.')
+        if args.export_suffix.resolve().is_relative_to(ref.REF.resolve()):
+            ap.error('기준 원장 외부의 출력 폴더를 지정하세요.')
+    if min(args.threads,args.q,args.chunk)<1:
+        ap.error('threads, q, chunk는 모두 양수여야 합니다.')
     torch.set_num_threads(args.threads)
     torch.set_float32_matmul_precision("highest")
-    val=args.output/f"{args.mode}.json"
+    failed=[]
+    for sample in (("original","repeat") if args.sample=="both" else (args.sample,)):
+        folder=args.output if sample=="original" else args.output/"repeat"
+        folder.mkdir(parents=True,exist_ok=True)
+        failed.extend(evaluate(args,folder,sample))
+    if failed:raise ValueError("불일치 "+str(failed))
+
+
+def evaluate(args,folder,sample):
+    val=folder/f"{args.mode}.json"
     status=read(val) if val.exists() and len(args.issue)<8 else {}
     failed=[]
     for i in args.issue:
@@ -149,18 +216,20 @@ def main():
             start=time.perf_counter()
             if arm!='weighted':
                 m,c,net,premium,*_=ref.load(i,args.device,arm)
-                values=fast.evaluate_batch(m,c,net,torch.from_numpy(ref.shocks()).to(m.device),premium)
+                values=fast.evaluate_batch(m,c,net,torch.from_numpy(ref.shocks(sample)).to(m.device),premium)
                 book={k:v.cpu().numpy() for k,v in values.items()}
                 book["path_id"]=np.arange(1000)
-                result=checkbook(i,arm,book)
+                result=checkbook(i,arm,book,sample)
                 result.update(device=args.device,mode=args.mode)
             else:
-                result=run_weighted(i,args.device,args.mode,args.q,args.chunk,args.output)
+                result=run_weighted(i,args.device,args.mode,args.q,args.chunk,folder,sample,args.export_suffix)
             result["seconds"]=time.perf_counter()-start
             status[key]=result
-            if not result['passed']:failed.append(key)
-            print(key,result["passed"],round(result["seconds"],2),result["max_error"]["discounted_pnl"],
+            if not result['passed']:failed.append((sample,key))
+            print(sample,key,result["passed"],round(result["seconds"],2),result["max_error"]["discounted_pnl"],
                   result["metric_error"]["mse"],flush=True)
             save_json(val,status)
-    if failed:raise ValueError("불일치 "+str(failed))
+    return failed
+
+
 if __name__=='__main__':main()

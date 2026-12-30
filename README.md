@@ -4,6 +4,18 @@
 
 계약을 한 번 등록하고 발행일 시장과 비용 조건을 정합니다. 미래 경로를 모의 생성해 **계약별 앵커와 5시드 Residual DH**를 학습하고, **Weighted BGDH**로 오늘의 목표 보유량을 검사합니다. 운용 중에는 다음 날짜의 종가와 체결 내역을 받아 포지션과 현금을 갱신합니다. 상환이 확정된 날 전량 청산하고 지급일까지의 현금흐름을 구분합니다.
 
+**대표 8종의 발표 수치 확인**　[기존 1,000경로](results/reference/README.md#original) · [추가 1,000경로](results/reference/README.md#repeat) · [누적 2,000경로](results/reference/README.md#combined)
+
+[추가 일별 시세 8개](reference/repeat/markets/) · [경로별 할인손익 16,000행](results/samples/paths.csv) · [전략별 지표 216행](results/samples/strategies.csv) · [재현 명령과 확인 순서](docs/REPRODUCTION.md)
+
+누적 Weighted BGDH의 상품별 평균 MSE는 **5.7711**, 상품별 CVaR99 평균은 **2.7521**입니다. 16,000행의 손실을 한데 모은 CVaR99는 **3.4954**로 3.49를 소폭 넘습니다. 실습 11에서 각 집계 과정을 볼 수 있습니다.
+
+**[새 계약을 새 난수로 처음부터 학습하기](docs/NEW_PRODUCT.md)**　대표상품의 가중치와 경로 파일을 그대로 두세요. 새 출력 폴더를 지정하면 가격 산출부터 앵커와 잔차망 학습, 교정 및 평가까지 별도로 실행합니다.
+
+~~~console
+python -B -m scripts.new_product examples/two_star.yaml --smoke --output runs/fresh_demo
+~~~
+
 **오프라인 실습**　[최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)을 모두 풀고 `START_HERE.html`을 브라우저에서 여세요. **실습 노트 12개 보기**를 누르면 흰 배경에 설명, 코드, 표와 그림이 함께 열립니다. 코드를 실행하려면 Jupyter 또는 VS Code에서 `notebooks` 폴더의 `.ipynb` 파일을 여세요.
 
 [실습 목록](notebooks/README.md) · [8개 상품의 산점도와 PnL 분포](results/reference/README.md)
@@ -43,15 +55,15 @@ python -m els demo examples/two_star.yaml --model runs/demo-model --output runs/
 8개 대표 계약의 가격·모델·평가 원장은 각각 `reference`와 `checkpoints`에 포함했습니다. 아래 두 명령에는 원시 SBA 자료와 연구 저장소가 필요 없습니다. 새 기록은 `results/verification`으로 분리합니다.
 
 ~~~powershell
-python -m scripts.reproduce parents --device cpu
-python -m scripts.reproduce verified --device cpu
+python -m scripts.reproduce parents --sample both --device cpu
+python -m scripts.reproduce verified --sample both --device cpu
 ~~~
 
-첫 명령은 저장한 가중치로 8개 상품 각각 무헤지, 앵커, 5시드 개별 모형과 앙상블을 처음부터 다시 평가합니다. 둘째 명령은 보관 주문과 검증 중 복원한 말단 주문을 시세에 순서대로 적용해 청산까지 재결산합니다. 교정 후보를 매일 다시 뽑는 전량 재실행은 `python -m scripts.reproduce full --device cuda:0 --issue 11690`으로 별도 요청합니다. 그 작업은 매우 깁니다. 아래 성과표는 이미 종료한 연구의 1,000경로씩을 집계한 것입니다. 추가 진행 중인 실험의 결과는 섞지 않았습니다.
+첫 명령은 저장한 가중치로 8개 상품 각각 무헤지, 앵커, 5시드 개별 모형과 앙상블을 처음부터 다시 평가합니다. 둘째 명령은 보관 주문과 검증 중 복원한 말단 주문을 시세에 순서대로 적용해 청산까지 재결산합니다. 교정 후보를 매일 다시 뽑는 전량 재실행은 `python -m scripts.reproduce full --device cuda:0 --issue 11690`으로 별도 요청합니다. 그 작업은 매우 깁니다. 원래 명령은 기존 표본이 기본값입니다. 두 회차는 --sample both, 추가 표본은 --sample repeat를 지정하세요. 누적 성과는 두 회차 원장을 연결해 다시 계산합니다.
 
 ## 3. 새로운 발행 조건에서 정식 학습하기
 
-예시의 11690회는 3자산 KI 스텝다운입니다. YAML 사본에서 날짜, 기준가격, 지급일과 지급액, 비용률, 시점별 전망을 변경합니다. 날짜가 바뀌면 달력도 반드시 교체해야 합니다. 정식 실행 예시는 CUDA 장치를 보유한 경우입니다. 단일 평가 묶음의 메모리가 부족하면 `--q`와 `--chunk`부터 줄입니다. 수치 재현을 비교할 때는 묶음 크기도 함께 기록합니다.
+새 난수를 쓰는 일괄 실행은 [새 계약 안내](docs/NEW_PRODUCT.md)를 따르세요. 아래는 단계별 기본 시드를 유지하는 개별 명령입니다. 예시의 11690회는 3자산 KI 스텝다운입니다. YAML 사본에서 날짜, 기준가격, 지급일과 지급액, 비용률, 시점별 전망을 변경합니다. 날짜가 바뀌면 달력도 반드시 교체해야 합니다. 정식 실행 예시는 CUDA 장치를 보유한 경우입니다. 단일 평가 묶음의 메모리가 부족하면 `--q`와 `--chunk`부터 줄입니다. 수치 재현을 비교할 때는 묶음 크기도 함께 기록합니다.
 
 ~~~powershell
 python -m els price config/11690.yaml --device cuda:0

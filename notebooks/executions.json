@@ -55,8 +55,8 @@
     "passed": true
   },
   "11_performance_evaluation.ipynb": {
-    "seconds": 6.82,
-    "cells": 4,
+    "seconds": 6.12,
+    "cells": 6,
     "passed": true
   }
 }

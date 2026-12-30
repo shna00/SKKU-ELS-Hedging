@@ -81,17 +81,34 @@ def load(issue, device="cpu", arm="ens"):
     return m, c, net.to(device).eval().requires_grad_(False), premium, u, gate_u
 
 
-def shocks():
-    """재현용 기존 외부 500쌍. 학습·폭 선택·독립 검사에서 사용하지 않습니다."""
-    path = REF / "final.npy"
-    _check(sha(path) == read(REF / "event_review.json")["final_sha"], "외부 난수 오류")
-    return np.load(path, allow_pickle=False)
+def sample_root(sample="original"):
+    """개별 평가 표본의 경로. 누적은 두 파일을 읽고 계산합니다."""
+    _check(sample in ("original", "repeat"), "표본은 original 또는 repeat입니다.")
+    return REF if sample == "original" else REF / "repeat"
 
 
-def ledger(issue, arm="weighted"):
+def shocks(sample="original"):
+    """표본당 외부 500쌍, combined는 기존과 추가 순서로 연결한 1,000쌍. 학습·폭 선택·독립 검사에서 사용하지 않습니다."""
+    if sample == "combined":
+        return np.concatenate((shocks(), shocks("repeat")))
+    base = sample_root(sample)
+    path = base / "final.npy"
+    _check(sha(path) == read(base / "event_review.json")["final_sha"], "외부 난수 오류")
+    bank = np.load(path, allow_pickle=False)
+    _check(bank.shape == (1000, 778, 3) and bank.dtype == np.float64, "외부 난수 규격 오류")
+    return bank
+
+
+def ledger(issue, arm="weighted", sample="original"):
     """원본 계산의 경로별 결과를 읽습니다. 새로운 계산 결과와 분리합니다."""
     _check(str(issue) in ISSUES and arm in ARMS, "알 수 없는 상품 또는 전략")
-    stem = REF / "ledger" / f"{issue}_{arm}_final"
+    if sample == "combined":
+        a, b = (ledger(issue, arm, key) for key in ("original", "repeat"))
+        _check(a.keys() == b.keys(), "표본 간 원장 항목 불일치")
+        combined = {k: np.concatenate((a[k], b[k])) for k in a}
+        combined["path_id"] = np.arange(2000, dtype=a["path_id"].dtype)
+        return combined
+    stem = sample_root(sample) / "ledger" / f"{issue}_{arm}_final"
     info = read(stem.with_suffix(".json"))
     path = stem.with_suffix(".npz")
     _check(sha(path) == info["ledger_sha"], "저장 원장 지문 불일치")

@@ -79,14 +79,14 @@ def score_panel(book, anchor, gamma, lam):
 
 
 @torch.no_grad()
-def validate(m, c, net, device, premium, anchor, report, paths, rows):
+def validate(m, c, net, device, premium, anchor, report, paths, rows, *, seed=42):
     """고정 독립 검증 경로 전체를 합친 뒤 한 번만 CVaR를 계산한다."""
     net.eval()
     parts = []
     report(0)
     for start in range(0, paths, rows):
         n = min(rows, paths-start)
-        z = torch.from_numpy(shocks(m, n, EARLY_STREAM, start)).to(device)
+        z = torch.from_numpy(shocks(m, n, EARLY_STREAM, start, seed=seed)).to(device)
         b = batch(m, c, net, z, premium)
         parts.append(torch.stack([b[name] for name in KEYS]).double().cpu().numpy())
         report(start+n)
@@ -290,7 +290,8 @@ class Trainer:
 
     def validate(self):
         row = validate(self.market, self.contract, self.net, self.device, self.premium,
-                       self.is_anchor, lambda n: self.notify('validation', n), self.paths, self.rows)
+                       self.is_anchor, lambda n: self.notify('validation', n), self.paths, self.rows,
+                       seed=self.opts.get("validation_seed", 42))
         score = row['objective']
         improved = observe(self.monitor, score, self.k)
         self.monitor['validation_metrics'] = row
@@ -413,7 +414,7 @@ def _quantile(pnl):
 
 @torch.no_grad()
 def calibrate(m, c, net, premium, calibration_paths=65536, batch_paths=8192,
-              *, output=None, callback=None):
+              *, output=None, callback=None, seed=42):
     """학습한 잔차망 각각의 u를 평균하지 않는다. 앙상블이 낸 실제 손실을 새로 모은다.
 
     후보 제안용 u와 독립 승인용 gate_u는 별도의 대칭 난수 묶음으로 계산한다.
@@ -428,7 +429,7 @@ def calibrate(m, c, net, premium, calibration_paths=65536, batch_paths=8192,
         parts = []
         for start in range(0, calibration_paths, batch_paths):
             n = min(batch_paths, calibration_paths - start)
-            z = torch.from_numpy(shocks(m, n, stream, start)).to(m.device)
+            z = torch.from_numpy(shocks(m, n, stream, start, seed=seed)).to(m.device)
             pnl = batch(m, c, net, z, premium)["discounted_pnl"]
             parts.append(pnl.cpu().double().numpy())
             del z, pnl
@@ -453,7 +454,7 @@ def _build(m, c, folder, config, *, train=False, callback=None):
     opts, premium = config["options"], config["premium"]
     anchor = None
     heads, hashes = [], {}
-    for name, seed in [("anchor", 42)] + [("r"+str(k), k) for k in opts["seeds"]]:
+    for name, seed in [("anchor", opts.get("anchor_seed", 42))] + [("r"+str(k), k) for k in opts["seeds"]]:
         kind = "anchor" if anchor is None else "res"
         ident = dict(config, seed=seed, kind=kind, anchor_sha=hashes.get("anchor"))
         path = folder / name
@@ -508,7 +509,8 @@ def load(m, c, output):
 
 def fit(m, c, premium, output, *, batch_paths=8192, validation_paths=65536, max_updates=10000,
         seeds=(42, 43, 44, 45, 46), patience=PATIENCE, calibration_paths=65536,
-        min_updates=MIN_UPDATES, validate_every=None, callback=None):
+        min_updates=MIN_UPDATES, validate_every=None, callback=None,
+        anchor_seed=42, validation_seed=42, calibration_seed=42):
     """한 계약에 대해 앵커와 시드별 잔차망을 순서대로 학습하고 (부모, u, gate_u)를 반환한다.
 
     같은 설정과 경로로 다시 호출하면 마지막 저장 지점에서 이어서 실행한다.
@@ -522,6 +524,8 @@ def fit(m, c, premium, output, *, batch_paths=8192, validation_paths=65536, max_
 
     callback은 선택 사항이다. callback(phase, **info)의 info에는 현재 단계의
     issue(작업 이름), step(진행 수), total(예산)이 포함된다.
+    새 계약에서는 앵커·독립 검증·임계값 시드도 별도로 지정할 수 있다.
+    기본값은 기존 실험의 체크포인트와 동일한 학습 조건을 유지한다.
     """
     for n in (batch_paths, validation_paths, calibration_paths):
         _paths(n)
@@ -539,6 +543,11 @@ def fit(m, c, premium, output, *, batch_paths=8192, validation_paths=65536, max_
                 calibration_paths=calibration_paths, max_updates=max_updates,
                 min_updates=min_updates, patience=patience, validate_every=validate_every,
                 seeds=seeds)
+    for key, seed in (("anchor_seed", anchor_seed), ("validation_seed", validation_seed),
+                      ("calibration_seed", calibration_seed)):
+        check(type(seed) is int and 0 <= seed < 2**63, f"{key} 범위를 확인하세요.")
+        if seed != 42:
+            opts[key] = seed
     config = dict(market_id=_market_id(m, c), issue=c.issue, premium=premium, options=opts)
     folder = Path(output)
     folder.mkdir(parents=True, exist_ok=True)
@@ -556,7 +565,7 @@ def fit(m, c, premium, output, *, batch_paths=8192, validation_paths=65536, max_
         report = callback if callback is not None else lambda phase, **info: None
         net, hashes = _build(m, c, folder, config, train=True, callback=report)
         u, gate = calibrate(m, c, net, premium, calibration_paths, batch_paths,
-                            output=folder, callback=report)
+                            output=folder, callback=report, seed=calibration_seed)
         save_json(table, dict(config=config, members=hashes, streams=STREAMS, u=u, gate_u=gate,
                               u_sha=sha(folder/"u.npy"), gate_u_sha=sha(folder/"gate_u.npy")))
         return net, u, gate

@@ -4,11 +4,21 @@
 
 발행 조건과 시장 입력을 받아 세 자산의 목표 보유량을 정하고, 거래비용·상환·청산을 반영한 손익을 계산합니다. 교육용 계약과 기존 결과를 함께 제공합니다. 주문을 증권사로 전송하지 않습니다.
 
-**[최신 코드와 실습 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)** · [설치 순서](../docs/INSTALL.md) · [기술이전 안내서 및 추가 평가 PDF·CSV](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.0) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
-
-기준판과 같은 동결 모델 및 원장을 사용합니다. v1.0.1에서 외부 견적 확인, 체크포인트 표시와 교정 실습을 보완했습니다. 12월 29일 추가 자료의 누적 2,000경로와 코드에 저장한 기준 1,000경로를 구분해 주세요.
+**[최신 코드와 실습 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)** · [설치 순서](../docs/INSTALL.md) · [과거 v1.0.0 자료](https://github.com/shna00/SKKU-ELS-Hedging/releases/tag/v1.0.0) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
 
 ## 실습 노트와 그래프
+
+**대표 8종의 발표 수치 확인**　[기존 1,000경로](../results/reference/README.md#original) · [추가 1,000경로](../results/reference/README.md#repeat) · [누적 2,000경로](../results/reference/README.md#combined)
+
+[추가 일별 시세 8개](../reference/repeat/markets/) · [경로별 할인손익 16,000행](../results/samples/paths.csv) · [전략별 지표 216행](../results/samples/strategies.csv) · [재현 명령과 확인 순서](../docs/REPRODUCTION.md)
+
+누적 Weighted BGDH의 상품별 평균 MSE는 **5.7711**, 상품별 CVaR99 평균은 **2.7521**입니다. 16,000행의 손실을 한데 모은 CVaR99는 **3.4954**로 3.49를 소폭 넘습니다. 실습 11에서 각 집계 과정을 볼 수 있습니다.
+
+**[새 계약을 새 난수로 처음부터 학습하기](../docs/NEW_PRODUCT.md)**　대표상품의 가중치와 경로 파일을 그대로 두세요. 새 출력 폴더를 지정하면 가격 산출부터 앵커와 잔차망 학습, 교정 및 평가까지 별도로 실행합니다.
+
+~~~console
+python -B -m scripts.new_product examples/two_star.yaml --smoke --output runs/fresh_demo
+~~~
 
 **오프라인 실습**　[최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)을 모두 풀고 `START_HERE.html`을 브라우저에서 여세요. **실습 노트 12개 보기**를 누르면 흰 배경에 설명, 코드, 표와 그림이 함께 열립니다. 코드를 실행하려면 Jupyter 또는 VS Code에서 `notebooks` 폴더의 `.ipynb` 파일을 여세요.
 
@@ -22,7 +32,7 @@
 
 | 하고 싶은 일 | 시작할 곳 |
 |---|---|
-| 결과만 확인 | [8종 성과 CSV](../results/reference/summary.csv) · [검증 범위와 수치 차이](../validation/REPORT.md) |
+| 결과만 확인 | [누적 성과 CSV](../results/reference/combined/summary.csv) · [검증 범위와 수치 차이](../validation/REPORT.md) |
 | PnL 분포와 산점도 열기 | [상품별 그림](../results/reference/README.md) · ZIP을 푼 뒤 `START_HERE.html`에서 **대표상품 성과표와 PnL 그림**을 선택하세요. |
 | 실행 환경과 설치 | [Windows 및 Linux 설치](../docs/INSTALL.md) · [전체 명령 모음](../README.md) |
 | 실습 수업 진행 | [기술이전 실습안](../docs/WORKSHOP.md) · [첫 번째 노트북](../notebooks/00_environment_setup.ipynb) |
@@ -70,16 +80,16 @@ print(order["action"], order["target"])
 ### 4. 대표상품 재현
 
 ~~~powershell
-python -B -m scripts.reproduce parents --device cpu --threads 2
-python -B -m scripts.reproduce verified --device cpu --threads 2
+python -B -m scripts.reproduce parents --sample both --device cpu --threads 2
+python -B -m scripts.reproduce verified --sample both --device cpu --threads 2
 ~~~
 
 첫 명령은 저장한 가중치로 부모와 비교 정책을 평가합니다. 두 번째 명령은 보관 주문과 보완 주문으로 전 기간의 현금계정과 손익을 다시 계산합니다. 매일 후보를 처음부터 생성하는 전체 재실험은 [실행 안내](../README.md)의 `full` 절차를 따릅니다.
 
 ## 결과를 읽는 기준
 
-- 2026년 12월 24일 시작한 기존 실험만 포함합니다. 실제 발행 조건과 발행일 시장을 사용한 위험중립 모의실험이며 상품당 1,000개 공통 외부 경로를 사용했습니다. 실거래 성과와 추가 평가 회차는 포함하지 않습니다.
-- 액면 100, 당일 종가 체결, 편도 3bp, 잔여 보유량 청산을 가정합니다. MSE는 할인 손익의 제곱평균, HE-CVaR99는 손실이 가장 큰 10경로의 평균입니다.
+- 실제 발행 조건과 발행일 시장을 사용한 위험중립 모의실험입니다. 계약별로 1,000경로씩 두 회차를 같은 동결 모형으로 평가했습니다.
+- 액면 100, 당일 종가 체결, 편도 3bp, 잔여 보유량 청산을 가정합니다. MSE는 할인 손익의 제곱평균, 상품별 HE-CVaR99는 각 회차의 최악 10경로, 누적의 최악 20경로를 사용합니다.
 - 최소분산 앵커와 무거래구간을 계약별로 학습합니다. 시드 5개의 구간 양끝을 각각 평균하고 보유량을 한 번 투영합니다. 교정 시 후보 생성과 독립 검사를 분리합니다.
 - 계약이 달라지면 입력·상환 일정과 초기 자본을 검토하고 해당 계약에 맞는 모델을 준비합니다. 검증된 계약 범위와 외부 가격 연동의 한계는 [상세 설명](../README.md)을 확인하세요.
 

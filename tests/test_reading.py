@@ -1,4 +1,5 @@
 """실습 노트의 오프라인 링크와 코드·출력이 배포 과정에서 빠지지 않았는지 확인한다."""
+import csv
 import json
 from pathlib import Path
 import re
@@ -40,3 +41,25 @@ class TestReading(unittest.TestCase):
         self.assertIn("data:image/png;base64,", page)
         self.assertIn('href="../results/reference/index.html"', page)
         self.assertIn("40개 구간", page)
+
+    def test_three_samples_in_reading_materials(self):
+        home = (ROOT / "START_HERE.html").read_text(encoding="utf-8")
+        lesson = (NOTES / "11_performance_evaluation.html").read_text(encoding="utf-8")
+        for path in ("docs/NEW_PRODUCT.md", "docs/REPRODUCTION.md",
+                     "results/samples/strategies.csv", "results/samples/paths.csv"):
+            self.assertIn(f'href="{path}"', home)
+            self.assertTrue((ROOT / path).is_file(), path)
+        for sub in ("", "repeat/", "combined/"):
+            target = f"results/reference/{sub}index.html"
+            self.assertIn(f'href="{target}"', home)
+            self.assertIn(f'href="../{target}"', lesson)
+            with (ROOT / target).with_name("aggregate.csv").open(encoding="utf-8-sig") as f:
+                row = next(r for r in csv.DictReader(f) if r["strategy"] == "weighted")
+            for key in ("mse", "mean_product_cvar99", "pooled_cvar99"):
+                value = f"{float(row[key]):.4f}"
+                self.assertIn(value, home)
+                self.assertIn(value, lesson)
+        meta = json.loads((NOTES / "executions.json").read_text(encoding="utf-8"))
+        record = meta["11_performance_evaluation.ipynb"]
+        self.assertTrue(record["passed"])
+        self.assertEqual(record["cells"], lesson.count('<section class="cell">'))

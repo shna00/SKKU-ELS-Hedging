@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1300" height="450" viewBox="0 0 1300 450"
     role="img" aria-labelledby="title desc">
-<title id="title">미래에셋대우 27969회 · 리자드 노KI · 할인 손익 비교</title>
+<title id="title">미래에셋대우 27969회 · 리자드 노KI · 기존 1,000경로 · 할인 손익 비교</title>
 <desc id="desc">왼쪽은 무헤지와 두 헤지 전략의 상환 시점 산점도, 오른쪽은 두 헤지 전략의 손익 분포입니다.</desc>
 <style>
 text{font-family:Arial,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;fill:#253643;font-size:17px}
@@ -8,7 +8,7 @@ line{stroke:#d6e2ef} .zero{stroke:#7091b5;stroke-dasharray:3 3}
 .heading{font-size:22px;fill:#193f6a;font-weight:600} .note{fill:#4e647e}
 </style>
 <rect width="1300" height="450" fill="#ffffff"/>
-<text x="34" y="37" class="heading">미래에셋대우 27969회 · 리자드 노KI</text>
+<text x="34" y="37" class="heading">미래에셋대우 27969회 · 리자드 노KI · 기존 1,000경로</text>
 <circle cx="720" cy="31" r="7" fill="white" stroke="#718399" stroke-width="2"/>
 <text x="738" y="37">무헤지</text>
 <circle cx="845" cy="31" r="8" fill="#7CB5E9"/>

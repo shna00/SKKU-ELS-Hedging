@@ -1,0 +1,137 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>기술이전 환경 설치와 첫 실습</title><style>:root{color-scheme:only light}body{margin:0;background:white;color:#142944;font:16px/1.72 "Malgun Gothic",sans-serif;overflow-wrap:anywhere}main{max-width:1020px;padding:3% 5%;margin:auto}nav{background:#edf5ff;padding:14px;font-size:15px}h1{line-height:1.4;font-size:30px}h2{margin-top:42px;color:#194a84;border-top:1px solid #b9d1e7;padding-top:20px;font-size:23px}a{color:#005dac;text-underline-offset:3px}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #d3e1ef;padding:8px;text-align:left;font-size:14px}th{background:#eaf2fc}code{font:14px/1.6 Consolas,monospace;background:#f2f6fb;color:#16497c}pre{background:#f2f6fb;padding:16px;border-left:4px solid #2969ab;overflow:auto}li{margin:.4em 0}@media print{pre{white-space:pre-wrap}tr{break-inside:avoid}}</style><main><nav><a href="../START_HERE.html">기술이전 홈</a>　<a href="REPRODUCTION.html">대표상품 검산</a>　<a href="NEW_PRODUCT.html">새 상품 학습</a>　<a href="INPUTS.html">입력 규격</a>　<a href="INSTALL.html">설치</a></nav><h1>기술이전 환경 설치와 첫 실습</h1>
+<h2>1. 설치 범위 선택</h2>
+<p>한양대 팀의 <a href="https://github.com/JUHWANKIM-ai/PI-DeepONet-ELS/tree/564edf042384b164480bfe37f296ee6f0e11f084">seed-ensemble-261215 기준 커밋</a>은 <code>564edf042384b164480bfe37f296ee6f0e11f084</code>입니다. 배포본의 <a href="../requirements.txt">requirements.txt</a>는 그 팀이 명시한 13개 직접 의존성을 담습니다. <strong>64비트 Python 3.11과 PyTorch 2.9.1+cu128</strong>을 씁니다. PyTorch 패키지의 CUDA 빌드를 지정하려고 <a href="https://pytorch.org/get-started/previous-versions/">PyTorch 공식 설치 목록의 12.8용 저장소</a>를 사용합니다.</p>
+<p>기존 연구 환경을 그대로 두고 <strong>새 환경 하나만</strong> 만듭니다. 이 문서의 모든 명령은 <code>requirements.txt</code>가 보이는 배포본 최상위 폴더에서 실행하세요.</p>
+<table>
+<thead>
+<tr>
+<th>사용 목적</th>
+<th>선택할 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>설치 없이 대표상품 결과 먼저 확인</td>
+<td><a href="../results/reference/index.html">대표상품 성과표</a>를 브라우저에서 열기</td>
+</tr>
+<tr>
+<td>Windows에서 검증에 사용한 세부 버전까지 재현</td>
+<td>2절의 venv와 <code>-TestedWindowsLock</code></td>
+</tr>
+<tr>
+<td>Windows에서 한양대 직접 의존성과 CUDA 빌드 통일</td>
+<td>2절의 기본 venv</td>
+</tr>
+<tr>
+<td>Linux x86-64에서 별도 가상환경 구성</td>
+<td>3절</td>
+</tr>
+<tr>
+<td>Windows 또는 Linux에서 conda로 관리</td>
+<td>4절</td>
+</tr>
+<tr>
+<td>이미 환경이 있는 경우</td>
+<td>설치를 건너뛰고 5절의 읽기 전용 검사</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../requirements-tested.txt">requirements-tested.txt</a>는 <strong>이 배포본의 Windows 검증 환경</strong>에서 기록한 패키지 74개의 버전입니다. <code>pywin32</code> 등 운영체제별 항목을 포함합니다. 한양대가 공개한 목록과 Windows 검증용 목록은 범위가 다릅니다. Linux에서는 13개 버전과 CUDA 빌드를 맞추고 운영체제별 하위 의존성은 해당 플랫폼의 설치 도구가 해결합니다.</p>
+<h2>2. Windows PowerShell에서 venv 사용</h2>
+<p>Python 3.11 64비트와 Python Launcher가 설치되어 있는지 확인합니다.</p>
+<pre><code class="language-powershell">py -3.11 --version
+</code></pre>
+<p>검증한 Windows 패키지 74개까지 동일하게 맞추려면 아래 한 줄을 실행하세요.</p>
+<pre><code class="language-powershell">.\install.ps1 -TestedWindowsLock
+</code></pre>
+<p>직접 의존성 13개와 CUDA 빌드만 맞추려면 위 명령 대신 <code>.\install.ps1</code>을 실행합니다. 기존 <code>.venv</code>가 있으면 설치기가 해당 폴더를 보호하기 위해 중지합니다. 다른 위치의 Python과 새 설치 경로를 사용하려면 다음과 같이 지정합니다.</p>
+<pre><code class="language-powershell">.\install.ps1 -Python 'C:\Tools\Python311\python.exe' -VenvPath 'D:\venvs\skku-els311'
+</code></pre>
+<p>설치기는 가상환경을 만든 다음 해당 환경 안의 실행 파일만 호출합니다. 마지막에 <code>pip check</code>와 버전 검사를 수행합니다. 기본 경로라면 다음 두 방법 중 하나로 새 Python을 사용합니다.</p>
+<pre><code class="language-powershell"># 활성화하지 않고 전용 Python으로 직접 실행
+.\.venv\Scripts\python.exe -B scripts\check_env.py
+
+# 또는 현재 PowerShell 창에서만 활성화
+.\.venv\Scripts\Activate.ps1
+</code></pre>
+<p>회사 정책으로 PowerShell 스크립트 실행이 제한되면 정책을 바꾸지 않고 아래 명령들을 한 줄씩 실행해도 됩니다. 비어 있는 새 경로를 사용하세요.</p>
+<pre><code class="language-powershell">py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install &quot;torch==2.9.1+cu128&quot; --index-url https://download.pytorch.org/whl/cu128 --no-deps
+.\.venv\Scripts\python.exe -m pip install -r requirements-tested.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -B scripts\check_env.py --require-lock
+</code></pre>
+<p>여기서 <code>--no-deps</code>는 다음 줄에서 잠금 목록 전체를 설치하기 때문에 붙입니다. 일반 설치에서는 <code>--no-deps</code>를 빼고 두 번째 설치 대상을 <code>requirements.txt</code>로 바꾸세요. 이후 예제의 <code>python</code>은 활성화된 환경의 Python입니다. 활성화하지 않았다면 해당 자리에 <code>.\.venv\Scripts\python.exe</code>를 사용합니다.</p>
+<h2>3. Linux에서 venv 사용</h2>
+<pre><code class="language-bash">python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install &quot;torch==2.9.1+cu128&quot; --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+python -m pip check
+python -B scripts/check_env.py
+</code></pre>
+<p>터미널을 다시 열면 배포 폴더에서 <code>source .venv/bin/activate</code>만 다시 실행합니다.</p>
+<h2>4. conda 사용</h2>
+<p><a href="../environment.yml">environment.yml</a>이 있는 폴더에서 <a href="https://docs.conda.io/projects/conda/en/latest/commands/env/create.html">conda env create</a>를 실행합니다. 기존 가격팀 환경과 분리하기 위해 기본 이름은 <code>skku-els311</code>로 지정했습니다. 같은 이름이 있으면 <code>--name</code> 뒤에 다른 이름을 정하고 활성화할 때도 같은 이름을 입력하세요.</p>
+<pre><code class="language-bash">conda env create --file environment.yml --name skku-els311
+conda activate skku-els311
+python -m pip check
+python -B scripts/check_env.py
+</code></pre>
+<p>Windows에서는 첫 줄을 <code>.\install.ps1 -Environment conda -CondaName skku-els311</code>로 대체할 수 있습니다. <code>environment.yml</code>이 같은 폴더의 <code>requirements.txt</code>를 참조하므로 파일을 따로 옮기지 마세요.</p>
+<h2>5. 환경이 맞는지 확인</h2>
+<pre><code class="language-bash">python -B scripts/check_env.py
+</code></pre>
+<p>출력 첫 항목이 <code>"ok": true</code>이면 64비트 Python 3.11, 직접 의존성 13개, PyTorch CUDA 12.8 빌드, CPU 텐서 연산을 확인한 것입니다. 검사기는 패키지를 설치하거나 파일을 수정하지 않습니다. 실패하면 종료 코드 1을 반환합니다.</p>
+<table>
+<thead>
+<tr>
+<th>출력</th>
+<th>읽는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_pins_equal</code></td>
+<td>배포본의 직접 의존성이 기준 커밋의 버전 목록과 일치하는지 확인</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>각 패키지의 요구 버전과 설치 버전 비교</td>
+</tr>
+<tr>
+<td><code>runtime.cuda_build</code></td>
+<td>설치된 PyTorch가 포함하는 CUDA 빌드. 이 환경은 12.8</td>
+</tr>
+<tr>
+<td><code>runtime.cuda_available</code></td>
+<td>기본 검사는 GPU를 조회하지 않아 <code>null</code>로 표시</td>
+</tr>
+<tr>
+<td><code>windows_lock.matches</code></td>
+<td>Windows에서 잠금 목록 74개를 추가 비교. 다른 플랫폼은 <code>null</code></td>
+</tr>
+</tbody>
+</table>
+<p>Windows에서 74개 버전까지 검사 통과 조건으로 지정하려면 <code>python -B scripts/check_env.py --require-lock</code>을 실행하세요. 실제 GPU를 사용할 환경에서만 <code>python -B scripts/check_env.py --require-cuda</code>를 추가로 실행하세요. 이 옵션은 PyTorch가 CUDA 장치를 인식하는지 확인합니다. GPU의 처리 속도와 메모리 여유는 별도 측정이 필요합니다.</p>
+<p>검증 기록은 <a href="../validation/environment.json">environment.json</a>에 있습니다. <strong>Windows 검증 환경에서 이미 설치된 패키지와 CPU 연산을 확인</strong>했습니다. Windows 설치기와 conda 설정은 구문을 검사했습니다. 새 환경 설치 전 과정과 Linux 설치는 기술이전 대상 장비에서 별도로 확인합니다.</p>
+<h2>6. VS Code에서 실습 노트북 열기</h2>
+<ol>
+<li>새 환경에서 <code>python -m ipykernel install --user --name skku-els311 --display-name "SKKU ELS (Python 3.11)"</code>을 실행합니다. <a href="https://ipython.readthedocs.io/en/stable/install/kernel_install.html">IPython 커널 등록 안내</a>에 따라 현재 환경 경로가 사용자 계정의 Jupyter 커널 목록에 등록됩니다. 같은 이름의 커널이 이미 있으면 고유한 다른 이름으로 등록하세요.</li>
+<li>VS Code에서 Microsoft의 <strong>Python</strong> 및 <strong>Jupyter</strong> 확장을 준비합니다. <strong>파일 → 폴더 열기</strong>로 <code>SKKU-ELS-Hedging</code> 전체를 열고 <a href="../notebooks">notebooks 폴더</a>의 첫 실습 파일을 선택합니다.</li>
+<li>오른쪽 위 <strong>Select Kernel</strong>에서 <strong>SKKU ELS (Python 3.11)</strong>을 선택합니다. 터미널과 노트북은 서로 다른 인터프리터를 사용할 수 있습니다. <a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">VS Code의 노트북 사용 안내</a>를 참고하세요.</li>
+<li>셀을 위에서부터 실행합니다. 먼저 아래처럼 Python과 PyTorch 버전을 확인한 후, 제공된 짧은 실습과 저장된 사례 검증을 진행하세요.</li>
+</ol>
+<pre><code class="language-python">import sys
+import torch
+
+print(sys.version_info[:2])  # (3, 11)
+print(torch.__version__)    # 2.9.1+cu128
+print(torch.version.cuda)   # 12.8
+</code></pre>
+<h2>7. 계산과 결과표 확인</h2>
+<pre><code class="language-bash">python -B -m unittest discover -s tests -p &quot;test_training.py&quot; -v
+python -B -m unittest discover -s tests -p &quot;test_report.py&quot; -v
+python -B -m els.report --output results/first_demo
+</code></pre>
+<p>첫 검사는 짧은 CPU 학습, 중단 후 재개, 기울기와 거래비용 계산을 점검합니다. 두 번째는 원장 정합성과 성과표 수치를 확인합니다. 마지막 명령은 저장된 연구 원장을 읽어 <code>results/first_demo/index.html</code>과 <code>summary.csv</code>를 생성합니다. 이 단계에서는 새 장기 학습이나 Weighted BGDH 전체 재평가를 시작하지 않습니다.</p></main></html>

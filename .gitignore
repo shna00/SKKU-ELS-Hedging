@@ -6,6 +6,7 @@
 /results/*
 !/results/demo/
 !/results/reference/
+!/results/samples/
 .venv/
 venv/
 env/

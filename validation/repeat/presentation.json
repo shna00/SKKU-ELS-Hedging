@@ -1,0 +1,14 @@
+{
+  "metrics.csv": {
+    "rows": 72,
+    "numbers": 720,
+    "max_difference": 0.0,
+    "source_sha": "6b20bac00503a0750fd1f6cfae7c1ed9716b8d676983dd5e7cff28fa872c62c8"
+  },
+  "pnl.csv": {
+    "rows": 16000,
+    "numbers": 96000,
+    "max_difference": 0.0,
+    "source_sha": "6e7d6c25ed0d1d51a9d97de161f3c76d3238e149a4b1317d849bd7a276891a44"
+  }
+}
