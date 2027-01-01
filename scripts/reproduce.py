@@ -9,7 +9,7 @@ grouped   각 16경로 묶음의 원래 Q와 C로 미저장 주문을 직접 재
 parents   5시드·무헤지·앵커·앙상블을 동결 가중치로 다시 계산
 resume    이전 묶음별 저장 주문까지 재생, 저장되지 않은 마지막 거래일들은 M=8192로 재탐색
 replay    위에서 완성한 주문 기록으로 처음부터 만기까지 헤지 계정만 다시 계산
-full      기존 주문을 전혀 사용하지 않고 모든 거래일에 A와 B를 새로 계산 (매우 긴 작업)
+full      배포 주문 없이 A와 B를 새로 계산합니다. 중단 후에는 같은 명령에 --resume을 붙입니다.
 """
 import argparse
 import time
@@ -17,10 +17,13 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from filelock import FileLock, Timeout
 from els import reference as ref, fast, engine
 from els.correction import WeightedPolicy
+from els.journal import OrderJournal
 from els.stable48 import Parent
 from els.metrics import atomic, save_json, read, sha
+from scripts.reference_blocks import full_ledger
 
 VAL = ref.ROOT/"validation"
 
@@ -80,7 +83,7 @@ def targets(i, c, extend, sample="original"):
 
 
 @torch.no_grad()
-def run_weighted(i,device,mode,q,chunk,folder,sample="original",export_suffix=None):
+def run_weighted(i,device,mode,q,chunk,folder,sample="original",export_suffix=None,*,resume=None):
     m,c,net,premium,u,gate=ref.load(i,device)
     ledger_dir=ref.sample_root(sample)/"ledger"
     meta=read(ledger_dir/f"{i}_weighted_final.json")
@@ -100,16 +103,19 @@ def run_weighted(i,device,mode,q,chunk,folder,sample="original",export_suffix=No
         if (groups.shape!=(63,5) or not np.issubdtype(groups.dtype,np.integer)
                 or np.any(groups[:,2:4]<1)):
             raise ValueError("원래 계산의 내부 경로 묶음이 올바르지 않습니다.")
-        chunks=[]
-        generated=0
-        for b,(query,width) in enumerate(groups[:,2:4]):
+        def compute(query,width,shocks,directory,key):
             inner=make_policy(query,width)
-            chunks.append(engine.rollout(m,c,inner,z[16*b:16*(b+1)],premium=premium))
-            generated+=int(inner.gate_counts['decisions'])
-        book={key:torch.cat([row[key] for row in chunks]).cpu().numpy() for key in chunks[0]}
-        book["path_id"]=np.arange(1000)
+            # CLI는 새 계산과 재개 모두 주문을 기록합니다. 기존 Python 직접 호출은 그대로 둡니다.
+            journal=OrderJournal(inner,directory,key) if resume is not None else None
+            row=engine.rollout(m,c,journal or inner,shocks,premium=premium)
+            fresh=int(inner.gate_counts["decisions"])
+            if journal is not None:
+                journal.finish()
+            return row, journal.decisions if journal is not None else fresh, fresh
+
+        book,counts=full_ledger(folder,sample,i,z,groups,premium,meta,compute,resume=resume)
         result=checkbook(i,"weighted",book,sample)
-        result.update(mode=mode,actions=generated,regenerated=generated,device=str(device),inner=8192)
+        result.update(mode=mode,device=str(device),inner=8192,**counts)
         return result
     inner=make_policy(q,chunk)
     table,mask=targets(i,c,mode in ("resume","grouped","verified"),sample)
@@ -186,9 +192,18 @@ def main():
     ap.add_argument('--output',type=Path,default=ref.ROOT/'results'/'verification')
     ap.add_argument('--sample',choices=['original','repeat','both'],default='original',
                     help='기존 original, 신규 repeat, 두 회차 각각 both')
+    ap.add_argument('--resume',action='store_true',
+                    help='full 전용. 같은 출력 폴더의 완료 묶음과 미완료 묶음의 확정 주문에서 이어갑니다.')
     ap.add_argument('--export-suffix',type=Path,
                     help='grouped 한 회차에서 재계산한 미저장 주문을 지정 폴더에 내보냅니다.')
     args=ap.parse_args()
+    samples=("original","repeat") if args.sample=="both" else (args.sample,)
+    jobs=[(s,args.output if s=="original" else args.output/"repeat") for s in samples]
+    if args.resume:
+        if args.mode!="full":
+            ap.error("--resume은 full 전용입니다. resume 모드는 배포 주문의 누락 구간을 복원합니다.")
+        if not any((folder/"full_blocks"/i/"state.json").is_file() for _,folder in jobs for i in args.issue):
+            ap.error("선택한 상품과 회차의 full 저장 기록이 없습니다. --output 경로를 확인하세요.")
     if args.export_suffix is not None:
         if args.mode!='grouped' or args.sample=='both':
             ap.error('--export-suffix는 grouped 한 회차에만 사용하세요.')
@@ -199,10 +214,19 @@ def main():
     torch.set_num_threads(args.threads)
     torch.set_float32_matmul_precision("highest")
     failed=[]
-    for sample in (("original","repeat") if args.sample=="both" else (args.sample,)):
-        folder=args.output if sample=="original" else args.output/"repeat"
+    for sample,folder in jobs:
         folder.mkdir(parents=True,exist_ok=True)
-        failed.extend(evaluate(args,folder,sample))
+        if args.mode=="full":
+            try:
+                # 상품별 묶음과 함께 회차별 full.json도 한 프로세스만 갱신합니다.
+                with FileLock(str(folder/"full.lock"),timeout=0):
+                    failed.extend(evaluate(args,folder,sample))
+            except Timeout:
+                ap.error(f"{folder}에서 이미 full 계산이 실행 중입니다.")
+            except KeyboardInterrupt:
+                ap.exit(130,"교정 중단. 같은 명령 끝에 --resume을 붙여 이어가세요.\n")
+        else:
+            failed.extend(evaluate(args,folder,sample))
     if failed:raise ValueError("불일치 "+str(failed))
 
 
@@ -222,7 +246,8 @@ def evaluate(args,folder,sample):
                 result=checkbook(i,arm,book,sample)
                 result.update(device=args.device,mode=args.mode)
             else:
-                result=run_weighted(i,args.device,args.mode,args.q,args.chunk,folder,sample,args.export_suffix)
+                options={"resume":args.resume} if args.mode=="full" else {}
+                result=run_weighted(i,args.device,args.mode,args.q,args.chunk,folder,sample,args.export_suffix,**options)
             result["seconds"]=time.perf_counter()-start
             status[key]=result
             if not result['passed']:failed.append((sample,key))

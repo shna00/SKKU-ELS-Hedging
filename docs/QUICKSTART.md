@@ -4,8 +4,10 @@
 
 | 하려는 일 | 입력할 곳 | 결과를 볼 곳 |
 |---|---|---|
-| 새 상품 등록과 학습 | `runs/my_product.yaml` | `runs/product_01/run.json` |
-| 모의 헤징 성과 확인 | 5단계가 끝나면 자동 생성 | `runs/product_01/evaluation/index.html` |
+| 상품 등록·부모 학습 | `runs/my_product.yaml`을 준비한 뒤 5단계의 Stage 1 실행 | `runs/product_01/stage1/index.html` |
+| 교정 실행 | 5단계의 Stage 2 실행 | `runs/product_01/stage2/blocks/` |
+| 성과표와 손익 그림 | 6단계의 `report` 실행 | `runs/product_01/report/index.html` |
+| 중단된 계산 이어가기 | `status`로 확인하고 `resume` 실행 | [단계별 저장과 재개](STAGES.md) |
 | 오늘의 매매 수량 조회 | `runs/today.json` | 터미널의 `target`, `order`, `estimated_fee` |
 
 [최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip) · [환경 설치](INSTALL.md) · [기존 8종의 2,000경로 재현](REPRODUCTION.md)
@@ -23,7 +25,7 @@ cd SKKU-ELS-Hedging-main
 다음 명령으로 환경을 점검합니다. `scripts`와 `examples` 폴더가 보이고, 마지막 줄에 Python 패키지 버전과 CUDA 사용 가능 여부가 표시되면 됩니다.
 
 ```bash
-ls scripts/new_product.py examples/four_star.yaml
+ls scripts/pipeline.py examples/four_star.yaml
 python3 -B -c 'import numpy, torch, yaml; print(numpy.__version__, torch.__version__, "CUDA", torch.cuda.is_available())'
 ```
 
@@ -74,50 +76,81 @@ training:
 
 ## 4. 소규모 실행 확인
 
-먼저 짧은 교육용 계약으로 가격 계산부터 학습·교정·평가까지 연결되는지 검사하세요. 기본 장치는 CPU입니다.
+CPU에서 짧은 교육용 계약으로 확인합니다. 3단계에서 실제 장기 상품으로 바꿨다면 첫 명령의 `runs/my_product.yaml` 자리에 `examples/four_star.yaml`을 사용하세요. 아래 명령은 한 줄씩 실행하고, 성공한 뒤 다음 줄로 넘어갑니다.
 
 ```bash
-python3 -B -m scripts.new_product \
-  runs/my_product.yaml \
-  --smoke \
-  --output runs/product_test_01
+python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --smoke --run runs/product_test_01
+python3 -B -m scripts.pipeline stage2 --run runs/product_test_01
+python3 -B -m scripts.pipeline report --run runs/product_test_01
 ```
 
-터미널에 `평가 · 16/16`이 표시되고 `runs/product_test_01/evaluation/index.html`이 생성되면 완료입니다. 이 결과는 연결 확인용입니다. 정규 성과를 판단할 때는 5단계 결과를 사용합니다.
+`runs/product_test_01/report/index.html`에 무헤지·부모·교정의 세 행이 표시되면 연결 확인이 끝납니다. 이 예제는 16경로로 실행하므로 성능을 판단할 때는 5단계를 사용하세요.
 
-> **다시 실행할 때**　`--output`에는 아직 존재하지 않는 폴더를 지정하세요. 이전 실행이 중단됐거나 폴더가 비어 있어도 새 이름이 필요합니다. 예를 들어 `product_test_02`로 바꾸면 됩니다. 기존 폴더를 지울 필요가 없습니다.
+> 처음 시작할 때는 아직 없는 폴더를 지정하세요. 새 실험에는 새 이름을 붙이고, 중단된 실험에는 아래의 `resume`을 사용합니다. CPU 실습과 정식 학습의 폴더를 구분하세요.
 
 ## 5. 정규 학습과 평가 실행
 
-사용 권한이 있는 GPU를 확인한 뒤 실행하세요. `cuda:0`은 현재 프로세스에서 보이는 첫 번째 GPU입니다. 장시간 실행하므로 서버의 작업 관리 환경을 사용하세요.
+**Stage 1에서 부모를 먼저 평가하고 종료합니다.** `cuda:0`은 현재 프로세스에서 보이는 첫 번째 GPU입니다. 사용 가능한 GPU를 확인한 뒤 실행하세요.
 
 ```bash
-python3 -B -m scripts.new_product \
-  runs/my_product.yaml \
-  --full \
-  --device cuda:0 \
-  --output runs/product_01
+python3 -B -m scripts.pipeline stage1 runs/my_product.yaml \
+  --run runs/product_01 --full --device cuda:0
 ```
 
-초기 프리미엄을 MC 262,144경로로 한 번 계산하고, 최소분산 앵커와 잔차망 5개를 새로 학습합니다. 5시드 앙상블의 교정 임계값을 산출한 후 무헤지·Residual DH·Weighted BGDH를 **새 공통 1,000경로**에서 평가합니다. `--seed`를 생략하면 실행마다 새 마스터 시드를 생성해 `run.json`에 기록합니다.
+발행일 프리미엄을 MC 262,144경로로 계산한 뒤 최소분산 앵커와 잔차망 5개를 학습합니다. 앙상블의 교정 임계값도 이때 정합니다. `--seed`를 생략하면 새 마스터 시드를 뽑아 기록합니다. 시드를 직접 고르려면 첫 명령에 `--seed 20261230`처럼 정수를 추가하세요. 같은 난수로 처음부터 반복할 때는 기록된 마스터 시드와 새 폴더를 사용합니다.
+
+```bash
+cat runs/product_01/stage1/summary.csv
+```
+
+여기까지 실행하면 `runs/product_01/stage1/index.html`에서 무헤지와 5시드 앙상블을 비교할 수 있습니다. 부모 성과만 확인할 때는 여기서 마칩니다.
+
+**Stage 2에서 Weighted BGDH만 계산합니다.** Stage 1에서 저장한 부모 가중치를 불러오고, 부모 평가 때와 동일한 외부 1,000경로를 사용합니다. 실행 시간이 가장 긴 구간이므로 교정이 필요할 때 시작하세요.
+
+```bash
+python3 -B -m scripts.pipeline stage2 --run runs/product_01
+```
+
+**상태 확인과 중단 복구**
+
+계산 중 다른 터미널에서 같은 서버 환경과 저장소 폴더로 이동한 뒤 첫 명령으로 상태를 확인할 수 있습니다. 중단하려면 계산 중인 터미널에서 **Ctrl+C**를 누르세요. 프로세스가 종료된 뒤 둘째 명령을 실행하면 저장된 지점에서 중단된 단계만 이어갑니다.
+
+```bash
+python3 -B -m scripts.pipeline status --run runs/product_01
+python3 -B -m scripts.pipeline resume --run runs/product_01
+```
+
+재개할 때 입력 파일이나 시드를 다시 지정하지 않습니다. Stage 1을 재개했다면 완료 후 Stage 2를 별도로 시작하세요. Stage 2를 재개했다면 완료 후 6단계로 이동합니다. [저장 시점과 복구 요령](STAGES.md)
 
 기존 발표자료의 2,000경로는 [대표상품 재현 절차](REPRODUCTION.md)를 사용하세요. 직접 지정한 초기 가격이나 가격팀 견적을 사용하려면 [별도 가격 연동 절차](OPERATIONS.md)를 참고하세요.
 
 ## 6. 결과 확인
 
+Stage 2가 끝나면 저장된 두 단계의 원장을 함께 읽어 성과표와 그림을 만듭니다. 학습과 교정은 다시 실행하지 않습니다.
+
 ```bash
-cat runs/product_01/evaluation/summary.csv
+python3 -B -m scripts.pipeline report --run runs/product_01
+cat runs/product_01/report/summary.csv
 ```
 
 | 결과 파일 | 확인할 내용 |
 |---|---|
-| `runs/product_01/run.json` | 진행 상태, 실행 환경, 시드. 정상 종료 시 `status`가 `complete` |
-| `runs/product_01/contract.yaml` | 해당 실행에 사용한 계약과 시장 입력 사본 |
+| `runs/product_01/run.json` | 실행 상태, 환경, 시드 |
+| `runs/product_01/contract.yaml` | 실행에 사용한 계약과 시장 입력 사본 |
 | `runs/product_01/model/issuance_price.json` | 발행 프리미엄과 표준오차 |
-| `runs/product_01/evaluation/summary.csv` | 전략별 MSE, CVaR99, 평균 손익, 비용 |
-| `runs/product_01/evaluation/index.html` | 성과표와 손익 그림 |
+| `runs/product_01/report/summary.csv` | 전략별 MSE, CVaR99, 평균 손익, 비용 |
+| `runs/product_01/report/paths.csv` | 같은 경로에서 비교한 전략별 손익 |
+| `runs/product_01/report/index.html` | 성과표와 손익 그림 |
+| `runs/product_01/report/figures/` | 발표에 사용할 SVG 산점도와 확대·전체 손익 분포 |
 
-SSH로 접속했다면 파일 전송 도구로 `evaluation` 폴더를 PC에 내려받아 `index.html`을 브라우저로 여세요. 이 화면은 실행 결과를 조회하는 용도입니다.
+SSH로 접속했다면 `report` 폴더를 PC에 내려받아 `index.html`을 브라우저로 여세요. 이 화면은 실행 결과를 조회하는 용도입니다.
+
+숫자부터 확인하고 그림은 나중에 만들려면 위 `report` 명령 대신 아래 두 명령을 순서대로 사용합니다.
+
+```bash
+python3 -B -m scripts.pipeline aggregate --run runs/product_01
+python3 -B -m scripts.pipeline plot --run runs/product_01
+```
 
 ## 7. 일별 헤징 수량 조회
 
@@ -174,6 +207,15 @@ python3 -B -m els daily \
 ```
 
 </details>
+
+### 기존 일괄 실행 방식이 필요한 경우
+
+예전 작업 절차를 유지하는 경우에만 아래 명령 중 하나를 선택합니다. `scripts.new_product`는 한 번에 실행해 `evaluation/index.html`까지 만들며 이미 사용한 폴더를 다시 열지 않습니다. 중단한 일괄 실행을 복구하거나 보관한 일괄 실행의 그림을 다시 만들려면 [기존 폴더 사용법](NEW_PRODUCT.md)을 참고하세요.
+
+```bash
+python3 -B -m scripts.new_product runs/my_product.yaml --smoke --output runs/legacy_test_01
+python3 -B -m scripts.new_product runs/my_product.yaml --full --device cuda:0 --output runs/legacy_product_01
+```
 
 ---
 

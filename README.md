@@ -6,6 +6,53 @@
 
 [최신 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip) · [설치 순서](docs/INSTALL.md)
 
+## 새 상품을 실행할 때는 여기서 시작하세요
+
+**부모 성과만 필요하면 Stage 1에서 멈추세요.** 시간이 오래 걸리는 Weighted BGDH는 Stage 2를 직접 시작할 때만 실행됩니다. 표와 그림은 저장한 원장으로 다시 만들 수 있습니다.
+
+[단계별 실행과 중단 복구](docs/STAGES.md) · [입력 파일 작성](docs/INPUTS.md) · [기존 8종 결과만 재현](docs/REPRODUCTION.md) · [분리 전후 검증](validation/stages.md)
+
+| 실행 순서 | 계산하는 내용 | 확인할 파일 |
+|---|---|---|
+| **1 · Stage 1** | 가격 산출, 앵커와 5시드 Residual DH 학습, 무헤지·부모 평가 | `stage1/index.html`, `stage1/summary.csv` |
+| **2 · Stage 2** | 저장한 모델과 같은 외부 경로로 Weighted BGDH 교정 | `stage2/blocks/`, `stage2/orders/` |
+| **3 · 결과 종합과 시각화** | 세 전략의 성과표, 경로별 손익, 산점도, PnL 분포 | `report/index.html`, `report/summary.csv`, `report/figures/` |
+
+설치한 Python 환경에서 `MANIFEST.json`이 있는 폴더로 이동하세요. 먼저 **CPU 실습**으로 아래 한 줄씩 실행해 보세요. Windows 가상환경에서는 `python3` 대신 `python`을 사용합니다.
+
+~~~bash
+python3 -B -m scripts.pipeline stage1 examples/four_star.yaml --smoke --seed 20261230 --run runs/demo01
+python3 -B -m scripts.pipeline stage2 --run runs/demo01
+python3 -B -m scripts.pipeline report --run runs/demo01
+~~~
+
+`runs/demo01/report/index.html`을 여세요. 실습은 16경로 연결 확인용입니다. **정규 실험**은 [계약 파일 준비](docs/QUICKSTART.md#2-새-상품-입력-파일-만들기) 후 아래 명령을 한 단계씩 실행하세요. `runs/product_01`은 프로그램이 만들 새 폴더입니다.
+
+~~~bash
+python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --full --device cuda:0 --run runs/product_01
+~~~
+
+`runs/product_01/stage1/index.html`에서 부모 결과를 확인하세요. 교정이 필요하면 다음 줄을 실행합니다.
+
+~~~bash
+python3 -B -m scripts.pipeline stage2 --run runs/product_01
+~~~
+
+교정이 끝나면 다음 줄로 최종 성과표와 그림을 만듭니다. 표만 필요하면 `report` 대신 `aggregate`, 집계 후 그림만 다시 그릴 때는 `plot`을 사용하세요.
+
+~~~bash
+python3 -B -m scripts.pipeline report --run runs/product_01
+~~~
+
+**중단과 재개**　Ctrl+C로 멈추고 프로세스 종료를 기다리세요. 서버를 다시 켰다면 같은 폴더에서 첫 줄로 상태를 확인하고, 중단된 단계가 있을 때만 두 번째 줄을 실행합니다.
+
+~~~bash
+python3 -B -m scripts.pipeline status --run runs/product_01
+python3 -B -m scripts.pipeline resume --run runs/product_01
+~~~
+
+`resume`은 마지막 저장 지점부터 해당 단계만 마칩니다. `stage1_done`이면 `stage2`, `stage2_done`이면 `report`를 직접 실행하세요. 보관할 때는 실행 폴더 전체를 복사하세요.
+
 ## [새 상품 실행 가이드 · 7단계 바로가기](docs/QUICKSTART.md)
 
 **처음이라면 1~4단계부터 시작하세요.** 4스타 예제로 입력과 실행을 확인할 수 있습니다. 학습한 모델이 있다면 [7단계 일별 헤징](docs/QUICKSTART.md#7-일별-헤징-수량-조회)으로 바로 이동하세요.
@@ -77,7 +124,9 @@ python -m scripts.reproduce verified --sample both --device cpu
 
 첫 명령은 저장한 가중치로 8개 상품 각각 무헤지, 앵커, 5시드 개별 모형과 앙상블을 처음부터 다시 평가합니다. 둘째 명령은 보관 주문과 검증 중 복원한 말단 주문을 시세에 순서대로 적용해 청산까지 재결산합니다. 교정 후보를 매일 다시 뽑는 전량 재실행은 `python -m scripts.reproduce full --device cuda:0 --issue 11690`으로 별도 요청합니다. 그 작업은 매우 깁니다. 원래 명령은 기존 표본이 기본값입니다. 두 회차는 --sample both, 추가 표본은 --sample repeat를 지정하세요. 누적 성과는 두 회차 원장을 연결해 다시 계산합니다.
 
-## 3. 새로운 발행 조건에서 정식 학습하기
+## 3. 기존 개별 명령을 사용하는 경우
+
+처음 시작한다면 [단계별 실행](docs/STAGES.md)을 사용하세요. 아래는 예전 모델을 다루거나 계산 조건을 직접 지정하려는 개발자용입니다. 기본 난수 설정과 파일 구조가 다르므로 아래의 모델 폴더를 `scripts.pipeline --run`에 넣지 마세요.
 
 새 난수를 쓰는 일괄 실행은 [새 계약 안내](docs/NEW_PRODUCT.md)를 따르세요. 아래는 단계별 기본 시드를 유지하는 개별 명령입니다. 예시의 11690회는 3자산 KI 스텝다운입니다. YAML 사본에서 날짜, 기준가격, 지급일과 지급액, 비용률, 시점별 전망을 변경합니다. 날짜가 바뀌면 달력도 반드시 교체해야 합니다. 정식 실행 예시는 CUDA 장치를 보유한 경우입니다. 단일 평가 묶음의 메모리가 부족하면 `--q`와 `--chunk`부터 줄입니다. 수치 재현을 비교할 때는 묶음 크기도 함께 기록합니다.
 
@@ -103,6 +152,9 @@ python -m els evaluate config/11690.yaml --device cuda:0 --model runs/new-model 
 
 |경로|내용|
 |---|---|
+|`scripts/pipeline.py`, `els/stages.py`|단계별 명령, 학습 및 교정의 실행 순서와 상태 조회|
+|`els/journal.py`, `scripts/reference_blocks.py`|교정 주문 기록과 복원, 대표상품 전량 재탐색 재개|
+|`els/staged_results.py`|경로·전략 대조, 손익 종합과 시각화|
 |`els/config.py`, `calibration.py`, `engine.py`|설정 검증, 실제 원자료로 모수 산출, 시장·약관·현금계정|
 |`els/pricing.py`, `experiment.py`|발행가격, 계약별 학습과 공통 경로 평가|
 |`els/models.py`, `training.py`, `fast.py`|입력 특성, 최소분산 앵커, 잔차망, 임계값 및 평가 가속|

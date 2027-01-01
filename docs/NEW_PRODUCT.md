@@ -1,31 +1,27 @@
 # 새 계약 한 건을 처음부터 학습하고 평가하기
 
-**지울 파일은 없습니다.** 계약과 발행 시점의 시장 정보를 YAML 한 파일에 작성하고, 아직 존재하지 않는 출력 폴더를 지정하세요. `--seed`를 생략하면 컴퓨터가 실행마다 새 난수를 뽑고 마스터 시드를 기록합니다. 사전에 산출한 프리미엄이나 훈련된 앵커, 잔차망, 교정 임계값을 준비할 필요가 없습니다.
+**지울 파일은 없습니다.** 계약과 발행 시점의 시장 정보를 YAML 한 파일에 작성하세요. 처음 학습할 때는 새 폴더를 정하고, 이후 교정·집계·시각화·복구에는 같은 `--run` 폴더를 사용합니다. `--seed`를 생략하면 컴퓨터가 실행마다 새 난수를 뽑고 마스터 시드를 기록합니다. 사전에 산출한 프리미엄이나 훈련된 앵커, 잔차망, 교정 임계값을 준비할 필요가 없습니다.
 
 | 하려는 일 | 실행 방법 | 결과가 의미하는 것 |
 |---|---|---|
 | 발표에 나온 대표상품의 수치를 확인 | [저장소 안내](../README.md)의 대표상품 재현 절차 | 동결한 8개 계약, 기존 부모와 두 회차의 지정 평가 표본 |
-| 새 계약 또는 다른 시장을 시험 | 이 문서의 `scripts.new_product` | 새로 가격을 산출하고 모든 망을 학습한 뒤 모의 시장에서 평가한 결과 |
+| 새 계약 또는 다른 시장을 시험 | [단계별 실행](STAGES.md) | 새로 가격을 산출하고 모든 망을 학습한 뒤 모의 시장에서 평가한 결과 |
 
-새 실험에서 같은 상품명을 사용해도 기존 결과를 가져오지 않습니다. 같은 계약이라도 난수·가중치·평가 경로가 달라지므로 발표 수치와 다를 수 있습니다.
+명령은 Linux의 `python3`를 기준으로 설명합니다. 활성화한 가상환경에서 명령 이름이 `python`이면 바꿔 사용하세요. 새 실험에서 같은 상품명을 사용해도 기존 결과를 가져오지 않습니다. 같은 계약이라도 난수·가중치·평가 경로가 달라지므로 발표 수치와 다를 수 있습니다.
 
 ## 1. 먼저 짧은 계약으로 연결 확인
 
 [설치 안내](INSTALL.md)에 따라 환경을 준비하고, 환경을 활성화한 터미널에서 `requirements.txt`가 보이는 폴더로 이동합니다. 다음은 CPU용 명령입니다.
 
 ~~~console
-python -B -m scripts.new_product examples/two_star.yaml --smoke --output runs/fresh_demo
+python3 -B -m scripts.pipeline stage1 examples/two_star.yaml --smoke --run runs/fresh_demo
+python3 -B -m scripts.pipeline stage2 --run runs/fresh_demo
+python3 -B -m scripts.pipeline report --run runs/fresh_demo
 ~~~
 
-종료되면 `runs/fresh_demo/evaluation/index.html`을 브라우저에서 엽니다. `none`은 무헤지, `ens`는 5개 잔차망을 합친 부모, `weighted`는 그 부모를 교정한 전략입니다. 세 전략은 같은 16개 경로에서 비교됩니다. **연결 시험은 수치가 나오는지 확인하는 용도입니다.** 16경로에서 99% 꼬리손실은 가장 나쁜 한 경로에 좌우됩니다.
+첫 명령이 끝나면 `runs/fresh_demo/stage1/index.html`에 무헤지(`none`)와 잔차망 5개를 합친 부모(`ens`)의 성과가 나옵니다. 둘째 명령으로 교정(`weighted`)을 실행하고 셋째 명령을 마치면 `runs/fresh_demo/report/index.html`에 세 전략의 손익이 함께 표시됩니다.
 
-4스타 리자드형 입력도 따로 확인할 수 있습니다.
-
-~~~console
-python -B -m scripts.new_product examples/four_star.yaml --smoke --output runs/fresh_four
-~~~
-
-두 번째 실행부터는 출력 폴더 이름을 바꿉니다. 이미 있는 폴더를 지정하면 빈 폴더여도 실행을 거절합니다. 오류가 나거나 중단된 폴더도 그대로 남습니다. 이 명령은 과거 훈련을 자동으로 재개하지 않습니다.
+**이 시험은 실행 확인용입니다.** 16경로에서 99% 꼬리손실은 가장 나쁜 한 경로에 좌우됩니다. 4스타 리자드 예제의 입력·결과·일별 헤징도 확인하려면 [새 상품 실행 가이드](QUICKSTART.md)를 따라가세요.
 
 ## 2. 내 상품 넣기
 
@@ -37,11 +33,43 @@ python -B -m scripts.new_product examples/four_star.yaml --smoke --output runs/f
 - `trading`에는 편도 비용을 bp 단위로, 한도는 자산별 보유량으로 둡니다. 3bp이면 `3`을 씁니다. 체결 규칙은 관측 당일 종가입니다. `training.lambda`는 잔차망과 교정에서 사용하는 공동 점수의 가중치입니다.
 - 지원하지 않는 약관을 생략하면 다른 상품을 평가하게 됩니다. 정상·손실·조기상환·녹인·리자드 경로의 지급일과 지급액을 먼저 검산하세요.
 
-준비한 YAML로 새 실험을 실행합니다. 아래 GPU 명령은 CUDA 환경과 충분한 메모리가 있는 장치에서 사용합니다. 필요하면 `--device cpu`를 지정할 수 있지만 장기 계약의 정규 학습과 교정에는 많은 시간이 걸립니다.
+**Stage 1을 먼저 실행합니다.** CUDA GPU가 있다면 아래 명령을 사용하세요. CPU만 사용할 경우 `--device cpu`로 변경할 수 있습니다. 장기 계약에서 정규 계산은 오래 걸립니다.
 
 ~~~console
-python -B -m scripts.new_product runs/my_product.yaml --full --device cuda:0 --output runs/product_01
+python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --run runs/product_01 --full --device cuda:0
 ~~~
+
+`runs/product_01/stage1/summary.csv`와 `stage1/index.html`에서 부모 성과를 먼저 확인하세요. 무헤지·부모 비교만 필요하다면 여기서 마칩니다.
+
+**Stage 2를 시작할 때** 계약과 시드를 다시 입력할 필요가 없습니다. 실행 폴더를 지정하면 저장한 부모 가중치를 불러옵니다. Stage 1과 같은 외부 시험 경로에서 Weighted BGDH만 계산합니다. 기본 장치는 Stage 1에서 기록한 장치입니다.
+
+~~~console
+python3 -B -m scripts.pipeline stage2 --run runs/product_01
+~~~
+
+**최종 보고서를 만들 때** 아래 명령을 사용합니다. 저장한 결과를 읽기 때문에 학습과 교정 계산이 다시 시작되지 않습니다.
+
+~~~console
+python3 -B -m scripts.pipeline report --run runs/product_01
+~~~
+
+수치와 그림을 따로 만들려면 `report` 대신 `aggregate`를 먼저 실행해 표를 확인한 뒤 `plot`으로 시각화하세요.
+
+~~~console
+python3 -B -m scripts.pipeline aggregate --run runs/product_01
+python3 -B -m scripts.pipeline plot --run runs/product_01
+~~~
+
+### 중단한 작업을 마지막 저장 지점에서 계속하려면
+
+실행 터미널에서 **Ctrl+C**를 누른 뒤 종료를 기다리세요. 서버에 다시 접속했다면 처음과 같은 Python 환경을 활성화하고 저장소 폴더로 돌아오세요.
+
+~~~console
+python3 -B -m scripts.pipeline status --run runs/product_01
+python3 -B -m scripts.pipeline resume --run runs/product_01
+~~~
+
+`status`로 중단된 단계를 확인한 뒤 `resume`으로 그 단계만 재개합니다. 학습은 첫 갱신 후, 통상 25회 갱신마다, 검증 시점 등에 저장합니다. 교정은 외부 16경로 묶음이 끝날 때마다 저장하며 진행 중인 묶음에서도 8거래일마다 주문을 기록합니다. 마지막 기록 이후 미저장 구간은 다시 계산할 수 있습니다. Stage 1이 정상 종료된 뒤에는 `stage2`를, Stage 2가 정상 종료된 뒤에는 `report`를 사용하세요. 새 계약이나 다른 난수로 다시 시작할 때는 다른 실행 폴더를 정합니다. [상태와 저장 파일 설명](STAGES.md)
 
 ## 3. 계산 순서와 예산
 
@@ -69,13 +97,19 @@ python -B -m scripts.new_product runs/my_product.yaml --full --device cuda:0 --o
 | `model/issuance_price.json` | 발행 프리미엄과 MC 표준오차 |
 | `model/training.json`, `model/anchor/`, `model/r숫자/` | 학습 조건, 앵커와 5개 잔차망의 가중치·검증 이력 |
 | `model/thresholds.json`, `model/u.npy`, `model/gate_u.npy` | 두 임계값과 계산 원장 |
-| `evaluation/simulation.json`, `evaluation/blocks/` | 시험 조건과 전략별 경로 손익 |
-| `evaluation/index.html`, `evaluation/summary.csv`, `evaluation/metrics.json` | 그림과 지표 |
+| `stage1/summary.csv`, `stage1/index.html` | 부모 평가 직후 확인하는 무헤지·앙상블 결과 |
+| `scenario/test_paths.npy` | 시장 모형 적용 전의 공통 표준정규 충격. 실제 시세와 구분하세요. |
+| `stage1/blocks/`, `stage2/blocks/` | 무헤지·부모의 경로 원장과 교정 경로 원장 |
+| `report/summary.csv`, `report/metrics.json`, `report/paths.csv` | 최종 성과표, 전략별 지표, 경로별 손익 |
+| `report/ledger.npz`, `report/aggregate.json` | 그림을 다시 만들 때 읽는 집계 원장과 검증 정보 |
+| `report/index.html`, `report/figures/` | 세 전략의 비교 화면과 개별 SVG 그림 |
 
-`run.json`의 `status`가 `complete`인지 확인하세요. 새 실험을 똑같이 다시 계산하려면 **처음 실행에서 기록한 `master_seed` 숫자**를 아래 예시의 `12345` 자리에 입력하고, 동일한 예산·코드·환경과 다른 출력 폴더를 사용합니다.
+중간에 다시 시작할 수 있도록 **실행 폴더 전체**를 보관합니다. 별도의 폴더에서 처음부터 같은 난수로 반복하려면 `run.json`에서 `master_seed` 숫자를 확인하세요. 아래 예시는 1절의 CPU 실습을 다시 계산하는 방법입니다. `12345`를 실제 시드로 바꾸고 같은 코드·환경·계산 예산을 사용하세요.
 
 ~~~console
-python -B -m scripts.new_product runs/fresh_demo/contract.yaml --smoke --seed 12345 --output runs/fresh_replay
+python3 -B -m scripts.pipeline stage1 runs/fresh_demo/contract.yaml --smoke --seed 12345 --run runs/fresh_replay
+python3 -B -m scripts.pipeline stage2 --run runs/fresh_replay
+python3 -B -m scripts.pipeline report --run runs/fresh_replay
 ~~~
 
 시드를 생략하면 새 63비트 정수를 뽑습니다. 지정할 때는 0 이상 2⁶³ 미만의 정수를 사용합니다. 같은 시드라도 GPU 기종이나 라이브러리의 연산 순서가 다르면 작은 수치 차이가 생길 수 있습니다. JSON에서 긴 정수를 복사할 때는 소수점으로 반올림하는 표 계산 프로그램을 피하세요.
@@ -88,12 +122,12 @@ python -B -m scripts.new_product runs/fresh_demo/contract.yaml --smoke --seed 12
 $dest = Join-Path (Get-Location) "..\ELS_Fresh"
 if (Test-Path -LiteralPath $dest) { throw "이미 사용 중인 폴더입니다." }
 New-Item -ItemType Directory -Path $dest | Out-Null
-New-Item -ItemType Directory -Path "$dest\scripts" | Out-Null
-Copy-Item -LiteralPath els,examples -Destination $dest -Recurse
-Copy-Item -LiteralPath scripts\__init__.py,scripts\new_product.py -Destination "$dest\scripts"
+Copy-Item -LiteralPath els,scripts,examples -Destination $dest -Recurse
 Copy-Item -LiteralPath requirements.txt,requirements-tested.txt -Destination $dest
 Set-Location -LiteralPath $dest
-python -B -m scripts.new_product examples/four_star.yaml --smoke --output runs/fresh_four
+python -B -m scripts.pipeline stage1 examples/four_star.yaml --smoke --run runs/fresh_four
+python -B -m scripts.pipeline stage2 --run runs/fresh_four
+python -B -m scripts.pipeline report --run runs/fresh_four
 ~~~
 
 이 폴더에서 배포본 전체 지문 검사나 대표상품 재현은 할 수 없습니다. 예제 YAML 대신 직접 작성한 계약을 사용하세요. 새 출력을 만들 때 앵커 가중치만 지우거나 임계값 파일만 지우지 마세요. 같은 실험에 속한 가중치·검증 표본·체크포인트는 한 폴더에 같이 보관합니다.
@@ -103,11 +137,37 @@ python -B -m scripts.new_product examples/four_star.yaml --smoke --output runs/f
 ~~~text
 새 폴더/
   els/                       패키지 전체
-  scripts/
-    __init__.py
-    new_product.py
+  scripts/                   실행 파일 전체
   examples/
     two_star.yaml            또는 본인이 준비한 입력
 ~~~
 
 `els/reference.py`는 공통 성과 집계 함수도 담고 있으므로 `els/` 안의 Python 파일은 모두 유지합니다. 별도 폴더로 실행하면 그곳에서 새 `runs/`가 생성됩니다. 새 입력과 결과에는 회사 내부 정보가 포함될 수 있으므로 배포 저장소에 올리지 말고 별도로 보관하세요.
+
+## 6. 기존 일괄 실행 명령을 유지하는 경우
+
+기존 `scripts.new_product`는 가격 산출부터 교정 및 시각화까지 한 번에 실행해 `evaluation/index.html`, `evaluation/summary.csv`, `evaluation/metrics.json`을 저장합니다. `evaluation/simulation.json`과 `evaluation/blocks/`에는 시험 설정과 손익 원장이 있습니다. `run.json`의 `status`가 `complete`이면 정상 종료입니다.
+
+아래 예제는 각각 독립된 일괄 실행입니다. `--output`에는 아직 존재하지 않는 새 폴더가 필요합니다. 이 명령은 기존 폴더를 자동으로 재개하지 않으므로 장시간 계산은 2절의 단계별 절차를 권합니다.
+
+~~~console
+python -B -m scripts.new_product examples/two_star.yaml --smoke --output runs/legacy_demo
+python -B -m scripts.new_product examples/four_star.yaml --smoke --output runs/legacy_four
+python -B -m scripts.new_product runs/my_product.yaml --full --device cuda:0 --output runs/legacy_product_01
+python -B -m scripts.new_product runs/legacy_demo/contract.yaml --smoke --seed 12345 --output runs/legacy_replay
+~~~
+
+일괄 실행을 동일한 난수로 반복할 때는 마지막 명령의 `12345`를 원래 실행의 `master_seed`로 교체하세요.
+
+**일괄 실행 도중 중단됐다면** `run.json`과 `contract.yaml`이 있는 기존 폴더를 지정하세요. 예를 들어 `runs/legacy_product_01`에서 중단된 작업은 다음과 같이 복구합니다. `resume`은 원래의 일괄 실행을 이어서 `evaluation/`에 마칩니다.
+
+~~~console
+python3 -B -m scripts.pipeline status --run runs/legacy_product_01
+python3 -B -m scripts.pipeline resume --run runs/legacy_product_01
+~~~
+
+이미 완료한 일괄 실행에서 새 형식의 표와 그림만 만들려면 아래 명령을 사용합니다. `report/index.html`을 확인하세요. `els train`로 만든 개별 모델 폴더에는 이 명령을 사용하지 않습니다.
+
+~~~console
+python3 -B -m scripts.pipeline report --run runs/legacy_product_01
+~~~

@@ -1,5 +1,9 @@
 # 기술이전 검증 기록
 
+**단계별 실행판**　[기존 일괄 실행과 결과 비교](stages.md) · [분리 전후 소스 전체 대조](stages_diff.md) · [중단과 재개 방법](../docs/STAGES.md)
+
+아래에는 기존 배포 당시의 검증 내역을 함께 보존했습니다.
+
 ## 두 평가 회차를 포함한 기술이전판
 
 - [재현 방법](../docs/REPRODUCTION.md) · [새 계약 학습](../docs/NEW_PRODUCT.md) · [누적 결과](../results/reference/README.md#combined)

@@ -12,16 +12,16 @@
  "baselines": {
   "els8_ensemble_20261224": {
    "counts": {
-    "spans": 634,
+    "spans": 643,
     "source_lines": 4842,
-    "delivery_lines": 7448,
+    "delivery_lines": 8451,
     "source_only": 16,
-    "matching_text": 1514,
+    "matching_text": 1515,
     "changed": 21,
     "same": 1,
-    "delivery_only": 29,
+    "delivery_only": 36,
     "source_files": 38,
-    "delivery_files": 51
+    "delivery_files": 58
    },
    "files": [
     {
@@ -5626,8 +5626,8 @@
      },
      "delivery": {
       "name": "scripts/reproduce.py",
-      "lines": 235,
-      "sha256": "bd83c164f828ee41819d8fbb8be42675f0d3337e3d2b8e691c61e94e536d8df9"
+      "lines": 260,
+      "sha256": "7b7b7661f50cabcde9112a48a8ecc931bc971aa812f543b496b1dcf6630ecf71"
      },
      "status": "changed",
      "role": "원격 분산 워커에서 주문 재생·재계산·원장 비교를 분리",
@@ -5657,7 +5657,7 @@
        2,
        12,
        "0aa8651a802cbaa62463d3534f632ef0c7c42265d02326bc8e48d36a7e7cd000",
-       "6fbfa68c43eadd61d968be10e90310633aac4204c55d42df0852508ee681489e"
+       "88509d78702781549ed0a45128fc192130fbe50cf760883a52d066ebe0c7097d"
       ],
       [
        "equal",
@@ -5709,16 +5709,16 @@
        13,
        13,
        19,
-       23,
+       26,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "3c3d69cd3b83a854757d52d3eca9f8de58b4b922193f8fc5090d701b574004ff"
+       "134afe2b073427a46bd8201898c5a6e38dfe2a062a826d12c455034893807f19"
       ],
       [
        "equal",
        13,
        14,
-       23,
-       24,
+       26,
+       27,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -5726,8 +5726,8 @@
        "replace",
        14,
        29,
-       24,
-       25,
+       27,
+       28,
        "255d548146c789ac88f7e698b68efec8881a583ec984663b5a26cd5b7ad86754",
        "fd7b67d963e2664180a902e0f51ce9b9a96d4ff519d9c777445776aa25d86e5d"
       ],
@@ -5735,8 +5735,8 @@
        "equal",
        29,
        31,
-       25,
-       27,
+       28,
+       30,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -5744,8 +5744,8 @@
        "replace",
        31,
        34,
-       27,
-       49,
+       30,
+       52,
        "d0b86ecbf0d4c189f96fcaa96fff52310a28400f300d608aaf9f19248b976758",
        "b7ff2db6e494ae0d6fdfdc20c719945b0b4242f23dc3f418c0e9ec5f7180e070"
       ],
@@ -5753,8 +5753,8 @@
        "equal",
        34,
        36,
-       49,
-       51,
+       52,
+       54,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -5762,8 +5762,8 @@
        "replace",
        36,
        114,
-       51,
-       79,
+       54,
+       82,
        "52d1df8d0a9c7a598a3c380a9a690b35ec8bdd324ee9ec957be5c56d0bae4406",
        "e99c0e07b2ffefa9ce7a7b269b095e50e2cb41c3581dc68abc56c2da96cb7cad"
       ],
@@ -5771,26 +5771,44 @@
        "equal",
        114,
        117,
-       79,
        82,
+       85,
        "29b2a71c0ec9d8c09d081a79a23b9e87b65f466a4ca77b7e37133288b308466d",
        "bb7ae2a6f556670bf95416a8a364f5fa3f3545ec130bbed8ea30ab509469fab5"
       ],
       [
        "replace",
        117,
+       141,
+       85,
+       114,
+       "28f5f812d8c02b6c1fe17bcc999e18ea6a861499fe1384ede6380d4807028c95",
+       "993297666e841aa7d68a54a8524463c844c0d8ef390a9d875ea7821ca07ff680"
+      ],
+      [
+       "equal",
+       141,
+       142,
+       114,
+       115,
+       "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+       "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      ],
+      [
+       "replace",
+       142,
        183,
-       82,
-       175,
-       "6a233a1e1ff53f21f681ee5e8e9d812fd919ba875fe7e2e926e626de9c3fe352",
-       "437d43afef0823d35aa65532effa3bbaed726c58dc487a15a33e32dcbe5fb0ff"
+       115,
+       181,
+       "63eb6ad39211ac3fdd733bb309a36c1abafe2064425cb0e9c39becf92f1e51d7",
+       "8be64d952fa653d92f2306da60472e342448b79c21b4e1e54aba88e80ec64159"
       ],
       [
        "equal",
        183,
        185,
-       175,
-       177,
+       181,
+       183,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -5798,17 +5816,17 @@
        "replace",
        185,
        217,
-       177,
-       206,
+       183,
+       230,
        "dd4f4022b40b62832bbebae86b58111947b58927bb9f5e4d62d93de887625b68",
-       "e5720915b1da626ea452c02b1c0fcfc5e670e6db877fe69b71787bd8f0be90a7"
+       "fa5e63fa427571bc878a537ef7e6379c22b5acfe835c0da8fd4c32af0b0969e3"
       ],
       [
        "equal",
        217,
        219,
-       206,
-       208,
+       230,
+       232,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -5816,10 +5834,10 @@
        "replace",
        219,
        251,
-       208,
-       235,
+       232,
+       260,
        "fe7ff1ee2cb9a3e7942c7a281402b8cecdb677e29e659dce02b015b3f980631d",
-       "3bc963c5c26a095018123cb75f1831dee2ade109f1acdad5b129a137a4d8a110"
+       "5108a4b4de6563bc711e7b0694a72e362bfd4cc67c7e488bd7bc9a5f2727f3b6"
       ]
      ]
     },
@@ -6059,8 +6077,8 @@
      "source": null,
      "delivery": {
       "name": "els/experiment.py",
-      "lines": 116,
-      "sha256": "2aff0e87efc6c6d4a454217d8429fc3beae798581d3e7b4b3fadc39ab5d47f51"
+      "lines": 158,
+      "sha256": "8dcbe19e5a6d0e21155237bf6c9d78a991a2a8e0df3cb1d8fcfcc3b3cac4f147"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -6070,9 +6088,30 @@
        0,
        0,
        0,
-       116,
+       158,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "2aff0e87efc6c6d4a454217d8429fc3beae798581d3e7b4b3fadc39ab5d47f51"
+       "8dcbe19e5a6d0e21155237bf6c9d78a991a2a8e0df3cb1d8fcfcc3b3cac4f147"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "els/journal.py",
+      "lines": 95,
+      "sha256": "5292c5a7d1e7bbdb16943e7da157160d69c1d08a4f662a1f694259d03eb09948"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       95,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "5292c5a7d1e7bbdb16943e7da157160d69c1d08a4f662a1f694259d03eb09948"
       ]
      ]
     },
@@ -6080,8 +6119,8 @@
      "source": null,
      "delivery": {
       "name": "els/report.py",
-      "lines": 494,
-      "sha256": "be997a8b856dafcf7c654e13c1ef6d980ccc1a2a2197cb8b1613899ad364693f"
+      "lines": 518,
+      "sha256": "762b78023f1b600e53c15edd4ad76a609e4fc75d1c753b12c254261ad99cbfb1"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -6091,9 +6130,51 @@
        0,
        0,
        0,
-       494,
+       518,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "be997a8b856dafcf7c654e13c1ef6d980ccc1a2a2197cb8b1613899ad364693f"
+       "762b78023f1b600e53c15edd4ad76a609e4fc75d1c753b12c254261ad99cbfb1"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "els/staged_results.py",
+      "lines": 85,
+      "sha256": "1cf33fd22e94c0a0f2008577d22384afde83317fb5b6315fc62bbc9aedd08d20"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       85,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "1cf33fd22e94c0a0f2008577d22384afde83317fb5b6315fc62bbc9aedd08d20"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "els/stages.py",
+      "lines": 187,
+      "sha256": "e43e67fd20ef28fc422024e29f488bbb00f8581ce9208593663ba25c66074bd4"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       187,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "e43e67fd20ef28fc422024e29f488bbb00f8581ce9208593663ba25c66074bd4"
       ]
      ]
     },
@@ -6268,6 +6349,27 @@
     {
      "source": null,
      "delivery": {
+      "name": "scripts/pipeline.py",
+      "lines": 213,
+      "sha256": "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       213,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
       "name": "scripts/prices.py",
       "lines": 22,
       "sha256": "12d74e823380684beb6ef4cac873186cf3e1d1effd4a42700a80389f75c7c48b"
@@ -6304,6 +6406,27 @@
        145,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "ee04be31372732771af2faa52dbeb56287193a478abcf1bd776e66687e44575d"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "scripts/reference_blocks.py",
+      "lines": 74,
+      "sha256": "b545b1202ffa622022649a2cfd3beacd598a9f217cc76e2413479f2a3ae9fb98"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       74,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "b545b1202ffa622022649a2cfd3beacd598a9f217cc76e2413479f2a3ae9fb98"
       ]
      ]
     },
@@ -6499,6 +6622,27 @@
     {
      "source": null,
      "delivery": {
+      "name": "tests/test_pipeline.py",
+      "lines": 167,
+      "sha256": "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+     },
+     "status": "delivery_only",
+     "role": "이관 모듈 회귀검사",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       167,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
       "name": "tests/test_reading.py",
       "lines": 65,
       "sha256": "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af"
@@ -6514,6 +6658,27 @@
        65,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "tests/test_reference_resume.py",
+      "lines": 91,
+      "sha256": "c4f3b8a37cf8c63de384ca869674173d06989c124ebe9c16c69505f26ea15732"
+     },
+     "status": "delivery_only",
+     "role": "이관 모듈 회귀검사",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       91,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "c4f3b8a37cf8c63de384ca869674173d06989c124ebe9c16c69505f26ea15732"
       ]
      ]
     },
@@ -6626,16 +6791,16 @@
   },
   "els8_repeat_20261227": {
    "counts": {
-    "spans": 608,
+    "spans": 617,
     "source_lines": 4863,
-    "delivery_lines": 7448,
+    "delivery_lines": 8451,
     "source_only": 16,
-    "matching_text": 1493,
+    "matching_text": 1494,
     "changed": 19,
     "same": 1,
-    "delivery_only": 31,
+    "delivery_only": 38,
     "source_files": 36,
-    "delivery_files": 51
+    "delivery_files": 58
    },
    "files": [
     {
@@ -11956,8 +12121,8 @@
      },
      "delivery": {
       "name": "scripts/reproduce.py",
-      "lines": 235,
-      "sha256": "bd83c164f828ee41819d8fbb8be42675f0d3337e3d2b8e691c61e94e536d8df9"
+      "lines": 260,
+      "sha256": "7b7b7661f50cabcde9112a48a8ecc931bc971aa812f543b496b1dcf6630ecf71"
      },
      "status": "changed",
      "role": "원격 분산 워커에서 주문 재생·재계산·원장 비교를 분리",
@@ -11987,7 +12152,7 @@
        2,
        12,
        "0aa8651a802cbaa62463d3534f632ef0c7c42265d02326bc8e48d36a7e7cd000",
-       "6fbfa68c43eadd61d968be10e90310633aac4204c55d42df0852508ee681489e"
+       "88509d78702781549ed0a45128fc192130fbe50cf760883a52d066ebe0c7097d"
       ],
       [
        "equal",
@@ -12039,16 +12204,16 @@
        13,
        13,
        19,
-       23,
+       26,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "3c3d69cd3b83a854757d52d3eca9f8de58b4b922193f8fc5090d701b574004ff"
+       "134afe2b073427a46bd8201898c5a6e38dfe2a062a826d12c455034893807f19"
       ],
       [
        "equal",
        13,
        14,
-       23,
-       24,
+       26,
+       27,
        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
        "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
       ],
@@ -12056,8 +12221,8 @@
        "replace",
        14,
        29,
-       24,
-       25,
+       27,
+       28,
        "255d548146c789ac88f7e698b68efec8881a583ec984663b5a26cd5b7ad86754",
        "fd7b67d963e2664180a902e0f51ce9b9a96d4ff519d9c777445776aa25d86e5d"
       ],
@@ -12065,8 +12230,8 @@
        "equal",
        29,
        31,
-       25,
-       27,
+       28,
+       30,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -12074,8 +12239,8 @@
        "replace",
        31,
        34,
-       27,
-       49,
+       30,
+       52,
        "93f95c11411f3716e4786e4613fb38a1b71d6a135b5df38825a805043c4ead38",
        "b7ff2db6e494ae0d6fdfdc20c719945b0b4242f23dc3f418c0e9ec5f7180e070"
       ],
@@ -12083,8 +12248,8 @@
        "equal",
        34,
        36,
-       49,
-       51,
+       52,
+       54,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -12092,8 +12257,8 @@
        "replace",
        36,
        114,
-       51,
-       79,
+       54,
+       82,
        "3f53872b1016b3f81eef3fdbfdab08908dece982517c275593853c850882da4e",
        "e99c0e07b2ffefa9ce7a7b269b095e50e2cb41c3581dc68abc56c2da96cb7cad"
       ],
@@ -12101,26 +12266,44 @@
        "equal",
        114,
        117,
-       79,
        82,
+       85,
        "29b2a71c0ec9d8c09d081a79a23b9e87b65f466a4ca77b7e37133288b308466d",
        "bb7ae2a6f556670bf95416a8a364f5fa3f3545ec130bbed8ea30ab509469fab5"
       ],
       [
        "replace",
        117,
+       141,
+       85,
+       114,
+       "28f5f812d8c02b6c1fe17bcc999e18ea6a861499fe1384ede6380d4807028c95",
+       "993297666e841aa7d68a54a8524463c844c0d8ef390a9d875ea7821ca07ff680"
+      ],
+      [
+       "equal",
+       141,
+       142,
+       114,
+       115,
+       "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+       "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      ],
+      [
+       "replace",
+       142,
        183,
-       82,
-       175,
-       "6a233a1e1ff53f21f681ee5e8e9d812fd919ba875fe7e2e926e626de9c3fe352",
-       "437d43afef0823d35aa65532effa3bbaed726c58dc487a15a33e32dcbe5fb0ff"
+       115,
+       181,
+       "63eb6ad39211ac3fdd733bb309a36c1abafe2064425cb0e9c39becf92f1e51d7",
+       "8be64d952fa653d92f2306da60472e342448b79c21b4e1e54aba88e80ec64159"
       ],
       [
        "equal",
        183,
        185,
-       175,
-       177,
+       181,
+       183,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -12128,17 +12311,17 @@
        "replace",
        185,
        217,
-       177,
-       206,
+       183,
+       230,
        "dd4f4022b40b62832bbebae86b58111947b58927bb9f5e4d62d93de887625b68",
-       "e5720915b1da626ea452c02b1c0fcfc5e670e6db877fe69b71787bd8f0be90a7"
+       "fa5e63fa427571bc878a537ef7e6379c22b5acfe835c0da8fd4c32af0b0969e3"
       ],
       [
        "equal",
        217,
        219,
-       206,
-       208,
+       230,
+       232,
        "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
        "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
       ],
@@ -12146,10 +12329,10 @@
        "replace",
        219,
        251,
-       208,
-       235,
+       232,
+       260,
        "398242429554220b1745889169b19a91c15c5cb79656bc36f6c80201b906a9e5",
-       "3bc963c5c26a095018123cb75f1831dee2ade109f1acdad5b129a137a4d8a110"
+       "5108a4b4de6563bc711e7b0694a72e362bfd4cc67c7e488bd7bc9a5f2727f3b6"
       ]
      ]
     },
@@ -12410,8 +12593,8 @@
      "source": null,
      "delivery": {
       "name": "els/experiment.py",
-      "lines": 116,
-      "sha256": "2aff0e87efc6c6d4a454217d8429fc3beae798581d3e7b4b3fadc39ab5d47f51"
+      "lines": 158,
+      "sha256": "8dcbe19e5a6d0e21155237bf6c9d78a991a2a8e0df3cb1d8fcfcc3b3cac4f147"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -12421,9 +12604,30 @@
        0,
        0,
        0,
-       116,
+       158,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "2aff0e87efc6c6d4a454217d8429fc3beae798581d3e7b4b3fadc39ab5d47f51"
+       "8dcbe19e5a6d0e21155237bf6c9d78a991a2a8e0df3cb1d8fcfcc3b3cac4f147"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "els/journal.py",
+      "lines": 95,
+      "sha256": "5292c5a7d1e7bbdb16943e7da157160d69c1d08a4f662a1f694259d03eb09948"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       95,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "5292c5a7d1e7bbdb16943e7da157160d69c1d08a4f662a1f694259d03eb09948"
       ]
      ]
     },
@@ -12431,8 +12635,8 @@
      "source": null,
      "delivery": {
       "name": "els/report.py",
-      "lines": 494,
-      "sha256": "be997a8b856dafcf7c654e13c1ef6d980ccc1a2a2197cb8b1613899ad364693f"
+      "lines": 518,
+      "sha256": "762b78023f1b600e53c15edd4ad76a609e4fc75d1c753b12c254261ad99cbfb1"
      },
      "status": "delivery_only",
      "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
@@ -12442,9 +12646,51 @@
        0,
        0,
        0,
-       494,
+       518,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-       "be997a8b856dafcf7c654e13c1ef6d980ccc1a2a2197cb8b1613899ad364693f"
+       "762b78023f1b600e53c15edd4ad76a609e4fc75d1c753b12c254261ad99cbfb1"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "els/staged_results.py",
+      "lines": 85,
+      "sha256": "1cf33fd22e94c0a0f2008577d22384afde83317fb5b6315fc62bbc9aedd08d20"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       85,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "1cf33fd22e94c0a0f2008577d22384afde83317fb5b6315fc62bbc9aedd08d20"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "els/stages.py",
+      "lines": 187,
+      "sha256": "e43e67fd20ef28fc422024e29f488bbb00f8581ce9208593663ba25c66074bd4"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       187,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "e43e67fd20ef28fc422024e29f488bbb00f8581ce9208593663ba25c66074bd4"
       ]
      ]
     },
@@ -12640,6 +12886,27 @@
     {
      "source": null,
      "delivery": {
+      "name": "scripts/pipeline.py",
+      "lines": 213,
+      "sha256": "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       213,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
       "name": "scripts/prices.py",
       "lines": 22,
       "sha256": "12d74e823380684beb6ef4cac873186cf3e1d1effd4a42700a80389f75c7c48b"
@@ -12676,6 +12943,27 @@
        145,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "ee04be31372732771af2faa52dbeb56287193a478abcf1bd776e66687e44575d"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "scripts/reference_blocks.py",
+      "lines": 74,
+      "sha256": "b545b1202ffa622022649a2cfd3beacd598a9f217cc76e2413479f2a3ae9fb98"
+     },
+     "status": "delivery_only",
+     "role": "이관 패키지에 추가한 모듈·교육용 실행 도구",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       74,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "b545b1202ffa622022649a2cfd3beacd598a9f217cc76e2413479f2a3ae9fb98"
       ]
      ]
     },
@@ -12871,6 +13159,27 @@
     {
      "source": null,
      "delivery": {
+      "name": "tests/test_pipeline.py",
+      "lines": 167,
+      "sha256": "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+     },
+     "status": "delivery_only",
+     "role": "이관 모듈 회귀검사",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       167,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
       "name": "tests/test_reading.py",
       "lines": 65,
       "sha256": "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af"
@@ -12886,6 +13195,27 @@
        65,
        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af"
+      ]
+     ]
+    },
+    {
+     "source": null,
+     "delivery": {
+      "name": "tests/test_reference_resume.py",
+      "lines": 91,
+      "sha256": "c4f3b8a37cf8c63de384ca869674173d06989c124ebe9c16c69505f26ea15732"
+     },
+     "status": "delivery_only",
+     "role": "이관 모듈 회귀검사",
+     "spans": [
+      [
+       "insert",
+       0,
+       0,
+       0,
+       91,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "c4f3b8a37cf8c63de384ca869674173d06989c124ebe9c16c69505f26ea15732"
       ]
      ]
     },

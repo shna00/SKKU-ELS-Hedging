@@ -1,0 +1,272 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>새 상품 실행 가이드</title><style>:root{color-scheme:only light}body{margin:0;background:white;color:#142944;font:16px/1.72 "Malgun Gothic",sans-serif;overflow-wrap:anywhere}main{max-width:1020px;padding:3% 5%;margin:auto}nav{background:#edf5ff;padding:14px;font-size:15px}h1{line-height:1.4;font-size:30px}h2{margin-top:42px;color:#194a84;border-top:1px solid #b9d1e7;padding-top:20px;font-size:23px}a{color:#005dac;text-underline-offset:3px}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #d3e1ef;padding:8px;text-align:left;font-size:14px}th{background:#eaf2fc}code{font:14px/1.6 Consolas,monospace;background:#f2f6fb;color:#16497c}pre{background:#f2f6fb;padding:16px;border-left:4px solid #2969ab;overflow:auto}li{margin:.4em 0}@media print{pre{white-space:pre-wrap}tr{break-inside:avoid}}</style><main><nav><a href="../START_HERE.html">기술이전 홈</a>　<a href="STAGES.html">단계별 실행과 재개</a>　<a href="QUICKSTART.html">첫 실습</a>　<a href="REPRODUCTION.html">대표상품 검산</a>　<a href="NEW_PRODUCT.html">새 상품 학습</a>　<a href="INPUTS.html">입력 규격</a>　<a href="INSTALL.html">설치</a></nav><h1>새 상품 실행 가이드</h1>
+<p><strong>Linux 서버에서 4스타 리자드 노KI 예제로 시작합니다.</strong> 아래 명령은 터미널의 Bash에서 단계별로 실행하세요. 첫 실습은 예제 값을 그대로 사용하세요. 실제 상품을 등록할 때는 3단계에서 계약과 시장을 바꾸고, 7단계에서도 해당 상품의 날짜와 종가를 사용합니다.</p>
+<table>
+<thead>
+<tr>
+<th>하려는 일</th>
+<th>입력할 곳</th>
+<th>결과를 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상품 등록·부모 학습</td>
+<td><code>runs/my_product.yaml</code>을 준비한 뒤 5단계의 Stage 1 실행</td>
+<td><code>runs/product_01/stage1/index.html</code></td>
+</tr>
+<tr>
+<td>교정 실행</td>
+<td>5단계의 Stage 2 실행</td>
+<td><code>runs/product_01/stage2/blocks/</code></td>
+</tr>
+<tr>
+<td>성과표와 손익 그림</td>
+<td>6단계의 <code>report</code> 실행</td>
+<td><code>runs/product_01/report/index.html</code></td>
+</tr>
+<tr>
+<td>중단된 계산 이어가기</td>
+<td><code>status</code>로 확인하고 <code>resume</code> 실행</td>
+<td><a href="STAGES.html">단계별 저장과 재개</a></td>
+</tr>
+<tr>
+<td>오늘의 매매 수량 조회</td>
+<td><code>runs/today.json</code></td>
+<td>터미널의 <code>target</code>, <code>order</code>, <code>estimated_fee</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip">최신 ZIP</a> · <a href="INSTALL.html">환경 설치</a> · <a href="REPRODUCTION.html">기존 8종의 2,000경로 재현</a></p>
+<h2>1. 프로그램 폴더로 이동</h2>
+<p>최신 ZIP 전체를 압축 해제하세요. 아래는 작업 폴더가 <code>~/els-shna5-01</code>이고 그 안의 <code>go/lib</code>에 Python 라이브러리가 설치된 경우입니다. 다른 서버에서는 첫 줄을 바꾸세요. 별도 가상환경을 사용한다면 그 환경을 활성화하고 <code>export</code> 줄은 건너뜁니다.</p>
+<pre><code class="language-bash">cd ~/els-shna5-01
+export PYTHONPATH=&quot;$PWD/go/lib&quot;
+cd SKKU-ELS-Hedging-main
+</code></pre>
+<p>다음 명령으로 환경을 점검합니다. <code>scripts</code>와 <code>examples</code> 폴더가 보이고, 마지막 줄에 Python 패키지 버전과 CUDA 사용 가능 여부가 표시되면 됩니다.</p>
+<pre><code class="language-bash">ls scripts/pipeline.py examples/four_star.yaml
+python3 -B -c 'import numpy, torch, yaml; print(numpy.__version__, torch.__version__, &quot;CUDA&quot;, torch.cuda.is_available())'
+</code></pre>
+<p><code>CUDA False</code>여도 4단계 CPU 실습을 할 수 있습니다. <code>ModuleNotFoundError</code>가 나오면 <a href="INSTALL.html">설치 안내</a>의 Linux 환경을 확인하세요. 이후 명령은 모두 이 프로젝트 폴더에서 실행합니다.</p>
+<h2>2. 새 상품 입력 파일 만들기</h2>
+<p><a href="../examples/four_star.yaml">4스타 입력 예시</a>를 복사합니다. 원본 예시, 기존 모델과 난수 파일은 그대로 보관하세요.</p>
+<pre><code class="language-bash">mkdir -p runs
+cp -n examples/four_star.yaml runs/my_product.yaml
+</code></pre>
+<p><code>-n</code>은 같은 이름의 입력 파일이 있으면 덮어쓰지 않습니다. 다른 상품을 추가할 때는 입력 파일과 결과 폴더에 각각 새 이름을 사용하세요. <a href="../examples/one_star.yaml">1스타</a> · <a href="../examples/two_star.yaml">2스타 KI</a> · <a href="../config/11690.yaml">3스타 실제 계약 예시</a></p>
+<h2>3. 상품 조건 수정</h2>
+<pre><code class="language-bash">nano runs/my_product.yaml
+</code></pre>
+<p><code>nano</code>에서 저장하려면 <strong>Ctrl+O → Enter</strong>, 종료하려면 <strong>Ctrl+X</strong>를 누르세요. 들여쓰기는 공백으로 유지합니다.</p>
+<table>
+<thead>
+<tr>
+<th>입력 항목</th>
+<th>YAML 위치</th>
+<th>입력 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상품명·발행일·원금</td>
+<td><code>product.name</code>, <code>issue_date</code>, <code>notional</code></td>
+<td>상품명과 실제 발행일, 계약 전체 원금</td>
+</tr>
+<tr>
+<td>기초자산과 기준가격</td>
+<td><code>market.assets</code>, <code>product.reference_prices</code>, <code>market.issue_closes</code></td>
+<td>자산 순서에 맞춰 약관상 최초기준가격과 발행일 종가를 각각 입력</td>
+</tr>
+<tr>
+<td>조기상환과 만기</td>
+<td><code>product.schedule</code></td>
+<td>회차별 평가일 <code>date</code>, 지급일 <code>payment_date</code>, 정규 기준 <code>barrier</code>, 원금 포함 지급액 <code>amount</code>. 마지막 행이 만기</td>
+</tr>
+<tr>
+<td>KI·리자드</td>
+<td><code>product.ki_barrier</code>, 회차별 <code>lizard_barrier</code>와 <code>lizard_amount</code></td>
+<td>KI 50%는 <code>0.50</code>, 노KI는 <code>null</code>. 리자드 조건과 지급액은 쌍으로 입력</td>
+</tr>
+<tr>
+<td>시장 모수</td>
+<td><code>market.sigma</code>, <code>q</code>, <code>corr</code>, <code>zero_curve</code></td>
+<td>연율 변동성 20%는 <code>0.20</code>. 연속 배당률·상관행렬·최종 지급일까지의 금리곡선 입력</td>
+</tr>
+<tr>
+<td>관측일과 거래일</td>
+<td><code>calendar.dates</code>, <code>open_masks</code>, <code>hedge_days</code></td>
+<td>실제 계약은 시장별 개장일과 공동 거래일을 반영. 달력을 생략하면 교육용 평일 기준</td>
+</tr>
+<tr>
+<td>시장 전망</td>
+<td><code>forecast</code></td>
+<td>예제의 날짜·변동성 전망도 확인. 전망이 없으면 <code>forecast: []</code>로 교체</td>
+</tr>
+<tr>
+<td>거래비용·보유량 한도</td>
+<td><code>trading.proportional_cost_bps</code>, <code>trading.position_limit</code></td>
+<td>편도 3bp는 <code>3</code>. 보유량 한도는 발행일 가격을 100으로 맞춘 자산별 수량</td>
+</tr>
+<tr>
+<td>학습 가중치</td>
+<td><code>training.lambda</code></td>
+<td>대표상품 실험은 <code>1.15</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>예제의 거래비용과 한도는 자산별로 다릅니다.</strong> 모든 자산에 편도 3bp, 한도 ±48을 적용하려면 기존 <code>trading</code>과 <code>training</code> 구역을 아래 내용으로 교체하세요. 같은 항목을 중복해서 추가하지 마세요.</p>
+<pre><code class="language-yaml">trading:
+  proportional_cost_bps: 3
+  position_limit: 48
+training:
+  lambda: 1.15
+</code></pre>
+<p>상환액은 액면 100 기준입니다. 원금 100과 쿠폰 2.6을 합하면 <code>amount: 102.6</code>입니다. 발행일을 바꾸면 평가일·지급일·거래 달력·전망 기준일도 함께 확인하세요. <a href="INPUTS.html">상품 및 시장 입력 안내서</a></p>
+<h2>4. 소규모 실행 확인</h2>
+<p>CPU에서 짧은 교육용 계약으로 확인합니다. 3단계에서 실제 장기 상품으로 바꿨다면 첫 명령의 <code>runs/my_product.yaml</code> 자리에 <code>examples/four_star.yaml</code>을 사용하세요. 아래 명령은 한 줄씩 실행하고, 성공한 뒤 다음 줄로 넘어갑니다.</p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --smoke --run runs/product_test_01
+python3 -B -m scripts.pipeline stage2 --run runs/product_test_01
+python3 -B -m scripts.pipeline report --run runs/product_test_01
+</code></pre>
+<p><code>runs/product_test_01/report/index.html</code>에 무헤지·부모·교정의 세 행이 표시되면 연결 확인이 끝납니다. 이 예제는 16경로로 실행하므로 성능을 판단할 때는 5단계를 사용하세요.</p>
+<blockquote>
+<p>처음 시작할 때는 아직 없는 폴더를 지정하세요. 새 실험에는 새 이름을 붙이고, 중단된 실험에는 아래의 <code>resume</code>을 사용합니다. CPU 실습과 정식 학습의 폴더를 구분하세요.</p>
+</blockquote>
+<h2>5. 정규 학습과 평가 실행</h2>
+<p><strong>Stage 1에서 부모를 먼저 평가하고 종료합니다.</strong> <code>cuda:0</code>은 현재 프로세스에서 보이는 첫 번째 GPU입니다. 사용 가능한 GPU를 확인한 뒤 실행하세요.</p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline stage1 runs/my_product.yaml \
+  --run runs/product_01 --full --device cuda:0
+</code></pre>
+<p>발행일 프리미엄을 MC 262,144경로로 계산한 뒤 최소분산 앵커와 잔차망 5개를 학습합니다. 앙상블의 교정 임계값도 이때 정합니다. <code>--seed</code>를 생략하면 새 마스터 시드를 뽑아 기록합니다. 시드를 직접 고르려면 첫 명령에 <code>--seed 20261230</code>처럼 정수를 추가하세요. 같은 난수로 처음부터 반복할 때는 기록된 마스터 시드와 새 폴더를 사용합니다.</p>
+<pre><code class="language-bash">cat runs/product_01/stage1/summary.csv
+</code></pre>
+<p>여기까지 실행하면 <code>runs/product_01/stage1/index.html</code>에서 무헤지와 5시드 앙상블을 비교할 수 있습니다. 부모 성과만 확인할 때는 여기서 마칩니다.</p>
+<p><strong>Stage 2에서 Weighted BGDH만 계산합니다.</strong> Stage 1에서 저장한 부모 가중치를 불러오고, 부모 평가 때와 동일한 외부 1,000경로를 사용합니다. 실행 시간이 가장 긴 구간이므로 교정이 필요할 때 시작하세요.</p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline stage2 --run runs/product_01
+</code></pre>
+<p><strong>상태 확인과 중단 복구</strong></p>
+<p>계산 중 다른 터미널에서 같은 서버 환경과 저장소 폴더로 이동한 뒤 첫 명령으로 상태를 확인할 수 있습니다. 중단하려면 계산 중인 터미널에서 <strong>Ctrl+C</strong>를 누르세요. 프로세스가 종료된 뒤 둘째 명령을 실행하면 저장된 지점에서 중단된 단계만 이어갑니다.</p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline status --run runs/product_01
+python3 -B -m scripts.pipeline resume --run runs/product_01
+</code></pre>
+<p>재개할 때 입력 파일이나 시드를 다시 지정하지 않습니다. Stage 1을 재개했다면 완료 후 Stage 2를 별도로 시작하세요. Stage 2를 재개했다면 완료 후 6단계로 이동합니다. <a href="STAGES.html">저장 시점과 복구 요령</a></p>
+<p>기존 발표자료의 2,000경로는 <a href="REPRODUCTION.html">대표상품 재현 절차</a>를 사용하세요. 직접 지정한 초기 가격이나 가격팀 견적을 사용하려면 <a href="OPERATIONS.md">별도 가격 연동 절차</a>를 참고하세요.</p>
+<h2>6. 결과 확인</h2>
+<p>Stage 2가 끝나면 저장된 두 단계의 원장을 함께 읽어 성과표와 그림을 만듭니다. 학습과 교정은 다시 실행하지 않습니다.</p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline report --run runs/product_01
+cat runs/product_01/report/summary.csv
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>결과 파일</th>
+<th>확인할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runs/product_01/run.json</code></td>
+<td>실행 상태, 환경, 시드</td>
+</tr>
+<tr>
+<td><code>runs/product_01/contract.yaml</code></td>
+<td>실행에 사용한 계약과 시장 입력 사본</td>
+</tr>
+<tr>
+<td><code>runs/product_01/model/issuance_price.json</code></td>
+<td>발행 프리미엄과 표준오차</td>
+</tr>
+<tr>
+<td><code>runs/product_01/report/summary.csv</code></td>
+<td>전략별 MSE, CVaR99, 평균 손익, 비용</td>
+</tr>
+<tr>
+<td><code>runs/product_01/report/paths.csv</code></td>
+<td>같은 경로에서 비교한 전략별 손익</td>
+</tr>
+<tr>
+<td><code>runs/product_01/report/index.html</code></td>
+<td>성과표와 손익 그림</td>
+</tr>
+<tr>
+<td><code>runs/product_01/report/figures/</code></td>
+<td>발표에 사용할 SVG 산점도와 확대·전체 손익 분포</td>
+</tr>
+</tbody>
+</table>
+<p>SSH로 접속했다면 <code>report</code> 폴더를 PC에 내려받아 <code>index.html</code>을 브라우저로 여세요. 이 화면은 실행 결과를 조회하는 용도입니다.</p>
+<p>숫자부터 확인하고 그림은 나중에 만들려면 위 <code>report</code> 명령 대신 아래 두 명령을 순서대로 사용합니다.</p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline aggregate --run runs/product_01
+python3 -B -m scripts.pipeline plot --run runs/product_01
+</code></pre>
+<h2>7. 일별 헤징 수량 조회</h2>
+<p>학습을 마친 상품의 <strong>관측일과 원시 종가</strong>를 넣습니다. 아래는 4스타 예제 그대로 학습했을 때의 첫날입니다. 다른 상품에서는 <code>contract.yaml</code>의 발행일과 <code>market.issue_closes</code>로 바꾸세요. 첫날 종가가 발행일 입력과 다르면 실행이 중단됩니다.</p>
+<pre><code class="language-bash">nano runs/today.json
+</code></pre>
+<p>아래 JSON만 파일에 저장합니다. 종가의 순서는 <code>market.assets</code>와 같아야 합니다.</p>
+<pre><code class="language-json">{
+  &quot;date&quot;: &quot;2026-01-05&quot;,
+  &quot;closes&quot;: [100, 130, 95, 160]
+}
+</code></pre>
+<p>다음 명령으로 오늘의 권장 매매량을 조회합니다.</p>
+<pre><code class="language-bash">python3 -B -m els daily \
+  runs/product_01/contract.yaml \
+  --model runs/product_01/model \
+  --account runs/product_01/account.json \
+  --observation runs/today.json \
+  --strategy weighted \
+  --device cuda:0
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>터미널 출력</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>worst</code>, <code>ki</code>, <code>eligible</code></td>
+<td>현재 최저 성과비율, KI 발생 여부, 리자드 자격</td>
+</tr>
+<tr>
+<td><code>inventory</code> → <code>target</code></td>
+<td>거래 전 보유량 → 권장 보유량</td>
+</tr>
+<tr>
+<td><strong><code>order</code></strong></td>
+<td>목표에서 기존 수량을 뺀 매매량. 양수는 매수, 음수는 매도, 0은 유지</td>
+</tr>
+<tr>
+<td><code>action</code>, <code>estimated_fee</code></td>
+<td>선택한 행동과 액면 100당 예상 거래비용</td>
+</tr>
+</tbody>
+</table>
+<p><strong>조회만으로 주문이 전송되거나 장부가 갱신되지는 않습니다.</strong> 첫 조회 후 <code>account.json</code>이 없어도 정상입니다. <code>order</code>는 정규화 수량이며 선물 계약 수와 다릅니다.</p>
+<p>다음 날로 넘어가려면 같은 날짜와 종가에 실제 체결 또는 미체결 정보를 추가하고 위 명령을 다시 실행해 장부에 기록하세요. 상품과 전략마다 장부를 구분하세요. 상환이 확정되면 전량 청산을 확인합니다. <a href="OPERATIONS.md">체결 입력 · 미체결 처리 · 지급일 정산</a></p>
+<details>
+<summary><strong>GPU 학습 전에 4단계 CPU 예제로 조회까지 시험하기</strong></summary>
+
+4단계에서 수정하지 않은 4스타 단기 계약을 사용하고 위 예시의 `runs/today.json`을 저장한 경우에만 그대로 실행하세요. 정규 학습 장부와 분리해 내부 64경로로 시험합니다.
+
+
+<pre><code class="language-bash">python3 -B -m els daily \
+  runs/product_test_01/contract.yaml \
+  --model runs/product_test_01/model \
+  --account runs/product_test_01/account.json \
+  --observation runs/today.json \
+  --strategy weighted --device cpu --inner 64 --chunk 64
+</code></pre>
+
+
+</details>
+
+<h3>기존 일괄 실행 방식이 필요한 경우</h3>
+<p>예전 작업 절차를 유지하는 경우에만 아래 명령 중 하나를 선택합니다. <code>scripts.new_product</code>는 한 번에 실행해 <code>evaluation/index.html</code>까지 만들며 이미 사용한 폴더를 다시 열지 않습니다. 중단한 일괄 실행을 복구하거나 보관한 일괄 실행의 그림을 다시 만들려면 <a href="NEW_PRODUCT.html">기존 폴더 사용법</a>을 참고하세요.</p>
+<pre><code class="language-bash">python3 -B -m scripts.new_product runs/my_product.yaml --smoke --output runs/legacy_test_01
+python3 -B -m scripts.new_product runs/my_product.yaml --full --device cuda:0 --output runs/legacy_product_01
+</code></pre>
+<hr />
+<p><a href="NEW_PRODUCT.html">신규 상품 학습 안내서</a> · <a href="INPUTS.html">상품 및 시장 입력 안내서</a> · <a href="OPERATIONS.md">일별 헤징 운용 안내서</a> · <a href="https://github.com/shna00/SKKU-ELS-Hedging">저장소 홈</a></p></main></html>

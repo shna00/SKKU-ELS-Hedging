@@ -10,8 +10,8 @@
 
 | 연구본 | 원본 파일 / 행 | 배포 파일 / 행 | 일치 본문 행 | 비교 구간 | 양쪽 누락 |
 |---|---:|---:|---:|---:|---:|
-| els8_ensemble_20261224 | 38 / 4,842 | 51 / 7,448 | 1,514 | 634 | 0 |
-| els8_repeat_20261227 | 36 / 4,863 | 51 / 7,448 | 1,493 | 608 | 0 |
+| els8_ensemble_20261224 | 38 / 4,842 | 58 / 8,451 | 1,515 | 643 | 0 |
+| els8_repeat_20261227 | 36 / 4,863 | 58 / 8,451 | 1,494 | 617 | 0 |
 
 배포본에서 `python -B scripts/compare_sources.py --verify`로 배포 소스의 파일·구간 지문과 양쪽 행 번호를 다시 검사할 수 있습니다. [구간별 원본·배포본 지문](comparison.json)은 각 행 범위를 0부터 시작하고 끝 번호를 제외하는 파이썬 슬라이스로 표시합니다. 원본 연구 코드는 포함하지 않았습니다.
 
@@ -54,13 +54,16 @@
 | stable48.py | els/stable48.py | 내용 변경 | 53 | 67 | 45 | 동결 부모와 내부 추론. 시드 수·자산 수·한도·기준일 검증 |
 | stage2.py | els/stage2.py | 내용 변경 | 129 | 134 | 101 | 내부 대칭난수와 자동미분 기준 원장. 기존 3자산 난수 식별자 보존 |
 | stageqa.py | scripts/check_actions.py | 내용 변경 | 127 | 137 | 12 | 연구 코드와 배포본의 조건부 주문·판정·민감도 직접 비교 |
-| stageworker.py | scripts/reproduce.py | 내용 변경 | 251 | 235 | 18 | 원격 분산 워커에서 주문 재생·재계산·원장 비교를 분리 |
+| stageworker.py | scripts/reproduce.py | 내용 변경 | 251 | 260 | 19 | 원격 분산 워커에서 주문 재생·재계산·원장 비교를 분리 |
 | study.py | els/reference.py | 내용 변경 | 161 | 124 | 8 | 대표상품 가중치·고정 난수·임계값·원장을 배포본 내부에서 확인 |
 | worker.py | — | 원본 전용 | 155 | 0 | 0 | 연구실 전용 서버 연결·분산 배정·프로세스 실행 제외 |
 | — | els/__init__.py | 배포본 전용 | 0 | 1 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | els/__main__.py | 배포본 전용 | 0 | 120 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
-| — | els/experiment.py | 배포본 전용 | 0 | 116 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
-| — | els/report.py | 배포본 전용 | 0 | 494 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/experiment.py | 배포본 전용 | 0 | 158 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/journal.py | 배포본 전용 | 0 | 95 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/report.py | 배포본 전용 | 0 | 518 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/staged_results.py | 배포본 전용 | 0 | 85 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/stages.py | 배포본 전용 | 0 | 187 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/__init__.py | 배포본 전용 | 0 | 1 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/check_delivery.py | 배포본 전용 | 0 | 198 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/check_env.py | 배포본 전용 | 0 | 98 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
@@ -69,8 +72,10 @@
 | — | scripts/export_contracts.py | 배포본 전용 | 0 | 48 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/issue_actions.py | 배포본 전용 | 0 | 58 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/new_product.py | 배포본 전용 | 0 | 122 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | scripts/pipeline.py | 배포본 전용 | 0 | 213 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/prices.py | 배포본 전용 | 0 | 22 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/rebuild_samples.py | 배포본 전용 | 0 | 145 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | scripts/reference_blocks.py | 배포본 전용 | 0 | 74 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/render_notes.py | 배포본 전용 | 0 | 151 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/run_notebooks.py | 배포본 전용 | 0 | 57 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/zero_crossing.py | 배포본 전용 | 0 | 171 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
@@ -80,7 +85,9 @@
 | — | tests/test_market.py | 배포본 전용 | 0 | 178 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_market_sba.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_new_product.py | 배포본 전용 | 0 | 79 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_pipeline.py | 배포본 전용 | 0 | 167 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_reading.py | 배포본 전용 | 0 | 65 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_reference_resume.py | 배포본 전용 | 0 | 91 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_repeat_replay.py | 배포본 전용 | 0 | 102 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_report.py | 배포본 전용 | 0 | 162 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_samples.py | 배포본 전용 | 0 | 54 | 0 | 이관 모듈 회귀검사 |
@@ -124,14 +131,17 @@
 | stable48.py | els/stable48.py | 내용 변경 | 53 | 67 | 45 | 동결 부모와 내부 추론. 시드 수·자산 수·한도·기준일 검증 |
 | stage2.py | els/stage2.py | 내용 변경 | 129 | 134 | 101 | 내부 대칭난수와 자동미분 기준 원장. 기존 3자산 난수 식별자 보존 |
 | stageqa.py | scripts/check_actions.py | 내용 변경 | 127 | 137 | 12 | 연구 코드와 배포본의 조건부 주문·판정·민감도 직접 비교 |
-| stageworker.py | scripts/reproduce.py | 내용 변경 | 251 | 235 | 18 | 원격 분산 워커에서 주문 재생·재계산·원장 비교를 분리 |
+| stageworker.py | scripts/reproduce.py | 내용 변경 | 251 | 260 | 19 | 원격 분산 워커에서 주문 재생·재계산·원장 비교를 분리 |
 | study.py | els/reference.py | 내용 변경 | 173 | 124 | 8 | 대표상품 가중치·고정 난수·임계값·원장을 배포본 내부에서 확인 |
 | worker.py | — | 원본 전용 | 155 | 0 | 0 | 연구실 전용 서버 연결·분산 배정·프로세스 실행 제외 |
 | — | els/__init__.py | 배포본 전용 | 0 | 1 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | els/__main__.py | 배포본 전용 | 0 | 120 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | els/calibration.py | 배포본 전용 | 0 | 164 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
-| — | els/experiment.py | 배포본 전용 | 0 | 116 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
-| — | els/report.py | 배포본 전용 | 0 | 494 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/experiment.py | 배포본 전용 | 0 | 158 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/journal.py | 배포본 전용 | 0 | 95 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/report.py | 배포본 전용 | 0 | 518 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/staged_results.py | 배포본 전용 | 0 | 85 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | els/stages.py | 배포본 전용 | 0 | 187 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/__init__.py | 배포본 전용 | 0 | 1 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/check_delivery.py | 배포본 전용 | 0 | 198 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/check_env.py | 배포본 전용 | 0 | 98 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
@@ -141,8 +151,10 @@
 | — | scripts/export_contracts.py | 배포본 전용 | 0 | 48 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/issue_actions.py | 배포본 전용 | 0 | 58 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/new_product.py | 배포본 전용 | 0 | 122 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | scripts/pipeline.py | 배포본 전용 | 0 | 213 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/prices.py | 배포본 전용 | 0 | 22 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/rebuild_samples.py | 배포본 전용 | 0 | 145 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | scripts/reference_blocks.py | 배포본 전용 | 0 | 74 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/render_notes.py | 배포본 전용 | 0 | 151 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/run_notebooks.py | 배포본 전용 | 0 | 57 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/zero_crossing.py | 배포본 전용 | 0 | 171 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
@@ -152,7 +164,9 @@
 | — | tests/test_market.py | 배포본 전용 | 0 | 178 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_market_sba.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_new_product.py | 배포본 전용 | 0 | 79 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_pipeline.py | 배포본 전용 | 0 | 167 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_reading.py | 배포본 전용 | 0 | 65 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_reference_resume.py | 배포본 전용 | 0 | 91 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_repeat_replay.py | 배포본 전용 | 0 | 102 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_report.py | 배포본 전용 | 0 | 162 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_samples.py | 배포본 전용 | 0 | 54 | 0 | 이관 모듈 회귀검사 |

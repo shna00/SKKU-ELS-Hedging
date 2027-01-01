@@ -1,0 +1,2153 @@
+{
+ "base_commit": "4be7d2f0ecf28c9fa18f90ca6f1435d2370417d2",
+ "matching": "exact physical lines incl. BOM and line endings",
+ "indexing": "0-based, end exclusive",
+ "span_schema": [
+  "op",
+  "source_start",
+  "source_end",
+  "delivery_start",
+  "delivery_end",
+  "source_sha256",
+  "delivery_sha256"
+ ],
+ "counts": {
+  "spans": 136,
+  "source_lines": 7448,
+  "delivery_lines": 8451,
+  "same": 48,
+  "changed": 3,
+  "delivery_only": 7,
+  "source_files": 51,
+  "delivery_files": 58,
+  "matching_raw_lines": 7404,
+  "source_nonmatching_lines": 44,
+  "delivery_nonmatching_lines": 1047
+ },
+ "files": [
+  {
+   "source": {
+    "name": "els/__init__.py",
+    "lines": 1,
+    "sha256": "129e234a50a7a4ded9f80aeb60ef5ca95f234118c925f5c90dfcde2c44c2c84f"
+   },
+   "delivery": {
+    "name": "els/__init__.py",
+    "lines": 1,
+    "sha256": "129e234a50a7a4ded9f80aeb60ef5ca95f234118c925f5c90dfcde2c44c2c84f"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     1,
+     0,
+     1,
+     "129e234a50a7a4ded9f80aeb60ef5ca95f234118c925f5c90dfcde2c44c2c84f",
+     "129e234a50a7a4ded9f80aeb60ef5ca95f234118c925f5c90dfcde2c44c2c84f"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/__main__.py",
+    "lines": 120,
+    "sha256": "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f"
+   },
+   "delivery": {
+    "name": "els/__main__.py",
+    "lines": 120,
+    "sha256": "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     120,
+     0,
+     120,
+     "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f",
+     "5371bd5df8a62e0cf8b2eb7157063ea0bb39643cf3eed0b2bb9d2354a08a368f"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/calibration.py",
+    "lines": 164,
+    "sha256": "3ee4fbc85785729f370a150a8c68486d10efc4a521fe9aa2a996c0e06304d0e1"
+   },
+   "delivery": {
+    "name": "els/calibration.py",
+    "lines": 164,
+    "sha256": "3ee4fbc85785729f370a150a8c68486d10efc4a521fe9aa2a996c0e06304d0e1"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     164,
+     0,
+     164,
+     "3ee4fbc85785729f370a150a8c68486d10efc4a521fe9aa2a996c0e06304d0e1",
+     "3ee4fbc85785729f370a150a8c68486d10efc4a521fe9aa2a996c0e06304d0e1"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/config.py",
+    "lines": 244,
+    "sha256": "fbf5a685c32e741ca99f88af6dd7b66444b1f8d9066f83278eda720addaa5bf5"
+   },
+   "delivery": {
+    "name": "els/config.py",
+    "lines": 244,
+    "sha256": "fbf5a685c32e741ca99f88af6dd7b66444b1f8d9066f83278eda720addaa5bf5"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     244,
+     0,
+     244,
+     "fbf5a685c32e741ca99f88af6dd7b66444b1f8d9066f83278eda720addaa5bf5",
+     "fbf5a685c32e741ca99f88af6dd7b66444b1f8d9066f83278eda720addaa5bf5"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/correction.py",
+    "lines": 223,
+    "sha256": "36e58003fefb1b99dc353c4445957a87523f93b16adeca62996a923bb3a7c39a"
+   },
+   "delivery": {
+    "name": "els/correction.py",
+    "lines": 223,
+    "sha256": "36e58003fefb1b99dc353c4445957a87523f93b16adeca62996a923bb3a7c39a"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     223,
+     0,
+     223,
+     "36e58003fefb1b99dc353c4445957a87523f93b16adeca62996a923bb3a7c39a",
+     "36e58003fefb1b99dc353c4445957a87523f93b16adeca62996a923bb3a7c39a"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/dual_policy.py",
+    "lines": 102,
+    "sha256": "42d512b9dc21ddfe426ee6fbf2fefaa78cbef39b6b4882ddfd587e914faa304f"
+   },
+   "delivery": {
+    "name": "els/dual_policy.py",
+    "lines": 102,
+    "sha256": "42d512b9dc21ddfe426ee6fbf2fefaa78cbef39b6b4882ddfd587e914faa304f"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     102,
+     0,
+     102,
+     "42d512b9dc21ddfe426ee6fbf2fefaa78cbef39b6b4882ddfd587e914faa304f",
+     "42d512b9dc21ddfe426ee6fbf2fefaa78cbef39b6b4882ddfd587e914faa304f"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/engine.py",
+    "lines": 446,
+    "sha256": "ce8d40278d267b7bf91d968efb96a76df738c8e42ef4080189a087a7864dc028"
+   },
+   "delivery": {
+    "name": "els/engine.py",
+    "lines": 446,
+    "sha256": "ce8d40278d267b7bf91d968efb96a76df738c8e42ef4080189a087a7864dc028"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     446,
+     0,
+     446,
+     "ce8d40278d267b7bf91d968efb96a76df738c8e42ef4080189a087a7864dc028",
+     "ce8d40278d267b7bf91d968efb96a76df738c8e42ef4080189a087a7864dc028"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/experiment.py",
+    "lines": 116,
+    "sha256": "2aff0e87efc6c6d4a454217d8429fc3beae798581d3e7b4b3fadc39ab5d47f51"
+   },
+   "delivery": {
+    "name": "els/experiment.py",
+    "lines": 158,
+    "sha256": "8dcbe19e5a6d0e21155237bf6c9d78a991a2a8e0df3cb1d8fcfcc3b3cac4f147"
+   },
+   "status": "changed",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     1,
+     0,
+     1,
+     "30f3936eb255f0465d72472d887a2164d8145542477273b4c0aa85080fa10953",
+     "30f3936eb255f0465d72472d887a2164d8145542477273b4c0aa85080fa10953"
+    ],
+    [
+     "insert",
+     1,
+     1,
+     1,
+     2,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "3b3ea3cdc7068a9e97cfcddbcd9d8e0c54fe4d068347b80b158fdd8b14676e3b"
+    ],
+    [
+     "equal",
+     1,
+     10,
+     2,
+     11,
+     "f1956b18f33d621a65e2ecd8c253ad71a4ce62168e1edc74d99d828602fe2480",
+     "f1956b18f33d621a65e2ecd8c253ad71a4ce62168e1edc74d99d828602fe2480"
+    ],
+    [
+     "insert",
+     10,
+     10,
+     11,
+     12,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "fb4d9e9af58a6137cf0fb956e5c889890d2ca43227c4fca799c50e3aebf18b4f"
+    ],
+    [
+     "equal",
+     10,
+     39,
+     12,
+     41,
+     "5f49bc90e34075f21a84abe5e05858b762f1a18462872913f2031198dc9f7cd4",
+     "5f49bc90e34075f21a84abe5e05858b762f1a18462872913f2031198dc9f7cd4"
+    ],
+    [
+     "insert",
+     39,
+     39,
+     41,
+     61,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "5c250eaaba90438cf856f9164bb15e8a8a8c28a2f64aa504fbad53754651c34d"
+    ],
+    [
+     "equal",
+     39,
+     42,
+     61,
+     64,
+     "5616fb8f9c82b833a1b4ddfaa881089e9cdbee99a6473dc0d689b7b71eaa7881",
+     "5616fb8f9c82b833a1b4ddfaa881089e9cdbee99a6473dc0d689b7b71eaa7881"
+    ],
+    [
+     "replace",
+     42,
+     43,
+     64,
+     66,
+     "feddbd4973209900c237074502c989918650b3fd6bc4b033ade705f0d8321ee5",
+     "1120f93b703ddb10adb1d0b99a383c7f3e03dcab7d99ffd72e953e44c53ed350"
+    ],
+    [
+     "equal",
+     43,
+     48,
+     66,
+     71,
+     "133777ff6ad0fb0e93c56c1bbb29684b654a5c905d3839a673639d0b63214598",
+     "133777ff6ad0fb0e93c56c1bbb29684b654a5c905d3839a673639d0b63214598"
+    ],
+    [
+     "delete",
+     48,
+     49,
+     71,
+     71,
+     "dc7eee0b0e594adfdb1199899b374d9e5c0e45fc77274204ac77a57523d84c9f",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "equal",
+     49,
+     56,
+     71,
+     78,
+     "59255352b4eb2c7c700071e8cca6b726907fa89ebf6f6157a46b73c067d84488",
+     "59255352b4eb2c7c700071e8cca6b726907fa89ebf6f6157a46b73c067d84488"
+    ],
+    [
+     "insert",
+     56,
+     56,
+     78,
+     84,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "ad4bb13cae8f29da174a2f2f22119f38aea6386888e665a09a342e3fca917011"
+    ],
+    [
+     "equal",
+     56,
+     71,
+     84,
+     99,
+     "eff1b0e1152a4d911bdca96af8f6c44368ed0c0143113ad56415c207fb6a8a77",
+     "eff1b0e1152a4d911bdca96af8f6c44368ed0c0143113ad56415c207fb6a8a77"
+    ],
+    [
+     "insert",
+     71,
+     71,
+     99,
+     101,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "65313594ce45645877501b9d3cdb93c4fc07a5e8155f2bdf97b818b388e3d9cd"
+    ],
+    [
+     "equal",
+     71,
+     79,
+     101,
+     109,
+     "c256e92e09b16b9352991ef6d105df985f4d5b4618a594b2b7b6ac247a349ffd",
+     "c256e92e09b16b9352991ef6d105df985f4d5b4618a594b2b7b6ac247a349ffd"
+    ],
+    [
+     "insert",
+     79,
+     79,
+     109,
+     111,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "6ba749d9fc6cbb64fb5e81d00e9bfa0698ee52208de9e94d7e067c25c4b62849"
+    ],
+    [
+     "equal",
+     79,
+     81,
+     111,
+     113,
+     "d3ff4d27c7ce8f0b3a8aabf2e97c0c42b27c9bb01d60bf69fa2878483aca54d9",
+     "d3ff4d27c7ce8f0b3a8aabf2e97c0c42b27c9bb01d60bf69fa2878483aca54d9"
+    ],
+    [
+     "replace",
+     81,
+     82,
+     113,
+     116,
+     "e151316b9c7751acacd72068d8505e970527c0bb6aa895bd4dadc226f33df0ff",
+     "f9e3e4924fa091daa00a3f9bc9eda26ca31293789d3dd708ba5c8aacee470d7b"
+    ],
+    [
+     "equal",
+     82,
+     83,
+     116,
+     117,
+     "10788ad83776ac3151221f7bc0d4c77d396d7157e5a74c1859a52ce009540270",
+     "10788ad83776ac3151221f7bc0d4c77d396d7157e5a74c1859a52ce009540270"
+    ],
+    [
+     "replace",
+     83,
+     85,
+     117,
+     119,
+     "940b114e57e71024d226fc988f964b2386502c2dbc63d4bba203998a91ccfd49",
+     "4fec5836a9e5e37db3ca1e4369ec0c39ccdf02d62059eb985f7f0e4b0f452a10"
+    ],
+    [
+     "equal",
+     85,
+     90,
+     119,
+     124,
+     "062778e86a0077a04805a167c5f612866e597645534f2094f1050da6497fae31",
+     "062778e86a0077a04805a167c5f612866e597645534f2094f1050da6497fae31"
+    ],
+    [
+     "replace",
+     90,
+     94,
+     124,
+     125,
+     "b46d32054c5cc2aacfba174472df998b7bbbbd83e04c189c171c8751034dbc22",
+     "3190dca0b56bdc8114da8577756269d903e39a23f9770425c337c358f0825a7b"
+    ],
+    [
+     "equal",
+     94,
+     95,
+     125,
+     126,
+     "a26e4368f21f8891ced24cfaf7ca3bf9985b3f469d4a68256e1609d656f1a79e",
+     "a26e4368f21f8891ced24cfaf7ca3bf9985b3f469d4a68256e1609d656f1a79e"
+    ],
+    [
+     "replace",
+     95,
+     96,
+     126,
+     133,
+     "00d9265d9c3cef5e472176688c563eca07da3302ee034b063776dd960b1f5f40",
+     "76e5fb3ee5581f4fec71f7e116be76469d424cb3675ac87ebebe8d020aa378f1"
+    ],
+    [
+     "equal",
+     96,
+     100,
+     133,
+     137,
+     "f08ac4566ae3656c1ad3fe3662c63e5207cc6677eb80098c152a32ceb7c2cbb2",
+     "f08ac4566ae3656c1ad3fe3662c63e5207cc6677eb80098c152a32ceb7c2cbb2"
+    ],
+    [
+     "replace",
+     100,
+     101,
+     137,
+     141,
+     "6da2c86aea9934a084a0ed7afa0828f1ae6e6689c56b78b67afa3720636d6e47",
+     "d3a3de1f9a36785e978a32ff2d7e2fa9147629df91546b4922f2bbccea81e4ad"
+    ],
+    [
+     "equal",
+     101,
+     104,
+     141,
+     144,
+     "abd646d58ea540cb21fc2584e607774c5313c8cdd23c491bacd408446c432808",
+     "abd646d58ea540cb21fc2584e607774c5313c8cdd23c491bacd408446c432808"
+    ],
+    [
+     "insert",
+     104,
+     104,
+     144,
+     146,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "cde4b31832ea5de321ad54cbc484b4ac5135a3c1b54db066fba9a9c8fa7aeeb2"
+    ],
+    [
+     "equal",
+     104,
+     109,
+     146,
+     151,
+     "70811e329d0449d0bc61584dbfa01a8a24d33bc37cf219ea63ee2a2641e298ca",
+     "70811e329d0449d0bc61584dbfa01a8a24d33bc37cf219ea63ee2a2641e298ca"
+    ],
+    [
+     "replace",
+     109,
+     110,
+     151,
+     152,
+     "92c812e6000ec34852a6a8032931d579f055d756d0590722a7c6eee9396df359",
+     "15b5e254fec6e4b1a3a74fd1a61193b2f628cdeb1b5294322531b0240006abfc"
+    ],
+    [
+     "equal",
+     110,
+     116,
+     152,
+     158,
+     "2859b10dc5e91b7a018a4741313797ba28ffea37a35cdfca29cdf720dfffd324",
+     "2859b10dc5e91b7a018a4741313797ba28ffea37a35cdfca29cdf720dfffd324"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/fast.py",
+    "lines": 197,
+    "sha256": "35862718b44da9bb00d8abbc492eff1d8e51d64155fcce328934b19dfff4fd9e"
+   },
+   "delivery": {
+    "name": "els/fast.py",
+    "lines": 197,
+    "sha256": "35862718b44da9bb00d8abbc492eff1d8e51d64155fcce328934b19dfff4fd9e"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     197,
+     0,
+     197,
+     "35862718b44da9bb00d8abbc492eff1d8e51d64155fcce328934b19dfff4fd9e",
+     "35862718b44da9bb00d8abbc492eff1d8e51d64155fcce328934b19dfff4fd9e"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/hedging.py",
+    "lines": 236,
+    "sha256": "5781c351c5da664fe2713b0d2a71650968fdf5e4f5dd299b7e5a86a5a41ba427"
+   },
+   "delivery": {
+    "name": "els/hedging.py",
+    "lines": 236,
+    "sha256": "5781c351c5da664fe2713b0d2a71650968fdf5e4f5dd299b7e5a86a5a41ba427"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     236,
+     0,
+     236,
+     "5781c351c5da664fe2713b0d2a71650968fdf5e4f5dd299b7e5a86a5a41ba427",
+     "5781c351c5da664fe2713b0d2a71650968fdf5e4f5dd299b7e5a86a5a41ba427"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/joint_stage2.py",
+    "lines": 65,
+    "sha256": "b9f2016e0a2a9090feadf4e24268456d78aaa1fd5a36496da7cf3e6d0be8faa9"
+   },
+   "delivery": {
+    "name": "els/joint_stage2.py",
+    "lines": 65,
+    "sha256": "b9f2016e0a2a9090feadf4e24268456d78aaa1fd5a36496da7cf3e6d0be8faa9"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     65,
+     0,
+     65,
+     "b9f2016e0a2a9090feadf4e24268456d78aaa1fd5a36496da7cf3e6d0be8faa9",
+     "b9f2016e0a2a9090feadf4e24268456d78aaa1fd5a36496da7cf3e6d0be8faa9"
+    ]
+   ]
+  },
+  {
+   "source": null,
+   "delivery": {
+    "name": "els/journal.py",
+    "lines": 95,
+    "sha256": "5292c5a7d1e7bbdb16943e7da157160d69c1d08a4f662a1f694259d03eb09948"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     95,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "5292c5a7d1e7bbdb16943e7da157160d69c1d08a4f662a1f694259d03eb09948"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/legacy.py",
+    "lines": 30,
+    "sha256": "169aa6825aac29c8b779b1476ded3314c18be5e1abd0d34caf26abf27b3c0573"
+   },
+   "delivery": {
+    "name": "els/legacy.py",
+    "lines": 30,
+    "sha256": "169aa6825aac29c8b779b1476ded3314c18be5e1abd0d34caf26abf27b3c0573"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     30,
+     0,
+     30,
+     "169aa6825aac29c8b779b1476ded3314c18be5e1abd0d34caf26abf27b3c0573",
+     "169aa6825aac29c8b779b1476ded3314c18be5e1abd0d34caf26abf27b3c0573"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/metrics.py",
+    "lines": 99,
+    "sha256": "3d887deaec71162a75d6275a3977ee9d97d5cc454e6d9d0ef68cdc3b898bdd48"
+   },
+   "delivery": {
+    "name": "els/metrics.py",
+    "lines": 99,
+    "sha256": "3d887deaec71162a75d6275a3977ee9d97d5cc454e6d9d0ef68cdc3b898bdd48"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     99,
+     0,
+     99,
+     "3d887deaec71162a75d6275a3977ee9d97d5cc454e6d9d0ef68cdc3b898bdd48",
+     "3d887deaec71162a75d6275a3977ee9d97d5cc454e6d9d0ef68cdc3b898bdd48"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/models.py",
+    "lines": 199,
+    "sha256": "8b12d739760e12603dab04b34a0129e759d6d3d138e75b2dd1ad763a5074487c"
+   },
+   "delivery": {
+    "name": "els/models.py",
+    "lines": 199,
+    "sha256": "8b12d739760e12603dab04b34a0129e759d6d3d138e75b2dd1ad763a5074487c"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     199,
+     0,
+     199,
+     "8b12d739760e12603dab04b34a0129e759d6d3d138e75b2dd1ad763a5074487c",
+     "8b12d739760e12603dab04b34a0129e759d6d3d138e75b2dd1ad763a5074487c"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/mse_stage2.py",
+    "lines": 115,
+    "sha256": "658c268fc804a4633e36d02f03a4eec0b3d12d1c1bf3dcf42fadff73242f20fd"
+   },
+   "delivery": {
+    "name": "els/mse_stage2.py",
+    "lines": 115,
+    "sha256": "658c268fc804a4633e36d02f03a4eec0b3d12d1c1bf3dcf42fadff73242f20fd"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     115,
+     0,
+     115,
+     "658c268fc804a4633e36d02f03a4eec0b3d12d1c1bf3dcf42fadff73242f20fd",
+     "658c268fc804a4633e36d02f03a4eec0b3d12d1c1bf3dcf42fadff73242f20fd"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/newbank.py",
+    "lines": 160,
+    "sha256": "b0452e4b6a2025495a64b5c8b2a895bebc24c8c727dcead30c87b8a2ba4b8af8"
+   },
+   "delivery": {
+    "name": "els/newbank.py",
+    "lines": 160,
+    "sha256": "b0452e4b6a2025495a64b5c8b2a895bebc24c8c727dcead30c87b8a2ba4b8af8"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     160,
+     0,
+     160,
+     "b0452e4b6a2025495a64b5c8b2a895bebc24c8c727dcead30c87b8a2ba4b8af8",
+     "b0452e4b6a2025495a64b5c8b2a895bebc24c8c727dcead30c87b8a2ba4b8af8"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/pricing.py",
+    "lines": 95,
+    "sha256": "76f89e0369693d13704bcbb8ace9f3cc675fa20e12e124b34619ed9a3c715516"
+   },
+   "delivery": {
+    "name": "els/pricing.py",
+    "lines": 95,
+    "sha256": "76f89e0369693d13704bcbb8ace9f3cc675fa20e12e124b34619ed9a3c715516"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     95,
+     0,
+     95,
+     "76f89e0369693d13704bcbb8ace9f3cc675fa20e12e124b34619ed9a3c715516",
+     "76f89e0369693d13704bcbb8ace9f3cc675fa20e12e124b34619ed9a3c715516"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/reference.py",
+    "lines": 124,
+    "sha256": "3d2f254b08ae7e0c526e6bfb601668081b5bfc90ce6c6c1bb912364ec553576d"
+   },
+   "delivery": {
+    "name": "els/reference.py",
+    "lines": 124,
+    "sha256": "3d2f254b08ae7e0c526e6bfb601668081b5bfc90ce6c6c1bb912364ec553576d"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     124,
+     0,
+     124,
+     "3d2f254b08ae7e0c526e6bfb601668081b5bfc90ce6c6c1bb912364ec553576d",
+     "3d2f254b08ae7e0c526e6bfb601668081b5bfc90ce6c6c1bb912364ec553576d"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/report.py",
+    "lines": 494,
+    "sha256": "be997a8b856dafcf7c654e13c1ef6d980ccc1a2a2197cb8b1613899ad364693f"
+   },
+   "delivery": {
+    "name": "els/report.py",
+    "lines": 518,
+    "sha256": "762b78023f1b600e53c15edd4ad76a609e4fc75d1c753b12c254261ad99cbfb1"
+   },
+   "status": "changed",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     153,
+     0,
+     153,
+     "42ac0cf699f9af6cebb8ede5071dcec8ed9d35ab4abc7f80c01eae146ad2c041",
+     "42ac0cf699f9af6cebb8ede5071dcec8ed9d35ab4abc7f80c01eae146ad2c041"
+    ],
+    [
+     "replace",
+     153,
+     154,
+     153,
+     155,
+     "c0a713688039b38c1808df118089b02176ac45616cba13dac60bfe4638f58ca4",
+     "3ae627c0c67f24fd2e4cfcb3865368acccd9ee7eff9b046b43ba42da222b60ce"
+    ],
+    [
+     "equal",
+     154,
+     157,
+     155,
+     158,
+     "f37a65b2cd1a0cfd1f59716bffdf2f4136a6ba186b01b6c7495218d38acd6906",
+     "f37a65b2cd1a0cfd1f59716bffdf2f4136a6ba186b01b6c7495218d38acd6906"
+    ],
+    [
+     "delete",
+     157,
+     158,
+     158,
+     158,
+     "6a01f25091458dc5a1921ca07d26090b51188802fa3a7c6c95b7d87f26630832",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "equal",
+     158,
+     159,
+     158,
+     159,
+     "93ceb96293e4c498c6faa5e4cd89610c20596e496a9be279982b637b05b32e4c",
+     "93ceb96293e4c498c6faa5e4cd89610c20596e496a9be279982b637b05b32e4c"
+    ],
+    [
+     "delete",
+     159,
+     161,
+     159,
+     159,
+     "0c0687a33b797cc83e2da4c738f33d6d0a19107739e4d8bc086781f6ed08df7d",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "equal",
+     161,
+     168,
+     159,
+     166,
+     "b1fffb44ba70778b7526d6065e086e4f1d0d9574981d4ab8eb6747d651a3a22b",
+     "b1fffb44ba70778b7526d6065e086e4f1d0d9574981d4ab8eb6747d651a3a22b"
+    ],
+    [
+     "replace",
+     168,
+     169,
+     166,
+     182,
+     "86ab0fc2ff668b7f8a9681b0340ca2d4a72210d40243c52f39f873ef5c19fc4c",
+     "034a5ed4a1d1b8fff7d71f2380e55dc3c4fd4a7545b952aab3093ec00302c7ad"
+    ],
+    [
+     "equal",
+     169,
+     173,
+     182,
+     186,
+     "e682970ff0f5bd86d1f25a78b159ead5e8d8104bd42ad0f9e3387bc9119e490d",
+     "e682970ff0f5bd86d1f25a78b159ead5e8d8104bd42ad0f9e3387bc9119e490d"
+    ],
+    [
+     "replace",
+     173,
+     179,
+     186,
+     203,
+     "2dfbf522b5a9932d657fd42cd02f41c4fec535cc305915bd9b33b8815fe0e5a5",
+     "c778af1e1ea9918ef3527eb7491d2026ddb8ed28a97222e02564d476f0dba22d"
+    ],
+    [
+     "equal",
+     179,
+     182,
+     203,
+     206,
+     "2abb8f1f45f2ceb596909c76e4a2d95456b805d491c806c0e4b1561f0189eed8",
+     "2abb8f1f45f2ceb596909c76e4a2d95456b805d491c806c0e4b1561f0189eed8"
+    ],
+    [
+     "delete",
+     182,
+     184,
+     206,
+     206,
+     "5cd5a082b649eade64158ed1af9e919e1bbc6aa8a06438875e0af29b61bb7d8c",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "equal",
+     184,
+     345,
+     206,
+     367,
+     "cc423dd4681445359c27fc003589cf10688e60cd7285243d9874824eb84bfb2f",
+     "cc423dd4681445359c27fc003589cf10688e60cd7285243d9874824eb84bfb2f"
+    ],
+    [
+     "replace",
+     345,
+     346,
+     367,
+     368,
+     "ca2c8d07a75b53ff59a43e8d30afab9bc7d949a96a3215aba2d58939788d273b",
+     "63a815a45c9471049370bd5f191c68734087b693fe543cf6fea91aef038836fa"
+    ],
+    [
+     "equal",
+     346,
+     349,
+     368,
+     371,
+     "aac1470cd0aead67ff5db4fd8cae8ce0ea95d298fd47bca0a3819d94a580e1fe",
+     "aac1470cd0aead67ff5db4fd8cae8ce0ea95d298fd47bca0a3819d94a580e1fe"
+    ],
+    [
+     "replace",
+     349,
+     350,
+     371,
+     373,
+     "4abb8c1c7a38f3bb0bc6e05abc2d62e3da202b607c82a17e39ee6ee023f5b6e6",
+     "7f59a9736dc672a3d8c462d5d364cfbbb7729642691855a42c5bf0ecec7642a0"
+    ],
+    [
+     "equal",
+     350,
+     383,
+     373,
+     406,
+     "477fe18cc18d697e0a9f2f70e3fdf011adcb6ecc724101a957c9c3400d99724d",
+     "477fe18cc18d697e0a9f2f70e3fdf011adcb6ecc724101a957c9c3400d99724d"
+    ],
+    [
+     "replace",
+     383,
+     384,
+     406,
+     408,
+     "be01f9590c7c64c77cdc9f8ace579497279c7993c9afb4d7f7c8193a38de0d86",
+     "501d386cfb92cdf874b884325b70d905d99c44d05bf785baaa274b6cbcecbbfd"
+    ],
+    [
+     "equal",
+     384,
+     388,
+     408,
+     412,
+     "e0b245efb80cb16827c333fc5ffa07ed6ac6e47da05d54216589fc6d7a846708",
+     "e0b245efb80cb16827c333fc5ffa07ed6ac6e47da05d54216589fc6d7a846708"
+    ],
+    [
+     "replace",
+     388,
+     389,
+     412,
+     413,
+     "0606c620be2741f85002bc96dd2c28a235fa6e603140ecd39dddc45c60af3bc6",
+     "2d1c7c4cfb65e1c83cdec2c527aced455bdd5834f78a4f98b01978bca31c69dd"
+    ],
+    [
+     "equal",
+     389,
+     396,
+     413,
+     420,
+     "db9ee002c869f6567e2f4b4a89e07db44faac9224c181b0c8888eae2be3b83a5",
+     "db9ee002c869f6567e2f4b4a89e07db44faac9224c181b0c8888eae2be3b83a5"
+    ],
+    [
+     "replace",
+     396,
+     397,
+     420,
+     421,
+     "6c3ffe0f1f5eef5292bd05c66d0417b32cc860805d6f76db62177706699d6cd1",
+     "25e09b37c4318e2635abf5c84c26ce60ccc7e47188b9dd56a829e5761a98ece8"
+    ],
+    [
+     "equal",
+     397,
+     494,
+     421,
+     518,
+     "3918d6cf40313086e5b56e27acd96929f1fcc71a306b40a8c88e6736bd2ac171",
+     "3918d6cf40313086e5b56e27acd96929f1fcc71a306b40a8c88e6736bd2ac171"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/stable48.py",
+    "lines": 67,
+    "sha256": "983abd43b36ccfcb8fd83cb1355ff883e93c15d25d005f1de542680c5d5e4382"
+   },
+   "delivery": {
+    "name": "els/stable48.py",
+    "lines": 67,
+    "sha256": "983abd43b36ccfcb8fd83cb1355ff883e93c15d25d005f1de542680c5d5e4382"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     67,
+     0,
+     67,
+     "983abd43b36ccfcb8fd83cb1355ff883e93c15d25d005f1de542680c5d5e4382",
+     "983abd43b36ccfcb8fd83cb1355ff883e93c15d25d005f1de542680c5d5e4382"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/stage2.py",
+    "lines": 134,
+    "sha256": "4a542761ae3fc2aadc060a5e2d64a4423b814d6ee7b773b86acc5ffc8c5a8358"
+   },
+   "delivery": {
+    "name": "els/stage2.py",
+    "lines": 134,
+    "sha256": "4a542761ae3fc2aadc060a5e2d64a4423b814d6ee7b773b86acc5ffc8c5a8358"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     134,
+     0,
+     134,
+     "4a542761ae3fc2aadc060a5e2d64a4423b814d6ee7b773b86acc5ffc8c5a8358",
+     "4a542761ae3fc2aadc060a5e2d64a4423b814d6ee7b773b86acc5ffc8c5a8358"
+    ]
+   ]
+  },
+  {
+   "source": null,
+   "delivery": {
+    "name": "els/staged_results.py",
+    "lines": 85,
+    "sha256": "1cf33fd22e94c0a0f2008577d22384afde83317fb5b6315fc62bbc9aedd08d20"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     85,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "1cf33fd22e94c0a0f2008577d22384afde83317fb5b6315fc62bbc9aedd08d20"
+    ]
+   ]
+  },
+  {
+   "source": null,
+   "delivery": {
+    "name": "els/stages.py",
+    "lines": 187,
+    "sha256": "e43e67fd20ef28fc422024e29f488bbb00f8581ce9208593663ba25c66074bd4"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     187,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "e43e67fd20ef28fc422024e29f488bbb00f8581ce9208593663ba25c66074bd4"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "els/training.py",
+    "lines": 571,
+    "sha256": "d55254e4ababcfdeaf6e531cddd7a65d908d47aa3417fd4e1822e7cd75658b45"
+   },
+   "delivery": {
+    "name": "els/training.py",
+    "lines": 571,
+    "sha256": "d55254e4ababcfdeaf6e531cddd7a65d908d47aa3417fd4e1822e7cd75658b45"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     571,
+     0,
+     571,
+     "d55254e4ababcfdeaf6e531cddd7a65d908d47aa3417fd4e1822e7cd75658b45",
+     "d55254e4ababcfdeaf6e531cddd7a65d908d47aa3417fd4e1822e7cd75658b45"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/__init__.py",
+    "lines": 1,
+    "sha256": "0c99f826516b04f580a851a0b4167cccec8e7ccaecae8080fcd9e8103312bac7"
+   },
+   "delivery": {
+    "name": "scripts/__init__.py",
+    "lines": 1,
+    "sha256": "0c99f826516b04f580a851a0b4167cccec8e7ccaecae8080fcd9e8103312bac7"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     1,
+     0,
+     1,
+     "0c99f826516b04f580a851a0b4167cccec8e7ccaecae8080fcd9e8103312bac7",
+     "0c99f826516b04f580a851a0b4167cccec8e7ccaecae8080fcd9e8103312bac7"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/check_actions.py",
+    "lines": 137,
+    "sha256": "789c86e17704563eee6d408c0d49277ae749e6d277a77973f38f4b02c5dc3991"
+   },
+   "delivery": {
+    "name": "scripts/check_actions.py",
+    "lines": 137,
+    "sha256": "789c86e17704563eee6d408c0d49277ae749e6d277a77973f38f4b02c5dc3991"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     137,
+     0,
+     137,
+     "789c86e17704563eee6d408c0d49277ae749e6d277a77973f38f4b02c5dc3991",
+     "789c86e17704563eee6d408c0d49277ae749e6d277a77973f38f4b02c5dc3991"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/check_delivery.py",
+    "lines": 198,
+    "sha256": "f0743df44957a3b16a14fa1f875ca18208ca79f806d7406d86f444dfb93e1e18"
+   },
+   "delivery": {
+    "name": "scripts/check_delivery.py",
+    "lines": 198,
+    "sha256": "f0743df44957a3b16a14fa1f875ca18208ca79f806d7406d86f444dfb93e1e18"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     198,
+     0,
+     198,
+     "f0743df44957a3b16a14fa1f875ca18208ca79f806d7406d86f444dfb93e1e18",
+     "f0743df44957a3b16a14fa1f875ca18208ca79f806d7406d86f444dfb93e1e18"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/check_env.py",
+    "lines": 98,
+    "sha256": "49e9fdb5fad1959f0b5cefcc212cfa3c513fd0b0eb9ce4475f45acbd552e58f0"
+   },
+   "delivery": {
+    "name": "scripts/check_env.py",
+    "lines": 98,
+    "sha256": "49e9fdb5fad1959f0b5cefcc212cfa3c513fd0b0eb9ce4475f45acbd552e58f0"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     98,
+     0,
+     98,
+     "49e9fdb5fad1959f0b5cefcc212cfa3c513fd0b0eb9ce4475f45acbd552e58f0",
+     "49e9fdb5fad1959f0b5cefcc212cfa3c513fd0b0eb9ce4475f45acbd552e58f0"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/compare_block.py",
+    "lines": 74,
+    "sha256": "a09da6d6d3df32f3702828cc09c57af9faad4cb022a54fde26c8d5fc0f3c28cd"
+   },
+   "delivery": {
+    "name": "scripts/compare_block.py",
+    "lines": 74,
+    "sha256": "a09da6d6d3df32f3702828cc09c57af9faad4cb022a54fde26c8d5fc0f3c28cd"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     74,
+     0,
+     74,
+     "a09da6d6d3df32f3702828cc09c57af9faad4cb022a54fde26c8d5fc0f3c28cd",
+     "a09da6d6d3df32f3702828cc09c57af9faad4cb022a54fde26c8d5fc0f3c28cd"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/compare_sources.py",
+    "lines": 282,
+    "sha256": "9c4e8516bc58faf880571f280b1d82849cbf574633f350689b40a88ca748b2ef"
+   },
+   "delivery": {
+    "name": "scripts/compare_sources.py",
+    "lines": 282,
+    "sha256": "9c4e8516bc58faf880571f280b1d82849cbf574633f350689b40a88ca748b2ef"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     282,
+     0,
+     282,
+     "9c4e8516bc58faf880571f280b1d82849cbf574633f350689b40a88ca748b2ef",
+     "9c4e8516bc58faf880571f280b1d82849cbf574633f350689b40a88ca748b2ef"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/compare_tail.py",
+    "lines": 83,
+    "sha256": "981e8a8c6c63d2eec4c6494050ab456db35e1657813b7c262b0507a3ab430de4"
+   },
+   "delivery": {
+    "name": "scripts/compare_tail.py",
+    "lines": 83,
+    "sha256": "981e8a8c6c63d2eec4c6494050ab456db35e1657813b7c262b0507a3ab430de4"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     83,
+     0,
+     83,
+     "981e8a8c6c63d2eec4c6494050ab456db35e1657813b7c262b0507a3ab430de4",
+     "981e8a8c6c63d2eec4c6494050ab456db35e1657813b7c262b0507a3ab430de4"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/export_contracts.py",
+    "lines": 48,
+    "sha256": "690a72cdeaedbd53d0b270dcd761f8b54dc8f8ed8793bd0d29da71db29ffd7fd"
+   },
+   "delivery": {
+    "name": "scripts/export_contracts.py",
+    "lines": 48,
+    "sha256": "690a72cdeaedbd53d0b270dcd761f8b54dc8f8ed8793bd0d29da71db29ffd7fd"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     48,
+     0,
+     48,
+     "690a72cdeaedbd53d0b270dcd761f8b54dc8f8ed8793bd0d29da71db29ffd7fd",
+     "690a72cdeaedbd53d0b270dcd761f8b54dc8f8ed8793bd0d29da71db29ffd7fd"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/issue_actions.py",
+    "lines": 58,
+    "sha256": "2af9233c401758dbd221fbad0b59e363455443834db0dfb0ced6ab80a02044e7"
+   },
+   "delivery": {
+    "name": "scripts/issue_actions.py",
+    "lines": 58,
+    "sha256": "2af9233c401758dbd221fbad0b59e363455443834db0dfb0ced6ab80a02044e7"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     58,
+     0,
+     58,
+     "2af9233c401758dbd221fbad0b59e363455443834db0dfb0ced6ab80a02044e7",
+     "2af9233c401758dbd221fbad0b59e363455443834db0dfb0ced6ab80a02044e7"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/new_product.py",
+    "lines": 122,
+    "sha256": "e77ed12b934786320e8d626fb93efc8163cbf68fe9225d9067169260201583d3"
+   },
+   "delivery": {
+    "name": "scripts/new_product.py",
+    "lines": 122,
+    "sha256": "e77ed12b934786320e8d626fb93efc8163cbf68fe9225d9067169260201583d3"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     122,
+     0,
+     122,
+     "e77ed12b934786320e8d626fb93efc8163cbf68fe9225d9067169260201583d3",
+     "e77ed12b934786320e8d626fb93efc8163cbf68fe9225d9067169260201583d3"
+    ]
+   ]
+  },
+  {
+   "source": null,
+   "delivery": {
+    "name": "scripts/pipeline.py",
+    "lines": 213,
+    "sha256": "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     213,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/prices.py",
+    "lines": 22,
+    "sha256": "12d74e823380684beb6ef4cac873186cf3e1d1effd4a42700a80389f75c7c48b"
+   },
+   "delivery": {
+    "name": "scripts/prices.py",
+    "lines": 22,
+    "sha256": "12d74e823380684beb6ef4cac873186cf3e1d1effd4a42700a80389f75c7c48b"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     22,
+     0,
+     22,
+     "12d74e823380684beb6ef4cac873186cf3e1d1effd4a42700a80389f75c7c48b",
+     "12d74e823380684beb6ef4cac873186cf3e1d1effd4a42700a80389f75c7c48b"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/rebuild_samples.py",
+    "lines": 145,
+    "sha256": "ee04be31372732771af2faa52dbeb56287193a478abcf1bd776e66687e44575d"
+   },
+   "delivery": {
+    "name": "scripts/rebuild_samples.py",
+    "lines": 145,
+    "sha256": "ee04be31372732771af2faa52dbeb56287193a478abcf1bd776e66687e44575d"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     145,
+     0,
+     145,
+     "ee04be31372732771af2faa52dbeb56287193a478abcf1bd776e66687e44575d",
+     "ee04be31372732771af2faa52dbeb56287193a478abcf1bd776e66687e44575d"
+    ]
+   ]
+  },
+  {
+   "source": null,
+   "delivery": {
+    "name": "scripts/reference_blocks.py",
+    "lines": 74,
+    "sha256": "b545b1202ffa622022649a2cfd3beacd598a9f217cc76e2413479f2a3ae9fb98"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     74,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "b545b1202ffa622022649a2cfd3beacd598a9f217cc76e2413479f2a3ae9fb98"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/render_notes.py",
+    "lines": 151,
+    "sha256": "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595"
+   },
+   "delivery": {
+    "name": "scripts/render_notes.py",
+    "lines": 151,
+    "sha256": "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     151,
+     0,
+     151,
+     "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595",
+     "2727379f71c15262382e7eebe23233b4f13efd7e6a0644024dfb0d192cfdc595"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/reproduce.py",
+    "lines": 235,
+    "sha256": "bd83c164f828ee41819d8fbb8be42675f0d3337e3d2b8e691c61e94e536d8df9"
+   },
+   "delivery": {
+    "name": "scripts/reproduce.py",
+    "lines": 260,
+    "sha256": "7b7b7661f50cabcde9112a48a8ecc931bc971aa812f543b496b1dcf6630ecf71"
+   },
+   "status": "changed",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     11,
+     0,
+     11,
+     "7de93788251d94b5205eecca15c48d37aeeb7afa4330a2c7023a24a88ffd6874",
+     "7de93788251d94b5205eecca15c48d37aeeb7afa4330a2c7023a24a88ffd6874"
+    ],
+    [
+     "replace",
+     11,
+     12,
+     11,
+     12,
+     "349bf05b60409168999105a60d444413ba4fe45e52206688b8d4f4aca1a226e6",
+     "e40da9fa6fe0bf346fe9e7b80d6f1c43f9413a83e7bdd7d911e7efce8f1a1fc1"
+    ],
+    [
+     "equal",
+     12,
+     19,
+     12,
+     19,
+     "bebd9f72ed81943624b0a0a4ccf08fff53835e5a76cb0701a86c4470f3a8fe82",
+     "bebd9f72ed81943624b0a0a4ccf08fff53835e5a76cb0701a86c4470f3a8fe82"
+    ],
+    [
+     "insert",
+     19,
+     19,
+     19,
+     20,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "b2f1254a565eecb03e65f2fb8ab4a8e486ace74972dc2aacbf540b2408bee564"
+    ],
+    [
+     "equal",
+     19,
+     21,
+     20,
+     22,
+     "6ecbd7f77c043cf6542cb0d62b5185cc6499549f0f4ac7f2c8111049929e9b4b",
+     "6ecbd7f77c043cf6542cb0d62b5185cc6499549f0f4ac7f2c8111049929e9b4b"
+    ],
+    [
+     "insert",
+     21,
+     21,
+     22,
+     23,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "3d088ba004939f50686c621411dcb09c05997793d80a6d1d4206beaeb8dbc839"
+    ],
+    [
+     "equal",
+     21,
+     23,
+     23,
+     25,
+     "cd9becb38c5243912e5976d1ff4c4f7a87e2535c4a29adbcc94a0f7a3afd92d8",
+     "cd9becb38c5243912e5976d1ff4c4f7a87e2535c4a29adbcc94a0f7a3afd92d8"
+    ],
+    [
+     "insert",
+     23,
+     23,
+     25,
+     26,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "5884a48ff493ec09ea4c1a0764dd7133f35c0bb63781071fec8c5dca765d48bc"
+    ],
+    [
+     "equal",
+     23,
+     82,
+     26,
+     85,
+     "9c9cd1b81de1c094c419745fc9a7e5ce706e2fcb6a0f9d0fdd73978a00198ac0",
+     "9c9cd1b81de1c094c419745fc9a7e5ce706e2fcb6a0f9d0fdd73978a00198ac0"
+    ],
+    [
+     "replace",
+     82,
+     83,
+     85,
+     86,
+     "ab49b60123325111f738e3d6128fdc358969b8cbe88519d761ccc766ec588a2a",
+     "312878c7fbded92ee6312330d360ea0452a021cab619f4ffdbc909dea35f46a3"
+    ],
+    [
+     "equal",
+     83,
+     102,
+     86,
+     105,
+     "ea0b44ad442ca12fb1c85e0c866885c8399e568bf88fa4bb27e942bfbe42ffad",
+     "ea0b44ad442ca12fb1c85e0c866885c8399e568bf88fa4bb27e942bfbe42ffad"
+    ],
+    [
+     "replace",
+     102,
+     105,
+     105,
+     106,
+     "5e0b9902be8427704ce799e0517f811ca0a26288462dd166a6661d05fea98c7b",
+     "5f364b222a2fb26f63e7db3cbf8f6d2f576aca726661dc34c5b8cd0318fd7480"
+    ],
+    [
+     "equal",
+     105,
+     106,
+     106,
+     107,
+     "5948ae63386438955837f5c4461b41d4e1294b3d4202070730d83ceba688ed17",
+     "5948ae63386438955837f5c4461b41d4e1294b3d4202070730d83ceba688ed17"
+    ],
+    [
+     "replace",
+     106,
+     110,
+     107,
+     116,
+     "9f74a59e5e79c47698c0d9528503bd3614a627a70a9d83e1ea312a8a32315928",
+     "2cf798eafb9f457ea3e1181f5f8194387bb4f2eca2ca1bf696b24a9aec353c2f"
+    ],
+    [
+     "equal",
+     110,
+     111,
+     116,
+     117,
+     "23202be5e89c7609119124fee900355d4d7283ee1ebcc5a2a49ab6af212dac4d",
+     "23202be5e89c7609119124fee900355d4d7283ee1ebcc5a2a49ab6af212dac4d"
+    ],
+    [
+     "replace",
+     111,
+     112,
+     117,
+     118,
+     "65d9bca802ec32e53e32f891c70df0c9835df3bb8cb410abb68a2b1b9eff628c",
+     "f9f9656a52ba3de172729d87726bbbd8cc94f31e8c28ec6b6456e2345b6c78b5"
+    ],
+    [
+     "equal",
+     112,
+     188,
+     118,
+     194,
+     "9bc5f26fae0cb23d7fc40bd1ab66d13f45f8b3745c7c143b1ad9559ad6741cf5",
+     "9bc5f26fae0cb23d7fc40bd1ab66d13f45f8b3745c7c143b1ad9559ad6741cf5"
+    ],
+    [
+     "insert",
+     188,
+     188,
+     194,
+     196,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "32468188a76552324813db0401918bcef30112f970c8eab3598e2d8b63ef1364"
+    ],
+    [
+     "equal",
+     188,
+     191,
+     196,
+     199,
+     "982a60134614d53e8fed9574cdabf151fdce7056f648951335b410eb295f582a",
+     "982a60134614d53e8fed9574cdabf151fdce7056f648951335b410eb295f582a"
+    ],
+    [
+     "insert",
+     191,
+     191,
+     199,
+     206,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "cf4896f1eb7da64096c8e3958d895e187584799ec07c9d5514388f20dff1d5e3"
+    ],
+    [
+     "equal",
+     191,
+     201,
+     206,
+     216,
+     "da3937456d5eea970fe04d147906bbe3ebb956ae74f1d93aadb3aa2cbf838bf0",
+     "da3937456d5eea970fe04d147906bbe3ebb956ae74f1d93aadb3aa2cbf838bf0"
+    ],
+    [
+     "replace",
+     201,
+     203,
+     216,
+     217,
+     "3166ee7b672f89df6202cc1692a7d2a67b686c622e2b6976b0c96800a11a7f69",
+     "d66dda039e58ea0f734c6ac40a7a976c33e8ff0d410778a1bc234aa9d7293607"
+    ],
+    [
+     "equal",
+     203,
+     204,
+     217,
+     218,
+     "0417a48f8fdee08c3e77547ee6b0ac10f86a830495efd5f429815497283549ee",
+     "0417a48f8fdee08c3e77547ee6b0ac10f86a830495efd5f429815497283549ee"
+    ],
+    [
+     "replace",
+     204,
+     205,
+     218,
+     229,
+     "8c133f779c0f1e5702f40f803d3c2c3cc773b807b3744ed66db6b3880a7107c2",
+     "c3cad082547190873382014be92697d94d58f388ba1c8147b6858fd27b9c71de"
+    ],
+    [
+     "equal",
+     205,
+     224,
+     229,
+     248,
+     "761a27a859f61c8714e993f9fe5881bae5bcec723e72731a9927518e7a06748e",
+     "761a27a859f61c8714e993f9fe5881bae5bcec723e72731a9927518e7a06748e"
+    ],
+    [
+     "replace",
+     224,
+     225,
+     248,
+     250,
+     "c87a85c240f4032205ec531dada33a34569169e5c8a36b02cd7d4d4f18624934",
+     "c12fd42bd350b152f76b81ccdab8cd0f44831e31b0065513ac73ee8fc2d73240"
+    ],
+    [
+     "equal",
+     225,
+     235,
+     250,
+     260,
+     "b72f68e6a7396bbc89ff9318ab16d917ffeafb8572badea615eb5fb24bfdc88a",
+     "b72f68e6a7396bbc89ff9318ab16d917ffeafb8572badea615eb5fb24bfdc88a"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/run_notebooks.py",
+    "lines": 57,
+    "sha256": "ca3fb515fc45831092c0dd9ff9d4f173977a0f3491e61e05d4a76d7c405a8788"
+   },
+   "delivery": {
+    "name": "scripts/run_notebooks.py",
+    "lines": 57,
+    "sha256": "ca3fb515fc45831092c0dd9ff9d4f173977a0f3491e61e05d4a76d7c405a8788"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     57,
+     0,
+     57,
+     "ca3fb515fc45831092c0dd9ff9d4f173977a0f3491e61e05d4a76d7c405a8788",
+     "ca3fb515fc45831092c0dd9ff9d4f173977a0f3491e61e05d4a76d7c405a8788"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/verify_training_source.py",
+    "lines": 109,
+    "sha256": "627f559e48b2142814b8ff6fc87b1e393d5b422835be52dc981ace3910d13894"
+   },
+   "delivery": {
+    "name": "scripts/verify_training_source.py",
+    "lines": 109,
+    "sha256": "627f559e48b2142814b8ff6fc87b1e393d5b422835be52dc981ace3910d13894"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     109,
+     0,
+     109,
+     "627f559e48b2142814b8ff6fc87b1e393d5b422835be52dc981ace3910d13894",
+     "627f559e48b2142814b8ff6fc87b1e393d5b422835be52dc981ace3910d13894"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "scripts/zero_crossing.py",
+    "lines": 171,
+    "sha256": "69a8cf1ebaff9f3156cab561d5c8a49f3d6851930e7b2a626014876ec9a150d8"
+   },
+   "delivery": {
+    "name": "scripts/zero_crossing.py",
+    "lines": 171,
+    "sha256": "69a8cf1ebaff9f3156cab561d5c8a49f3d6851930e7b2a626014876ec9a150d8"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     171,
+     0,
+     171,
+     "69a8cf1ebaff9f3156cab561d5c8a49f3d6851930e7b2a626014876ec9a150d8",
+     "69a8cf1ebaff9f3156cab561d5c8a49f3d6851930e7b2a626014876ec9a150d8"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/__init__.py",
+    "lines": 1,
+    "sha256": "5925ecee9079f1d97dd5d082458a1f0a5bc955a8fe35dc0c189c69172ae48d96"
+   },
+   "delivery": {
+    "name": "tests/__init__.py",
+    "lines": 1,
+    "sha256": "5925ecee9079f1d97dd5d082458a1f0a5bc955a8fe35dc0c189c69172ae48d96"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     1,
+     0,
+     1,
+     "5925ecee9079f1d97dd5d082458a1f0a5bc955a8fe35dc0c189c69172ae48d96",
+     "5925ecee9079f1d97dd5d082458a1f0a5bc955a8fe35dc0c189c69172ae48d96"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_correction.py",
+    "lines": 181,
+    "sha256": "88c24e1653106be47ab497784e887589d0d4727a2a07b54e9f5232400b5c70a5"
+   },
+   "delivery": {
+    "name": "tests/test_correction.py",
+    "lines": 181,
+    "sha256": "88c24e1653106be47ab497784e887589d0d4727a2a07b54e9f5232400b5c70a5"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     181,
+     0,
+     181,
+     "88c24e1653106be47ab497784e887589d0d4727a2a07b54e9f5232400b5c70a5",
+     "88c24e1653106be47ab497784e887589d0d4727a2a07b54e9f5232400b5c70a5"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_hedging.py",
+    "lines": 258,
+    "sha256": "c5167e692f5e6dfeab8218186cb02504e7854c5fb8f987fead89c11634d24bf4"
+   },
+   "delivery": {
+    "name": "tests/test_hedging.py",
+    "lines": 258,
+    "sha256": "c5167e692f5e6dfeab8218186cb02504e7854c5fb8f987fead89c11634d24bf4"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     258,
+     0,
+     258,
+     "c5167e692f5e6dfeab8218186cb02504e7854c5fb8f987fead89c11634d24bf4",
+     "c5167e692f5e6dfeab8218186cb02504e7854c5fb8f987fead89c11634d24bf4"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_market.py",
+    "lines": 178,
+    "sha256": "b1697d828f14cceae0a2f23879810ca4472db8013572349fa19b1c4f7ebe0fdd"
+   },
+   "delivery": {
+    "name": "tests/test_market.py",
+    "lines": 178,
+    "sha256": "b1697d828f14cceae0a2f23879810ca4472db8013572349fa19b1c4f7ebe0fdd"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     178,
+     0,
+     178,
+     "b1697d828f14cceae0a2f23879810ca4472db8013572349fa19b1c4f7ebe0fdd",
+     "b1697d828f14cceae0a2f23879810ca4472db8013572349fa19b1c4f7ebe0fdd"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_market_sba.py",
+    "lines": 63,
+    "sha256": "c658d8d47a4004e74d056c8397501879568d43ab8f9c500c798dec24ac8f1b0d"
+   },
+   "delivery": {
+    "name": "tests/test_market_sba.py",
+    "lines": 63,
+    "sha256": "c658d8d47a4004e74d056c8397501879568d43ab8f9c500c798dec24ac8f1b0d"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     63,
+     0,
+     63,
+     "c658d8d47a4004e74d056c8397501879568d43ab8f9c500c798dec24ac8f1b0d",
+     "c658d8d47a4004e74d056c8397501879568d43ab8f9c500c798dec24ac8f1b0d"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_new_product.py",
+    "lines": 79,
+    "sha256": "772d70e2308c6bfc3f6a67e0fed023a2054e75c428b9e8404eea5789d914aa70"
+   },
+   "delivery": {
+    "name": "tests/test_new_product.py",
+    "lines": 79,
+    "sha256": "772d70e2308c6bfc3f6a67e0fed023a2054e75c428b9e8404eea5789d914aa70"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     79,
+     0,
+     79,
+     "772d70e2308c6bfc3f6a67e0fed023a2054e75c428b9e8404eea5789d914aa70",
+     "772d70e2308c6bfc3f6a67e0fed023a2054e75c428b9e8404eea5789d914aa70"
+    ]
+   ]
+  },
+  {
+   "source": null,
+   "delivery": {
+    "name": "tests/test_pipeline.py",
+    "lines": 167,
+    "sha256": "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     167,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_reading.py",
+    "lines": 65,
+    "sha256": "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af"
+   },
+   "delivery": {
+    "name": "tests/test_reading.py",
+    "lines": 65,
+    "sha256": "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     65,
+     0,
+     65,
+     "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af",
+     "70c1c7e0df4321c851e228df3b545e371be1d36621f1771c56515c9609f896af"
+    ]
+   ]
+  },
+  {
+   "source": null,
+   "delivery": {
+    "name": "tests/test_reference_resume.py",
+    "lines": 91,
+    "sha256": "c4f3b8a37cf8c63de384ca869674173d06989c124ebe9c16c69505f26ea15732"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     91,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "c4f3b8a37cf8c63de384ca869674173d06989c124ebe9c16c69505f26ea15732"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_repeat_replay.py",
+    "lines": 102,
+    "sha256": "2b32e7a566460c9420c93afbe679826fc00d2ae6b1f8e9134de3e11cdba77f75"
+   },
+   "delivery": {
+    "name": "tests/test_repeat_replay.py",
+    "lines": 102,
+    "sha256": "2b32e7a566460c9420c93afbe679826fc00d2ae6b1f8e9134de3e11cdba77f75"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     102,
+     0,
+     102,
+     "2b32e7a566460c9420c93afbe679826fc00d2ae6b1f8e9134de3e11cdba77f75",
+     "2b32e7a566460c9420c93afbe679826fc00d2ae6b1f8e9134de3e11cdba77f75"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_report.py",
+    "lines": 162,
+    "sha256": "9699932fe85c0045319b0d4dcb4c69ecc1034e386bcc2444b51cf85fb7b5e908"
+   },
+   "delivery": {
+    "name": "tests/test_report.py",
+    "lines": 162,
+    "sha256": "9699932fe85c0045319b0d4dcb4c69ecc1034e386bcc2444b51cf85fb7b5e908"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     162,
+     0,
+     162,
+     "9699932fe85c0045319b0d4dcb4c69ecc1034e386bcc2444b51cf85fb7b5e908",
+     "9699932fe85c0045319b0d4dcb4c69ecc1034e386bcc2444b51cf85fb7b5e908"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_samples.py",
+    "lines": 54,
+    "sha256": "6438f0d94107a3ebef0f07eec87a339b5d3af0bdadb0bb3623d67129d1ac5878"
+   },
+   "delivery": {
+    "name": "tests/test_samples.py",
+    "lines": 54,
+    "sha256": "6438f0d94107a3ebef0f07eec87a339b5d3af0bdadb0bb3623d67129d1ac5878"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     54,
+     0,
+     54,
+     "6438f0d94107a3ebef0f07eec87a339b5d3af0bdadb0bb3623d67129d1ac5878",
+     "6438f0d94107a3ebef0f07eec87a339b5d3af0bdadb0bb3623d67129d1ac5878"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_training.py",
+    "lines": 175,
+    "sha256": "da66ce1c860c35caabb43b5fe427e2b78bdc741cde271e07b044a4f26c0833af"
+   },
+   "delivery": {
+    "name": "tests/test_training.py",
+    "lines": 175,
+    "sha256": "da66ce1c860c35caabb43b5fe427e2b78bdc741cde271e07b044a4f26c0833af"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     175,
+     0,
+     175,
+     "da66ce1c860c35caabb43b5fe427e2b78bdc741cde271e07b044a4f26c0833af",
+     "da66ce1c860c35caabb43b5fe427e2b78bdc741cde271e07b044a4f26c0833af"
+    ]
+   ]
+  },
+  {
+   "source": {
+    "name": "tests/test_workflow.py",
+    "lines": 137,
+    "sha256": "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3"
+   },
+   "delivery": {
+    "name": "tests/test_workflow.py",
+    "lines": 137,
+    "sha256": "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3"
+   },
+   "status": "same",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "equal",
+     0,
+     137,
+     0,
+     137,
+     "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3",
+     "f56e4114f931c2b9ff4dc09cb21725771a304b84dc0c0f1897aa01d15d953af3"
+    ]
+   ]
+  }
+ ]
+}

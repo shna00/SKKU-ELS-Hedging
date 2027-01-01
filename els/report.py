@@ -151,14 +151,12 @@ def _scatter(books, idx, colors, *, reference_axes=False):
     return "".join(lines) + "</svg>"
 
 
-def _panel(books, title, gamma, lam, index, note="", *, reference_axes=False):
+def _summary(books, title, gamma, lam):
+    """성과표와 그림의 범위·표본 수를 같은 식으로 계산한다. 그림 없이도 호출할 수 있다."""
     if not math.isfinite(gamma) or gamma <= 0 or not math.isfinite(lam) or lam < 0:
         raise ValueError("γ는 양수, λ는 비음수여야 하며 두 값 모두 유한해야 합니다.")
     books = _align(books)
-    n = len(next(iter(books.values()))["path_id"])
     series = {k: b["discounted_pnl"] for k, b in books.items()}
-    colors = {k: COLORS.get(k, EXTRA_COLORS[j % len(EXTRA_COLORS)]) for j, k in enumerate(books)}
-    full = _dist(series, colors, _span(series.values()))
     active = {k: v for k, v in series.items() if k != "none"} or series
     zoom_label = "헤지 전략 확대" if len(active) < len(series) else "중심 확대"
     # 같은 축으로 상품을 비교하되, 다른 계약에서 창이 비면 해당 전략의 범위를 사용한다.
@@ -166,22 +164,46 @@ def _panel(books, title, gamma, lam, index, note="", *, reference_axes=False):
     if not any(np.any((lo <= v) & (v <= hi)) for v in active.values()):
         lo, hi = _span(active.values())
         zoom_label = "헤지 전략 범위" if len(active) < len(series) else "전략 범위"
-    zoom = _dist(active, colors, (lo, hi))
+    rows = []
+    for key, b in books.items():
+        s = metrics(b, gamma)
+        score = s["mse"]/7.9 + lam*s["he_cvar99"]/3.49
+        rows.append(dict(contract=title, strategy=key, gamma=gamma, lam=lam, **s,
+                         joint=score, zoom_low=lo, zoom_high=hi,
+                         below=int((series[key] < lo).sum()), above=int((series[key] > hi).sum())))
+    return books, rows, series, active, zoom_label
+
+
+def _panel(books, title, gamma, lam, index, note="", *, reference_axes=False, figures=None):
+    books, rows, series, active, zoom_label = _summary(books, title, gamma, lam)
+    n = rows[0]["paths"]
+    colors = {k: COLORS.get(k, EXTRA_COLORS[j % len(EXTRA_COLORS)]) for j, k in enumerate(books)}
+    full = _dist(series, colors, _span(series.values()))
+    zoom = _dist(active, colors, (rows[0]["zoom_low"], rows[0]["zoom_high"]))
     # 대규모 원장은 산점도만 동일한 고정 경로 부분집합으로 제한한다.
     idx = (np.arange(n) if n <= 10000 else
            np.sort(np.random.default_rng(20261224).choice(n, 10000, replace=False)))
     scatter = _scatter(books, idx, colors, reference_axes=reference_axes)
-    rows, legend, tails = [], [], []
-    for key, b in books.items():
-        s = metrics(b, gamma)
-        score = s["mse"]/7.9 + lam*s["he_cvar99"]/3.49
-        left = int((series[key] < lo).sum())
-        right = int((series[key] > hi).sum())
+    if figures is not None:
+        for stem, svg in (("terminal_scatter", scatter), ("pnl_distribution", zoom),
+                          ("pnl_distribution_full", full)):
+            keys = active if stem == "pnl_distribution" else books
+            legend = "".join(
+                f'<circle cx="{65+j*195}" cy="325" r="5" fill="{colors[k]}"/>'
+                f'<text x="{77+j*195}" y="329">{escape(LABELS.get(k, k))}</text>'
+                for j, k in enumerate(keys))
+            image = ('<svg xmlns="http://www.w3.org/2000/svg" width="650" height="345" '
+                     'viewBox="0 0 650 345"><style>text{font:12px sans-serif;fill:#253643}'
+                     'line{stroke:#d6e2ef}.zero{stroke:#7091b5;stroke-dasharray:3 3}</style>'
+                     '<rect width="650" height="345" fill="white"/>'
+                     + svg.replace('<svg ', '<svg width="650" height="310" ', 1) + legend + '</svg>')
+            atomic(figures / (stem + ".svg"), lambda f: f.write(image.encode("utf-8")))
+    legend, tails = [], []
+    for row in rows:
+        key, left, right = row["strategy"], row["below"], row["above"]
         name = escape(LABELS.get(key, key))
         marker = '<i class="hollow"></i>' if key == "none" else f'<i style="background:{colors[key]}"></i>'
         badge = f'<span>{marker}{name}</span>'
-        rows.append(dict(contract=title, strategy=key, gamma=gamma, lam=lam, **s,
-                         joint=score, zoom_low=lo, zoom_high=hi, below=left, above=right))
         legend.append(badge)
         if key in active:
             tails.append(f"{name} {left:,} / {right:,}")
@@ -343,11 +365,12 @@ def _overview(folder, sample, panels, rows):
     <p><a download="aggregate.csv" href="data:text/csv;base64,{encoded}">8종 요약 CSV</a></p></aside>"""
 
 
-def _write(folder, title, subtitle, panels, *, sample=None):
+def _write(folder, title, subtitle, panels, *, sample=None, figures=None, write_csv=True):
     folder = Path(folder)
     rows, content, links = [], [], []
     for i, (books, name, gamma, lam, note, issue) in enumerate(panels):
-        html, data, scatter, zoom = _panel(books, name, gamma, lam, i, note, reference_axes=bool(issue))
+        html, data, scatter, zoom = _panel(books, name, gamma, lam, i, note, reference_axes=bool(issue),
+                                           figures=figures)
         rows.extend(data)
         content.append(html)
         if issue:
@@ -381,12 +404,13 @@ def _write(folder, title, subtitle, panels, *, sample=None):
     점 하나는 한 경로입니다. 산점도만 최대 10,000개 경로를 고정 추출하고,
     성과표와 전체 분포에는 모든 경로를 반영합니다.</p></details>
 {"".join(content)}</main></body></html>"""
-    atomic(folder/"summary.csv", lambda f: f.write(table))
+    if write_csv:
+        atomic(folder/"summary.csv", lambda f: f.write(table))
     atomic(folder/"index.html", lambda f: f.write(doc.encode("utf-8")))
     return folder/"index.html"
 
 
-def make(books, folder, *, gamma=1., lam=1.15, title="ELS"):
+def make(books, folder, *, gamma=1., lam=1.15, title="ELS", figures=None, write_csv=True):
     """한 상품의 원장을 나란히 표시한다. 독립 실행 가능한 HTML을 저장하고 그 경로를 반환한다.
 
     books는 전략명을 키로 하고 REQUIRED의 항목을 갖는 1차원 배열 사전을 값으로 한다.
@@ -394,7 +418,7 @@ def make(books, folder, *, gamma=1., lam=1.15, title="ELS"):
     다르면 화면을 생성하지 않는다. γ와 λ는 해당 실험의 설정값으로 입력한다.
     """
     return _write(folder, title, "같은 시장 경로에서 정책별 할인 손익을 비교합니다.",
-                  [(books, title, gamma, lam, "", "")])
+                  [(books, title, gamma, lam, "", "")], figures=figures, write_csv=write_csv)
 
 
 def _reference_panels(sample):

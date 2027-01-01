@@ -6,6 +6,53 @@
 
 **[최신 코드와 실습 ZIP](https://github.com/shna00/SKKU-ELS-Hedging/archive/refs/heads/main.zip)** · [설치 순서](../docs/INSTALL.md) · [가격팀 연동 점검](../docs/PRICING_HANDOFF.md)
 
+## 새 상품을 실행할 때는 여기서 시작하세요
+
+**부모 성과만 필요하면 Stage 1에서 멈추세요.** 시간이 오래 걸리는 Weighted BGDH는 Stage 2를 직접 시작할 때만 실행됩니다. 표와 그림은 저장한 원장으로 다시 만들 수 있습니다.
+
+[단계별 실행과 중단 복구](../docs/STAGES.md) · [입력 파일 작성](../docs/INPUTS.md) · [기존 8종 결과만 재현](../docs/REPRODUCTION.md) · [분리 전후 검증](../validation/stages.md)
+
+| 실행 순서 | 계산하는 내용 | 확인할 파일 |
+|---|---|---|
+| **1 · Stage 1** | 가격 산출, 앵커와 5시드 Residual DH 학습, 무헤지·부모 평가 | `stage1/index.html`, `stage1/summary.csv` |
+| **2 · Stage 2** | 저장한 모델과 같은 외부 경로로 Weighted BGDH 교정 | `stage2/blocks/`, `stage2/orders/` |
+| **3 · 결과 종합과 시각화** | 세 전략의 성과표, 경로별 손익, 산점도, PnL 분포 | `report/index.html`, `report/summary.csv`, `report/figures/` |
+
+설치한 Python 환경에서 `MANIFEST.json`이 있는 폴더로 이동하세요. 먼저 **CPU 실습**으로 아래 한 줄씩 실행해 보세요. Windows 가상환경에서는 `python3` 대신 `python`을 사용합니다.
+
+~~~bash
+python3 -B -m scripts.pipeline stage1 examples/four_star.yaml --smoke --seed 20261230 --run runs/demo01
+python3 -B -m scripts.pipeline stage2 --run runs/demo01
+python3 -B -m scripts.pipeline report --run runs/demo01
+~~~
+
+`runs/demo01/report/index.html`을 여세요. 실습은 16경로 연결 확인용입니다. **정규 실험**은 [계약 파일 준비](../docs/QUICKSTART.md#2-새-상품-입력-파일-만들기) 후 아래 명령을 한 단계씩 실행하세요. `runs/product_01`은 프로그램이 만들 새 폴더입니다.
+
+~~~bash
+python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --full --device cuda:0 --run runs/product_01
+~~~
+
+`runs/product_01/stage1/index.html`에서 부모 결과를 확인하세요. 교정이 필요하면 다음 줄을 실행합니다.
+
+~~~bash
+python3 -B -m scripts.pipeline stage2 --run runs/product_01
+~~~
+
+교정이 끝나면 다음 줄로 최종 성과표와 그림을 만듭니다. 표만 필요하면 `report` 대신 `aggregate`, 집계 후 그림만 다시 그릴 때는 `plot`을 사용하세요.
+
+~~~bash
+python3 -B -m scripts.pipeline report --run runs/product_01
+~~~
+
+**중단과 재개**　Ctrl+C로 멈추고 프로세스 종료를 기다리세요. 서버를 다시 켰다면 같은 폴더에서 첫 줄로 상태를 확인하고, 중단된 단계가 있을 때만 두 번째 줄을 실행합니다.
+
+~~~bash
+python3 -B -m scripts.pipeline status --run runs/product_01
+python3 -B -m scripts.pipeline resume --run runs/product_01
+~~~
+
+`resume`은 마지막 저장 지점부터 해당 단계만 마칩니다. `stage1_done`이면 `stage2`, `stage2_done`이면 `report`를 직접 실행하세요. 보관할 때는 실행 폴더 전체를 복사하세요.
+
 ## [새 상품 실행 가이드 · 7단계 바로가기](../docs/QUICKSTART.md)
 
 **처음이라면 1~4단계부터 시작하세요.** 4스타 예제로 입력과 실행을 확인할 수 있습니다. 학습한 모델이 있다면 [7단계 일별 헤징](../docs/QUICKSTART.md#7-일별-헤징-수량-조회)으로 바로 이동하세요.

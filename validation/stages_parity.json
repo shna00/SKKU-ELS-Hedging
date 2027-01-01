@@ -1,0 +1,73 @@
+{
+  "baseline": "4be7d2f0ecf28c9fa18f90ca6f1435d2370417d2",
+  "seed": 20261230,
+  "profile": "smoke",
+  "comparisons": {
+    "two_star_cpu": {
+      "environment": {
+        "device": "cpu",
+        "torch": "2.9.1+cu130",
+        "numpy": "2.3.5",
+        "python": "3.12.10"
+      },
+      "paths": 16,
+      "inner_paths": 64,
+      "models": 6,
+      "model_tensors": 88,
+      "max_abs_weight_difference": 0,
+      "exact_training_and_calibration": true,
+      "exact_block_and_aggregate_arrays": 33,
+      "max_abs_ledger_difference": 0,
+      "report_byte_identical": true,
+      "report_sha256": {
+        "summary.csv": "c696afb8df3dff84957eef728d81de85b56b5d2bf7d661b6358f932cfe464322",
+        "index.html": "f7b2a00be65c3ce4aba6af92d33084ad903dc32b02743230e070eb260c1ee3ab",
+        "metrics.json": "385a39ca59f6758c790b5d019ff2b5be81b16ffa9b9ea4d48f731245888c13de"
+      }
+    },
+    "four_star_cpu": {
+      "environment": {
+        "device": "cpu",
+        "torch": "2.9.1+cu130",
+        "numpy": "2.3.5",
+        "python": "3.12.10"
+      },
+      "paths": 16,
+      "inner_paths": 64,
+      "models": 6,
+      "model_tensors": 88,
+      "max_abs_weight_difference": 0,
+      "exact_training_and_calibration": true,
+      "exact_block_and_aggregate_arrays": 33,
+      "max_abs_ledger_difference": 0,
+      "report_byte_identical": true,
+      "report_sha256": {
+        "summary.csv": "c03fc2719b89340acac72150ceb2525ba123a733595dd82db9f59653e3a584e2",
+        "index.html": "6356a163a26c6339e4a929a30b5fffe8a03ebfbaf7e4557017f5c2af6292104a",
+        "metrics.json": "9e91b30b457ee33386d9772774ce86864acb70c089fc2706272a2a82132c8be7"
+      }
+    },
+    "four_star_cuda": {
+      "environment": {
+        "device": "cuda:0",
+        "torch": "2.9.1+cu128",
+        "numpy": "2.3.0",
+        "python": "3.11.18"
+      },
+      "paths": 16,
+      "inner_paths": 64,
+      "models": 6,
+      "model_tensors": 88,
+      "max_abs_weight_difference": 0,
+      "exact_training_and_calibration": true,
+      "exact_block_and_aggregate_arrays": 33,
+      "max_abs_ledger_difference": 0,
+      "report_byte_identical": true,
+      "report_sha256": {
+        "summary.csv": "44ce334ea2935507ed069ba4939d906842f1a5cb917d58aa275d5a539a605e52",
+        "index.html": "af29dde181d86ada64f526603d58ebab666a2d07bedcc4ec844872153e5b3068",
+        "metrics.json": "c1a35ca843760000027d1d50ac53bdb5dbfd629325192eb77310123cbca5321f"
+      }
+    }
+  }
+}
