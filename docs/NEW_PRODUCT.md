@@ -1,6 +1,6 @@
 # 새 계약 한 건을 처음부터 학습하고 평가하기
 
-**지울 파일은 없습니다.** 계약과 발행 시점의 시장 정보를 YAML 한 파일에 작성하세요. 처음 학습할 때는 새 폴더를 정하고, 이후 교정·집계·시각화·복구에는 같은 `--run` 폴더를 사용합니다. `--seed`를 생략하면 컴퓨터가 실행마다 새 난수를 뽑고 마스터 시드를 기록합니다. 사전에 산출한 프리미엄이나 훈련된 앵커, 잔차망, 교정 임계값을 준비할 필요가 없습니다.
+**지울 파일은 없습니다.** 계약과 발행 시점의 시장 정보를 YAML 한 파일에 작성하세요. 처음에는 아직 없는 폴더를 정하고, 이후 교정·집계·시각화·복구에는 같은 `--run` 폴더를 사용합니다. `--seed`를 생략하면 새 실험을 만들 때 마스터 시드를 한 번 뽑아 기록합니다. 사전에 산출한 프리미엄이나 훈련된 앵커, 잔차망, 교정 임계값을 준비할 필요가 없습니다.
 
 | 하려는 일 | 실행 방법 | 결과가 의미하는 것 |
 |---|---|---|
@@ -14,12 +14,10 @@
 [설치 안내](INSTALL.md)에 따라 환경을 준비하고, 환경을 활성화한 터미널에서 `requirements.txt`가 보이는 폴더로 이동합니다. 다음은 CPU용 명령입니다.
 
 ~~~console
-python3 -B -m scripts.pipeline stage1 examples/two_star.yaml --smoke --run runs/fresh_demo
-python3 -B -m scripts.pipeline stage2 --run runs/fresh_demo
-python3 -B -m scripts.pipeline report --run runs/fresh_demo
+python3 -B -m scripts.pipeline all examples/two_star.yaml --smoke --run runs/fresh_demo
 ~~~
 
-첫 명령이 끝나면 `runs/fresh_demo/stage1/index.html`에 무헤지(`none`)와 잔차망 5개를 합친 부모(`ens`)의 성과가 나옵니다. 둘째 명령으로 교정(`weighted`)을 실행하고 셋째 명령을 마치면 `runs/fresh_demo/report/index.html`에 세 전략의 손익이 함께 표시됩니다.
+`all`은 먼저 `runs/fresh_demo/stage1/index.html`에 무헤지(`none`)와 잔차망 5개를 합친 부모(`ens`)의 성과를 저장합니다. 이어서 교정(`weighted`)을 실행하고 `runs/fresh_demo/report/index.html`에 세 전략의 손익을 함께 표시합니다.
 
 **이 시험은 실행 확인용입니다.** 16경로에서 99% 꼬리손실은 가장 나쁜 한 경로에 좌우됩니다. 4스타 리자드 예제의 입력·결과·일별 헤징도 확인하려면 [새 상품 실행 가이드](QUICKSTART.md)를 따라가세요.
 
@@ -33,7 +31,19 @@ python3 -B -m scripts.pipeline report --run runs/fresh_demo
 - `trading`에는 편도 비용을 bp 단위로, 한도는 자산별 보유량으로 둡니다. 3bp이면 `3`을 씁니다. 체결 규칙은 관측 당일 종가입니다. `training.lambda`는 잔차망과 교정에서 사용하는 공동 점수의 가중치입니다.
 - 지원하지 않는 약관을 생략하면 다른 상품을 평가하게 됩니다. 정상·손실·조기상환·녹인·리자드 경로의 지급일과 지급액을 먼저 검산하세요.
 
-**Stage 1을 먼저 실행합니다.** CUDA GPU가 있다면 아래 명령을 사용하세요. CPU만 사용할 경우 `--device cpu`로 변경할 수 있습니다. 장기 계약에서 정규 계산은 오래 걸립니다.
+**한 번에 실행하거나 단계별로 실행하는 방법 중 하나를 선택합니다.** 두 방법 모두 새 실험을 만듭니다. CUDA GPU가 없다면 `--device cpu`로 변경할 수 있습니다. 장기 계약에서 정규 계산은 오래 걸립니다.
+
+**한 번에 보고서까지 실행할 때** 아래 명령만 사용하세요.
+
+~~~console
+python3 -B -m scripts.pipeline all runs/my_product.yaml --run runs/product_01 --full --device cuda:0
+~~~
+
+부모 학습·평가 → 교정 → 집계 → 시각화가 자동으로 이어집니다. 교정 중에는 `stage1/index.html`에서 부모 성과를 먼저 확인할 수 있습니다. 완료 후 `runs/product_01/report/index.html`을 여세요.
+
+장치 하나를 지정하면 학습과 교정에 같은 장치를 씁니다. 교정만 여러 GPU에 나누려면 위 명령에 `--devices cuda:0 cuda:1`을 추가합니다. `--device` 없이 `--devices`만 지정한 경우에는 첫 번째 GPU에서 학습합니다. 평가 경로 수와 묶음 크기 등 계산 옵션은 `all`과 `stage1`에서 동일하게 지정할 수 있습니다. [장치와 계산 설정](STAGES.md)
+
+**부모 평가 후 멈추려면** 위 `all` 대신 아래 `stage1`으로 시작하세요.
 
 ~~~console
 python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --run runs/product_01 --full --device cuda:0
@@ -47,7 +57,7 @@ python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --run runs/product_01
 python3 -B -m scripts.pipeline stage2 --run runs/product_01
 ~~~
 
-**최종 보고서를 만들 때** 아래 명령을 사용합니다. 저장한 결과를 읽기 때문에 학습과 교정 계산이 다시 시작되지 않습니다.
+**최종 보고서를 만들 때** 아래 명령을 사용합니다. `all` 완료 후에도 보고서 전체 또는 아래의 집계·시각화 중 원하는 부분만 다시 만들 수 있습니다. 저장한 결과를 읽기 때문에 학습과 교정 계산이 다시 시작되지 않습니다.
 
 ~~~console
 python3 -B -m scripts.pipeline report --run runs/product_01
@@ -69,7 +79,13 @@ python3 -B -m scripts.pipeline status --run runs/product_01
 python3 -B -m scripts.pipeline resume --run runs/product_01
 ~~~
 
-`status`로 중단된 단계를 확인한 뒤 `resume`으로 그 단계만 재개합니다. 학습은 첫 갱신 후, 통상 25회 갱신마다, 검증 시점 등에 저장합니다. 교정은 외부 16경로 묶음이 끝날 때마다 저장하며 진행 중인 묶음에서도 8거래일마다 주문을 기록합니다. 마지막 기록 이후 미저장 구간은 다시 계산할 수 있습니다. Stage 1이 정상 종료된 뒤에는 `stage2`를, Stage 2가 정상 종료된 뒤에는 `report`를 사용하세요. 새 계약이나 다른 난수로 다시 시작할 때는 다른 실행 폴더를 정합니다. [상태와 저장 파일 설명](STAGES.md)
+첫 줄로 상태를 확인하고 중단된 경우에만 둘째 줄을 실행합니다. `resume`은 중단한 명령에 따라 다음 범위까지 이어갑니다.
+
+- `all`로 시작했다면 남은 계산을 마치고 보고서까지 만듭니다.
+- `stage1`이나 `stage2`를 따로 시작했다면 해당 단계만 마칩니다. 완료한 단계에 따라 다음 명령인 `stage2` 또는 `report`를 직접 실행하세요.
+- `report`를 실행했다면 집계와 시각화 중 남은 작업을 마칩니다.
+
+학습은 첫 갱신 후, 통상 25회 갱신마다, 검증 시점 등에 저장합니다. 정규 교정은 기본 16경로 묶음이 끝날 때마다 저장하며 진행 중인 묶음에서도 주문 결정 8회마다 기록합니다. 마지막 기록 이후 미저장 구간은 다시 계산할 수 있습니다. 새 계약이나 다른 난수로 다시 시작할 때는 다른 실행 폴더를 정합니다. [상태와 저장 파일 설명](STAGES.md)
 
 ## 3. 계산 순서와 예산
 
@@ -93,7 +109,7 @@ python3 -B -m scripts.pipeline resume --run runs/product_01
 
 | 새 결과 폴더 안의 파일 | 용도 |
 |---|---|
-| `contract.yaml`, `run.json` | 입력 사본, 입력 해시, 마스터·단계별 시드, 경로 수, 환경, 실행 상태 |
+| `contract.yaml`, `plan.json`, `run.json` | 입력 사본, 입력 해시, 마스터·단계별 시드, 경로 수, 환경, 실행 상태 |
 | `model/issuance_price.json` | 발행 프리미엄과 MC 표준오차 |
 | `model/training.json`, `model/anchor/`, `model/r숫자/` | 학습 조건, 앵커와 5개 잔차망의 가중치·검증 이력 |
 | `model/thresholds.json`, `model/u.npy`, `model/gate_u.npy` | 두 임계값과 계산 원장 |
@@ -107,9 +123,7 @@ python3 -B -m scripts.pipeline resume --run runs/product_01
 중간에 다시 시작할 수 있도록 **실행 폴더 전체**를 보관합니다. 별도의 폴더에서 처음부터 같은 난수로 반복하려면 `run.json`에서 `master_seed` 숫자를 확인하세요. 아래 예시는 1절의 CPU 실습을 다시 계산하는 방법입니다. `12345`를 실제 시드로 바꾸고 같은 코드·환경·계산 예산을 사용하세요.
 
 ~~~console
-python3 -B -m scripts.pipeline stage1 runs/fresh_demo/contract.yaml --smoke --seed 12345 --run runs/fresh_replay
-python3 -B -m scripts.pipeline stage2 --run runs/fresh_replay
-python3 -B -m scripts.pipeline report --run runs/fresh_replay
+python3 -B -m scripts.pipeline all runs/fresh_demo/contract.yaml --smoke --seed 12345 --run runs/fresh_replay
 ~~~
 
 시드를 생략하면 새 63비트 정수를 뽑습니다. 지정할 때는 0 이상 2⁶³ 미만의 정수를 사용합니다. 같은 시드라도 GPU 기종이나 라이브러리의 연산 순서가 다르면 작은 수치 차이가 생길 수 있습니다. JSON에서 긴 정수를 복사할 때는 소수점으로 반올림하는 표 계산 프로그램을 피하세요.
@@ -125,9 +139,7 @@ New-Item -ItemType Directory -Path $dest | Out-Null
 Copy-Item -LiteralPath els,scripts,examples -Destination $dest -Recurse
 Copy-Item -LiteralPath requirements.txt,requirements-tested.txt -Destination $dest
 Set-Location -LiteralPath $dest
-python -B -m scripts.pipeline stage1 examples/four_star.yaml --smoke --run runs/fresh_four
-python -B -m scripts.pipeline stage2 --run runs/fresh_four
-python -B -m scripts.pipeline report --run runs/fresh_four
+python -B -m scripts.pipeline all examples/four_star.yaml --smoke --run runs/fresh_four
 ~~~
 
 이 폴더에서 배포본 전체 지문 검사나 대표상품 재현은 할 수 없습니다. 예제 YAML 대신 직접 작성한 계약을 사용하세요. 새 출력을 만들 때 앵커 가중치만 지우거나 임계값 파일만 지우지 마세요. 같은 실험에 속한 가중치·검증 표본·체크포인트는 한 폴더에 같이 보관합니다.
@@ -148,7 +160,7 @@ python -B -m scripts.pipeline report --run runs/fresh_four
 
 기존 `scripts.new_product`는 가격 산출부터 교정 및 시각화까지 한 번에 실행해 `evaluation/index.html`, `evaluation/summary.csv`, `evaluation/metrics.json`을 저장합니다. `evaluation/simulation.json`과 `evaluation/blocks/`에는 시험 설정과 손익 원장이 있습니다. `run.json`의 `status`가 `complete`이면 정상 종료입니다.
 
-아래 예제는 각각 독립된 일괄 실행입니다. `--output`에는 아직 존재하지 않는 새 폴더가 필요합니다. 이 명령은 기존 폴더를 자동으로 재개하지 않으므로 장시간 계산은 2절의 단계별 절차를 권합니다.
+아래 예제는 각각 독립된 일괄 실행입니다. `--output`에는 아직 존재하지 않는 새 폴더가 필요합니다. 이 명령은 기존 폴더를 자동으로 재개하지 않으므로 새 실험에는 2절의 `scripts.pipeline all` 또는 단계별 절차를 권합니다.
 
 ~~~console
 python -B -m scripts.new_product examples/two_star.yaml --smoke --output runs/legacy_demo

@@ -12,17 +12,17 @@
   "delivery_sha256"
  ],
  "counts": {
-  "spans": 136,
+  "spans": 137,
   "source_lines": 7448,
-  "delivery_lines": 8451,
+  "delivery_lines": 8682,
   "same": 48,
   "changed": 3,
-  "delivery_only": 7,
+  "delivery_only": 8,
   "source_files": 51,
-  "delivery_files": 58,
+  "delivery_files": 59,
   "matching_raw_lines": 7404,
   "source_nonmatching_lines": 44,
-  "delivery_nonmatching_lines": 1047
+  "delivery_nonmatching_lines": 1278
  },
  "files": [
   {
@@ -1360,8 +1360,8 @@
    "source": null,
    "delivery": {
     "name": "scripts/pipeline.py",
-    "lines": 213,
-    "sha256": "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+    "lines": 282,
+    "sha256": "b4030c7ef765422e9c40b898af4a9096fa9fd8f62fa60c99168f15fb1587cd90"
    },
    "status": "delivery_only",
    "role": "같은 경로의 Python 원본과 수정본 비교",
@@ -1371,9 +1371,9 @@
      0,
      0,
      0,
-     213,
+     282,
      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-     "0b4d4dd9491d5300ed5f35f1d6d1d31bce77ef08016a5438130be17bf88fb157"
+     "b4030c7ef765422e9c40b898af4a9096fa9fd8f62fa60c99168f15fb1587cd90"
     ]
    ]
   },
@@ -1833,6 +1833,27 @@
    ]
   },
   {
+   "source": null,
+   "delivery": {
+    "name": "tests/test_all.py",
+    "lines": 131,
+    "sha256": "b3252f99c2aace4b92ce8511c1dc3aa134c417c1537b644ae61f40a5d0029130"
+   },
+   "status": "delivery_only",
+   "role": "같은 경로의 Python 원본과 수정본 비교",
+   "spans": [
+    [
+     "insert",
+     0,
+     0,
+     0,
+     131,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "b3252f99c2aace4b92ce8511c1dc3aa134c417c1537b644ae61f40a5d0029130"
+    ]
+   ]
+  },
+  {
    "source": {
     "name": "tests/test_correction.py",
     "lines": 181,
@@ -1961,8 +1982,8 @@
    "source": null,
    "delivery": {
     "name": "tests/test_pipeline.py",
-    "lines": 167,
-    "sha256": "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+    "lines": 198,
+    "sha256": "a70267ee9bf531adb8152f8ff8184a13b092e4e4beb65241452620c06596a2bc"
    },
    "status": "delivery_only",
    "role": "같은 경로의 Python 원본과 수정본 비교",
@@ -1972,9 +1993,9 @@
      0,
      0,
      0,
-     167,
+     198,
      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-     "f361a8811abbfd9bbfa12c7257820d398509d8fb668359cc1d7d37fe77f08cd2"
+     "a70267ee9bf531adb8152f8ff8184a13b092e4e4beb65241452620c06596a2bc"
     ]
    ]
   },

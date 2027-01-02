@@ -1,0 +1,99 @@
+{
+  "baseline": "5d5c1f76867b0e0bde49be6056f0663b5418b12c",
+  "prior_commands": [
+    "stage1",
+    "stage2",
+    "report"
+  ],
+  "candidate_command": "all",
+  "seed": 20261230,
+  "profile": "smoke",
+  "outer_paths": 16,
+  "inner_paths": 64,
+  "comparisons": {
+    "two_star_cpu": {
+      "environment": {
+        "python": "3.12.10",
+        "torch": "2.9.1+cu130",
+        "numpy": "2.3.5",
+        "device": "cpu"
+      },
+      "passed": true,
+      "models": 6,
+      "tensor_count": 88,
+      "max_abs_weight_difference": 0,
+      "exact_training_calibration_and_same_price": true,
+      "identical_frozen_shocks": true,
+      "frozen_shock_shape": [
+        16,
+        9,
+        2
+      ],
+      "absolute_max_path_difference": 0,
+      "arrays_identical": {
+        "stage1/blocks/*.npz": 22,
+        "stage2/blocks/*.npz": 11,
+        "stage2/orders/*/*.npz": 10,
+        "report/ledger.npz": 33
+      },
+      "identical_report_files": 10,
+      "reports_manifest_digest": "5808692b2cf75c92bbf153bf55282ef403e004016e2e4150103a54edcc58df14"
+    },
+    "four_star_cpu": {
+      "environment": {
+        "python": "3.12.10",
+        "torch": "2.9.1+cu130",
+        "numpy": "2.3.5",
+        "device": "cpu"
+      },
+      "passed": true,
+      "models": 6,
+      "tensor_count": 88,
+      "max_abs_weight_difference": 0,
+      "exact_training_calibration_and_same_price": true,
+      "identical_frozen_shocks": true,
+      "frozen_shock_shape": [
+        16,
+        9,
+        4
+      ],
+      "absolute_max_path_difference": 0,
+      "arrays_identical": {
+        "stage1/blocks/*.npz": 22,
+        "stage2/blocks/*.npz": 11,
+        "stage2/orders/*/*.npz": 10,
+        "report/ledger.npz": 33
+      },
+      "identical_report_files": 10,
+      "reports_manifest_digest": "f9bbc6b7dbb2540b5098c46889696cf6fef6f69d97a0201bb268058f5d50b018"
+    },
+    "four_star_cuda": {
+      "environment": {
+        "python": "3.11.18",
+        "torch": "2.9.1+cu128",
+        "numpy": "2.3.0",
+        "device": "cuda:0"
+      },
+      "passed": true,
+      "models": 6,
+      "tensor_count": 88,
+      "max_abs_weight_difference": 0,
+      "exact_training_calibration_and_same_price": true,
+      "identical_frozen_shocks": true,
+      "frozen_shock_shape": [
+        16,
+        9,
+        4
+      ],
+      "absolute_max_path_difference": 0,
+      "arrays_identical": {
+        "stage1/blocks/*.npz": 22,
+        "stage2/blocks/*.npz": 11,
+        "stage2/orders/*/*.npz": 10,
+        "report/ledger.npz": 33
+      },
+      "identical_report_files": 10,
+      "reports_manifest_digest": "46cbf9b8e7e892c38f7716168cf41af19d8b2f88d12e217ab3e3b10a1d8a850a"
+    }
+  }
+}

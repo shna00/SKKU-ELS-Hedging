@@ -9,13 +9,15 @@ summary{cursor:pointer;color:#075da2;font-weight:600}details[open] summary{margi
 h3{margin:20px 0 5px;font-size:17px}p{margin:8px 0}
 </style><header><div class="wrap"><small>SKKU MLFE LAB &nbsp; / &nbsp; TECHNOLOGY TRANSFER &nbsp; / &nbsp; 실습 및 결과</small><h1>ELS 헤징 의사결정 시스템</h1>
 <p>발행조건과 시장을 입력하고, 헤지 수량을 결정하고, 상환까지 손익을 기록합니다.</p>
-<nav><a href="docs/STAGES.html">단계별 실행과 중단 복구 →</a><a href="docs/QUICKSTART.html">새 상품 입력 실습</a>
+<nav><a href="docs/STAGES.html">일괄·단계별 실행과 복구 →</a><a href="docs/QUICKSTART.html">새 상품 입력 실습</a>
 <a href="results/reference/combined/index.html">누적 2,000경로 성과와 그림 →</a>
 <a href="#notebooks">실습 노트 12개</a><a href="docs/REPRODUCTION.md">재현 절차</a>
 <a href="docs/NEW_PRODUCT.md">새 상품 적용</a><a href="docs/PRICING_HANDOFF.md">가격팀 연동</a>
 <a href="README.md">실행 안내서</a></nav></div></header><main>
 <section id="stages"><h2>새 상품은 어디까지 실행하면 될까요?</h2>
-<p>부모 성과만 확인하려면 첫 단계에서 마치세요. 각 단계는 명령을 실행할 때만 시작합니다.</p>
+<p><b>한 번에 실행</b>하려면 <code>all</code>을 사용하세요. 부모 성과를 검토한 뒤 교정하려면 <code>stage1</code>부터 한 단계씩 실행합니다.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">python3 -B -m scripts.pipeline all examples/four_star.yaml --smoke --seed 20261230 --run runs/demo01</pre>
+<p>설치 확인용 예제입니다. 완료하면 <code>runs/demo01/report/index.html</code>을 여세요. 중단한 경우 같은 폴더로 <code>status</code>를 확인한 뒤 <code>resume</code>을 실행하세요.</p>
 <div class="box"><table><thead><tr><th>순서</th><th>실행 내용</th><th>결과 위치</th></tr></thead><tbody>
 <tr><th>1 · stage1</th><td>가격 산출, 부모 학습, 무헤지와 부모 평가</td><td>stage1/index.html</td></tr>
 <tr><th>2 · stage2</th><td>같은 외부 경로에서 Weighted BGDH만 계산</td><td>stage2/blocks/</td></tr>

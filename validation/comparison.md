@@ -10,8 +10,8 @@
 
 | 연구본 | 원본 파일 / 행 | 배포 파일 / 행 | 일치 본문 행 | 비교 구간 | 양쪽 누락 |
 |---|---:|---:|---:|---:|---:|
-| els8_ensemble_20261224 | 38 / 4,842 | 58 / 8,451 | 1,515 | 643 | 0 |
-| els8_repeat_20261227 | 36 / 4,863 | 58 / 8,451 | 1,494 | 617 | 0 |
+| els8_ensemble_20261224 | 38 / 4,842 | 59 / 8,682 | 1,515 | 644 | 0 |
+| els8_repeat_20261227 | 36 / 4,863 | 59 / 8,682 | 1,494 | 618 | 0 |
 
 배포본에서 `python -B scripts/compare_sources.py --verify`로 배포 소스의 파일·구간 지문과 양쪽 행 번호를 다시 검사할 수 있습니다. [구간별 원본·배포본 지문](comparison.json)은 각 행 범위를 0부터 시작하고 끝 번호를 제외하는 파이썬 슬라이스로 표시합니다. 원본 연구 코드는 포함하지 않았습니다.
 
@@ -72,7 +72,7 @@
 | — | scripts/export_contracts.py | 배포본 전용 | 0 | 48 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/issue_actions.py | 배포본 전용 | 0 | 58 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/new_product.py | 배포본 전용 | 0 | 122 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
-| — | scripts/pipeline.py | 배포본 전용 | 0 | 213 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | scripts/pipeline.py | 배포본 전용 | 0 | 282 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/prices.py | 배포본 전용 | 0 | 22 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/rebuild_samples.py | 배포본 전용 | 0 | 145 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/reference_blocks.py | 배포본 전용 | 0 | 74 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
@@ -80,12 +80,13 @@
 | — | scripts/run_notebooks.py | 배포본 전용 | 0 | 57 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/zero_crossing.py | 배포본 전용 | 0 | 171 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | tests/__init__.py | 배포본 전용 | 0 | 1 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_all.py | 배포본 전용 | 0 | 131 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_correction.py | 배포본 전용 | 0 | 181 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_hedging.py | 배포본 전용 | 0 | 258 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_market.py | 배포본 전용 | 0 | 178 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_market_sba.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_new_product.py | 배포본 전용 | 0 | 79 | 0 | 이관 모듈 회귀검사 |
-| — | tests/test_pipeline.py | 배포본 전용 | 0 | 167 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_pipeline.py | 배포본 전용 | 0 | 198 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_reading.py | 배포본 전용 | 0 | 65 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_reference_resume.py | 배포본 전용 | 0 | 91 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_repeat_replay.py | 배포본 전용 | 0 | 102 | 0 | 이관 모듈 회귀검사 |
@@ -151,7 +152,7 @@
 | — | scripts/export_contracts.py | 배포본 전용 | 0 | 48 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/issue_actions.py | 배포본 전용 | 0 | 58 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/new_product.py | 배포본 전용 | 0 | 122 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
-| — | scripts/pipeline.py | 배포본 전용 | 0 | 213 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
+| — | scripts/pipeline.py | 배포본 전용 | 0 | 282 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/prices.py | 배포본 전용 | 0 | 22 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/rebuild_samples.py | 배포본 전용 | 0 | 145 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/reference_blocks.py | 배포본 전용 | 0 | 74 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
@@ -159,12 +160,13 @@
 | — | scripts/run_notebooks.py | 배포본 전용 | 0 | 57 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | scripts/zero_crossing.py | 배포본 전용 | 0 | 171 | 0 | 이관 패키지에 추가한 모듈·교육용 실행 도구 |
 | — | tests/__init__.py | 배포본 전용 | 0 | 1 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_all.py | 배포본 전용 | 0 | 131 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_correction.py | 배포본 전용 | 0 | 181 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_hedging.py | 배포본 전용 | 0 | 258 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_market.py | 배포본 전용 | 0 | 178 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_market_sba.py | 배포본 전용 | 0 | 63 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_new_product.py | 배포본 전용 | 0 | 79 | 0 | 이관 모듈 회귀검사 |
-| — | tests/test_pipeline.py | 배포본 전용 | 0 | 167 | 0 | 이관 모듈 회귀검사 |
+| — | tests/test_pipeline.py | 배포본 전용 | 0 | 198 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_reading.py | 배포본 전용 | 0 | 65 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_reference_resume.py | 배포본 전용 | 0 | 91 | 0 | 이관 모듈 회귀검사 |
 | — | tests/test_repeat_replay.py | 배포본 전용 | 0 | 102 | 0 | 이관 모듈 회귀검사 |

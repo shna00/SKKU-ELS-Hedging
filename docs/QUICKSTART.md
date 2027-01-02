@@ -4,6 +4,7 @@
 
 | 하려는 일 | 입력할 곳 | 결과를 볼 곳 |
 |---|---|---|
+| 학습부터 보고서까지 자동 실행 | 5단계의 `all` 실행 | `runs/product_01/report/index.html` |
 | 상품 등록·부모 학습 | `runs/my_product.yaml`을 준비한 뒤 5단계의 Stage 1 실행 | `runs/product_01/stage1/index.html` |
 | 교정 실행 | 5단계의 Stage 2 실행 | `runs/product_01/stage2/blocks/` |
 | 성과표와 손익 그림 | 6단계의 `report` 실행 | `runs/product_01/report/index.html` |
@@ -76,12 +77,10 @@ training:
 
 ## 4. 소규모 실행 확인
 
-CPU에서 짧은 교육용 계약으로 확인합니다. 3단계에서 실제 장기 상품으로 바꿨다면 첫 명령의 `runs/my_product.yaml` 자리에 `examples/four_star.yaml`을 사용하세요. 아래 명령은 한 줄씩 실행하고, 성공한 뒤 다음 줄로 넘어갑니다.
+CPU에서 짧은 교육용 계약으로 확인합니다. 3단계에서 실제 장기 상품으로 바꿨다면 아래 명령의 `runs/my_product.yaml` 자리에 `examples/four_star.yaml`을 사용하세요. `all`은 학습과 교정을 거쳐 보고서까지 만듭니다.
 
 ```bash
-python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --smoke --run runs/product_test_01
-python3 -B -m scripts.pipeline stage2 --run runs/product_test_01
-python3 -B -m scripts.pipeline report --run runs/product_test_01
+python3 -B -m scripts.pipeline all runs/my_product.yaml --smoke --run runs/product_test_01
 ```
 
 `runs/product_test_01/report/index.html`에 무헤지·부모·교정의 세 행이 표시되면 연결 확인이 끝납니다. 이 예제는 16경로로 실행하므로 성능을 판단할 때는 5단계를 사용하세요.
@@ -90,14 +89,29 @@ python3 -B -m scripts.pipeline report --run runs/product_test_01
 
 ## 5. 정규 학습과 평가 실행
 
-**Stage 1에서 부모를 먼저 평가하고 종료합니다.** `cuda:0`은 현재 프로세스에서 보이는 첫 번째 GPU입니다. 사용 가능한 GPU를 확인한 뒤 실행하세요.
+**아래 두 방식 중 하나만 선택하세요.** `cuda:0`은 현재 프로세스에서 보이는 첫 번째 GPU입니다. `all`과 `stage1`은 새 폴더에서 시작하며, `--seed`를 생략하면 새 마스터 시드를 뽑아 기록합니다. 시드를 직접 정하려면 첫 명령에 `--seed 20261230`처럼 정수를 추가하세요.
+
+**방법 A · 한 번에 보고서까지 만들기**
+
+```bash
+python3 -B -m scripts.pipeline all runs/my_product.yaml \
+  --run runs/product_01 --full --device cuda:0
+```
+
+이 명령을 실행했다면 아래 방법 B는 건너뜁니다. Stage 1이 끝나는 대로 `runs/product_01/stage1/index.html`에서 부모 성과를 확인할 수 있습니다. 이후 교정과 보고서 생성이 자동으로 이어집니다.
+
+GPU 두 장으로 교정을 나눠 계산하려면 위 명령 끝에 `--devices cuda:0 cuda:1`을 추가하세요. 부모 학습에는 `--device`에 지정한 한 장을 씁니다. `--devices`만 지정하면 목록의 첫 장에서 학습합니다.
+
+**방법 B · 부모 결과를 확인한 뒤 직접 교정 시작하기**
+
+아래 명령은 Stage 1에서 부모를 평가하고 종료합니다.
 
 ```bash
 python3 -B -m scripts.pipeline stage1 runs/my_product.yaml \
   --run runs/product_01 --full --device cuda:0
 ```
 
-발행일 프리미엄을 MC 262,144경로로 계산한 뒤 최소분산 앵커와 잔차망 5개를 학습합니다. 앙상블의 교정 임계값도 이때 정합니다. `--seed`를 생략하면 새 마스터 시드를 뽑아 기록합니다. 시드를 직접 고르려면 첫 명령에 `--seed 20261230`처럼 정수를 추가하세요. 같은 난수로 처음부터 반복할 때는 기록된 마스터 시드와 새 폴더를 사용합니다.
+두 방식 모두 Stage 1에서 발행일 프리미엄을 MC 262,144경로로 계산한 뒤 최소분산 앵커와 잔차망 5개를 학습합니다. 앙상블의 교정 임계값도 이때 정합니다.
 
 ```bash
 cat runs/product_01/stage1/summary.csv
@@ -113,23 +127,32 @@ python3 -B -m scripts.pipeline stage2 --run runs/product_01
 
 **상태 확인과 중단 복구**
 
-계산 중 다른 터미널에서 같은 서버 환경과 저장소 폴더로 이동한 뒤 첫 명령으로 상태를 확인할 수 있습니다. 중단하려면 계산 중인 터미널에서 **Ctrl+C**를 누르세요. 프로세스가 종료된 뒤 둘째 명령을 실행하면 저장된 지점에서 중단된 단계만 이어갑니다.
+계산 중 다른 터미널에서 같은 서버 환경과 저장소 폴더로 이동한 뒤 첫 명령으로 상태를 확인할 수 있습니다. 중단하려면 계산 중인 터미널에서 **Ctrl+C**를 누르세요. 둘째 명령은 프로세스가 종료된 뒤 다시 시작할 때만 사용합니다.
 
 ```bash
 python3 -B -m scripts.pipeline status --run runs/product_01
 python3 -B -m scripts.pipeline resume --run runs/product_01
 ```
 
-재개할 때 입력 파일이나 시드를 다시 지정하지 않습니다. Stage 1을 재개했다면 완료 후 Stage 2를 별도로 시작하세요. Stage 2를 재개했다면 완료 후 6단계로 이동합니다. [저장 시점과 복구 요령](STAGES.md)
+재개할 때 입력 파일이나 시드를 다시 지정하지 않습니다.
+
+- 방법 A의 `all`이 중단됐다면 `resume`이 남은 계산과 보고서 생성을 마칩니다.
+- 방법 B의 `stage1` 또는 `stage2`가 중단됐다면 `resume`은 그 단계만 마칩니다. 이후 직접 다음 명령을 실행하세요.
+- `report` 실행 중 멈추면 `resume`이 집계와 시각화 중 남은 부분을 마칩니다. [저장 시점과 복구 요령](STAGES.md)
 
 기존 발표자료의 2,000경로는 [대표상품 재현 절차](REPRODUCTION.md)를 사용하세요. 직접 지정한 초기 가격이나 가격팀 견적을 사용하려면 [별도 가격 연동 절차](OPERATIONS.md)를 참고하세요.
 
 ## 6. 결과 확인
 
-Stage 2가 끝나면 저장된 두 단계의 원장을 함께 읽어 성과표와 그림을 만듭니다. 학습과 교정은 다시 실행하지 않습니다.
+방법 A에서는 보고서가 자동으로 만들어집니다. 방법 B에서는 Stage 2 종료 후 아래 명령으로 두 단계의 결과를 모아 성과표와 그림을 만드세요. 보고서를 다시 만들 때도 사용할 수 있으며 학습과 교정은 반복하지 않습니다.
 
 ```bash
 python3 -B -m scripts.pipeline report --run runs/product_01
+```
+
+두 방식 모두 다음 명령으로 최종 성과표를 확인할 수 있습니다.
+
+```bash
 cat runs/product_01/report/summary.csv
 ```
 
@@ -145,7 +168,7 @@ cat runs/product_01/report/summary.csv
 
 SSH로 접속했다면 `report` 폴더를 PC에 내려받아 `index.html`을 브라우저로 여세요. 이 화면은 실행 결과를 조회하는 용도입니다.
 
-숫자부터 확인하고 그림은 나중에 만들려면 위 `report` 명령 대신 아래 두 명령을 순서대로 사용합니다.
+숫자부터 확인하고 그림은 나중에 만들려면 위 `report` 명령 대신 아래 두 명령을 순서대로 사용합니다. `all`이 끝난 뒤 그림만 다시 만들 때는 둘째 줄만 실행합니다.
 
 ```bash
 python3 -B -m scripts.pipeline aggregate --run runs/product_01

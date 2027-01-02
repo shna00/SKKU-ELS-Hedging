@@ -8,50 +8,61 @@
 
 ## 새 상품을 실행할 때는 여기서 시작하세요
 
-**부모 성과만 필요하면 Stage 1에서 멈추세요.** 시간이 오래 걸리는 Weighted BGDH는 Stage 2를 직접 시작할 때만 실행됩니다. 표와 그림은 저장한 원장으로 다시 만들 수 있습니다.
+**처음부터 최종 보고서까지 한 번에 실행하려면 `all`**, 부모 성과를 먼저 검토하려면 **`stage1`**으로 시작하세요. 두 방식은 같은 학습·교정 코드와 파일 형식을 사용합니다. 아래 두 정규 실행 예시 중 **한 가지**만 선택하세요.
 
-[단계별 실행과 중단 복구](../docs/STAGES.md) · [입력 파일 작성](../docs/INPUTS.md) · [기존 8종 결과만 재현](../docs/REPRODUCTION.md) · [분리 전후 검증](../validation/stages.md)
+[실행과 복구 안내](../docs/STAGES.md) · [계약·시장·비용 입력](../docs/INPUTS.md) · [기존 8종을 학습 없이 재현](../docs/REPRODUCTION.md) · [일괄·단계별 결과 비교](../validation/all.md)
 
-| 실행 순서 | 계산하는 내용 | 확인할 파일 |
-|---|---|---|
-| **1 · Stage 1** | 가격 산출, 앵커와 5시드 Residual DH 학습, 무헤지·부모 평가 | `stage1/index.html`, `stage1/summary.csv` |
-| **2 · Stage 2** | 저장한 모델과 같은 외부 경로로 Weighted BGDH 교정 | `stage2/blocks/`, `stage2/orders/` |
-| **3 · 결과 종합과 시각화** | 세 전략의 성과표, 경로별 손익, 산점도, PnL 분포 | `report/index.html`, `report/summary.csv`, `report/figures/` |
+### 1. 설치 확인용 예제를 실행합니다
 
-설치한 Python 환경에서 `MANIFEST.json`이 있는 폴더로 이동하세요. 먼저 **CPU 실습**으로 아래 한 줄씩 실행해 보세요. Windows 가상환경에서는 `python3` 대신 `python`을 사용합니다.
+[설치](../docs/INSTALL.md) 후 `MANIFEST.json`이 있는 폴더에서 다음 한 줄을 실행하세요. Windows 가상환경에서는 `python3` 대신 `python`을 사용합니다.
 
 ~~~bash
-python3 -B -m scripts.pipeline stage1 examples/four_star.yaml --smoke --seed 20261230 --run runs/demo01
-python3 -B -m scripts.pipeline stage2 --run runs/demo01
-python3 -B -m scripts.pipeline report --run runs/demo01
+python3 -B -m scripts.pipeline all examples/four_star.yaml --smoke --seed 20261230 --run runs/demo01
 ~~~
 
-`runs/demo01/report/index.html`을 여세요. 실습은 16경로 연결 확인용입니다. **정규 실험**은 [계약 파일 준비](../docs/QUICKSTART.md#2-새-상품-입력-파일-만들기) 후 아래 명령을 한 단계씩 실행하세요. `runs/product_01`은 프로그램이 만들 새 폴더입니다.
+`runs/demo01/report/index.html`에서 무헤지, 5시드 앙상블, Weighted BGDH가 모두 보이면 됩니다. **`--smoke`는 외부 16경로로 실행 흐름을 확인하는 용도입니다.** 상품 성능을 판단할 때는 `--full`을 쓰세요.
+
+### 2. 내 상품을 등록하고 실행 방식을 선택합니다
+
+[상품 파일 작성 방법](../docs/QUICKSTART.md#2-새-상품-입력-파일-만들기)에 따라 `runs/my_product.yaml`에 계약 조건, 시장 모수, 거래비용을 입력하세요. `--run`에는 프로그램이 새로 만들 폴더 이름을 지정하세요. 시드를 생략하면 새 난수를 뽑아 기록합니다.
+
+**A. 한 번에 실행**　아래 한 줄로 학습 → 교정 → 집계 → 시각화까지 진행합니다. 교정 중에도 `runs/product_01/stage1/index.html`에서 부모 성과를 먼저 볼 수 있습니다.
+
+~~~bash
+python3 -B -m scripts.pipeline all runs/my_product.yaml --full --device cuda:0 --run runs/product_01
+~~~
+
+한 서버의 GPU 두 장으로 교정하려면 위 명령 끝에 `--devices cuda:0 cuda:1`을 붙이세요. 학습은 `--device` 한 장에서, 교정은 `--devices` 목록에 있는 장치에서 경로 묶음을 나누어 실행합니다.
+
+**B. 한 단계씩 실행**　아래 각 줄은 독립적인 명령입니다. 첫 줄만 실행하면 부모 평가까지 마치고 멈춥니다. 이후 원하는 시점에 같은 폴더로 다음 줄을 실행하세요.
 
 ~~~bash
 python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --full --device cuda:0 --run runs/product_01
-~~~
-
-`runs/product_01/stage1/index.html`에서 부모 결과를 확인하세요. 교정이 필요하면 다음 줄을 실행합니다.
-
-~~~bash
 python3 -B -m scripts.pipeline stage2 --run runs/product_01
-~~~
-
-교정이 끝나면 다음 줄로 최종 성과표와 그림을 만듭니다. 표만 필요하면 `report` 대신 `aggregate`, 집계 후 그림만 다시 그릴 때는 `plot`을 사용하세요.
-
-~~~bash
 python3 -B -m scripts.pipeline report --run runs/product_01
 ~~~
 
-**중단과 재개**　Ctrl+C로 멈추고 프로세스 종료를 기다리세요. 서버를 다시 켰다면 같은 폴더에서 첫 줄로 상태를 확인하고, 중단된 단계가 있을 때만 두 번째 줄을 실행합니다.
+| 명령 | 처리 내용 | `runs/product_01/` 아래 결과 |
+|---|---|---|
+| `stage1` | 발행가 산출, 앵커와 잔차망 5개 학습, 무헤지·부모 평가 | `stage1/index.html`, `stage1/summary.csv` |
+| `stage2` | 저장된 가중치와 같은 외부 경로로 Weighted BGDH 교정 | `stage2/blocks/`, `stage2/orders/` |
+| `report` | 세 전략의 표와 그림 생성 | **`report/index.html`**, `report/summary.csv`, `report/figures/` |
+
+표와 경로별 손익만 만들려면 `report` 대신 `aggregate`를 실행하세요. 집계 후 그림만 다시 만들 때는 `plot`을 사용합니다. 이 세 명령은 GPU 없이 저장한 결과를 읽습니다.
+
+### 3. 중단 후에는 같은 폴더로 이어갑니다
+
+중단할 때는 Ctrl+C를 한 번 누르고 종료를 기다리세요. 다른 터미널이나 재시작 후에는 첫 줄로 상태를 확인하세요. 중단된 경우에만 둘째 줄을 실행합니다.
 
 ~~~bash
 python3 -B -m scripts.pipeline status --run runs/product_01
 python3 -B -m scripts.pipeline resume --run runs/product_01
 ~~~
 
-`resume`은 마지막 저장 지점부터 해당 단계만 마칩니다. `stage1_done`이면 `stage2`, `stage2_done`이면 `report`를 직접 실행하세요. 보관할 때는 실행 폴더 전체를 복사하세요.
+- **`all`로 시작했다면** 마지막 저장 지점에서 남은 작업을 거쳐 최종 보고서까지 만듭니다.
+- **단계별로 시작했다면** 중단한 명령만 마칩니다. 완료한 `stage1`에 `resume`을 호출해도 교정을 시작하지 않습니다.
+- **`report` 집계 후 그림 생성이 멈췄다면** `resume`은 그림부터 만듭니다. 이미 끝난 실행에 `resume`을 써도 재학습하지 않습니다.
+- **보관할 때는 실행 폴더 전체를 복사하세요.** 마지막 저장 이후 일부 계산은 다시 할 수 있습니다. 재개할 때 YAML과 시드를 다시 지정하거나 같은 폴더로 `all`을 새로 실행할 필요가 없습니다. [저장 주기와 오류 복구](../docs/STAGES.md)
 
 ## [새 상품 실행 가이드 · 7단계 바로가기](../docs/QUICKSTART.md)
 

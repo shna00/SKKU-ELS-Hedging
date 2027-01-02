@@ -1,5 +1,7 @@
 # 단계 분리와 중단 복구 검증
 
+**일괄 실행 추가판**　[자동 실행과 단계별 실행의 결과 및 재개 검증](all.md)
+
 [실행 안내](../docs/STAGES.md) · [변경 전의 코드](https://github.com/shna00/SKKU-ELS-Hedging/tree/4be7d2f0ecf28c9fa18f90ca6f1435d2370417d2) · [파일별 대조](stages_diff.md) · [연구 원본과 대조](comparison.md)
 
 ## 같은 계산이 유지되었나요?

@@ -10,6 +10,11 @@
 </thead>
 <tbody>
 <tr>
+<td>학습부터 보고서까지 자동 실행</td>
+<td>5단계의 <code>all</code> 실행</td>
+<td><code>runs/product_01/report/index.html</code></td>
+</tr>
+<tr>
 <td>상품 등록·부모 학습</td>
 <td><code>runs/my_product.yaml</code>을 준비한 뒤 5단계의 Stage 1 실행</td>
 <td><code>runs/product_01/stage1/index.html</code></td>
@@ -123,21 +128,27 @@ training:
 </code></pre>
 <p>상환액은 액면 100 기준입니다. 원금 100과 쿠폰 2.6을 합하면 <code>amount: 102.6</code>입니다. 발행일을 바꾸면 평가일·지급일·거래 달력·전망 기준일도 함께 확인하세요. <a href="INPUTS.html">상품 및 시장 입력 안내서</a></p>
 <h2>4. 소규모 실행 확인</h2>
-<p>CPU에서 짧은 교육용 계약으로 확인합니다. 3단계에서 실제 장기 상품으로 바꿨다면 첫 명령의 <code>runs/my_product.yaml</code> 자리에 <code>examples/four_star.yaml</code>을 사용하세요. 아래 명령은 한 줄씩 실행하고, 성공한 뒤 다음 줄로 넘어갑니다.</p>
-<pre><code class="language-bash">python3 -B -m scripts.pipeline stage1 runs/my_product.yaml --smoke --run runs/product_test_01
-python3 -B -m scripts.pipeline stage2 --run runs/product_test_01
-python3 -B -m scripts.pipeline report --run runs/product_test_01
+<p>CPU에서 짧은 교육용 계약으로 확인합니다. 3단계에서 실제 장기 상품으로 바꿨다면 아래 명령의 <code>runs/my_product.yaml</code> 자리에 <code>examples/four_star.yaml</code>을 사용하세요. <code>all</code>은 학습과 교정을 거쳐 보고서까지 만듭니다.</p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline all runs/my_product.yaml --smoke --run runs/product_test_01
 </code></pre>
 <p><code>runs/product_test_01/report/index.html</code>에 무헤지·부모·교정의 세 행이 표시되면 연결 확인이 끝납니다. 이 예제는 16경로로 실행하므로 성능을 판단할 때는 5단계를 사용하세요.</p>
 <blockquote>
 <p>처음 시작할 때는 아직 없는 폴더를 지정하세요. 새 실험에는 새 이름을 붙이고, 중단된 실험에는 아래의 <code>resume</code>을 사용합니다. CPU 실습과 정식 학습의 폴더를 구분하세요.</p>
 </blockquote>
 <h2>5. 정규 학습과 평가 실행</h2>
-<p><strong>Stage 1에서 부모를 먼저 평가하고 종료합니다.</strong> <code>cuda:0</code>은 현재 프로세스에서 보이는 첫 번째 GPU입니다. 사용 가능한 GPU를 확인한 뒤 실행하세요.</p>
+<p><strong>아래 두 방식 중 하나만 선택하세요.</strong> <code>cuda:0</code>은 현재 프로세스에서 보이는 첫 번째 GPU입니다. <code>all</code>과 <code>stage1</code>은 새 폴더에서 시작하며, <code>--seed</code>를 생략하면 새 마스터 시드를 뽑아 기록합니다. 시드를 직접 정하려면 첫 명령에 <code>--seed 20261230</code>처럼 정수를 추가하세요.</p>
+<p><strong>방법 A · 한 번에 보고서까지 만들기</strong></p>
+<pre><code class="language-bash">python3 -B -m scripts.pipeline all runs/my_product.yaml \
+  --run runs/product_01 --full --device cuda:0
+</code></pre>
+<p>이 명령을 실행했다면 아래 방법 B는 건너뜁니다. Stage 1이 끝나는 대로 <code>runs/product_01/stage1/index.html</code>에서 부모 성과를 확인할 수 있습니다. 이후 교정과 보고서 생성이 자동으로 이어집니다.</p>
+<p>GPU 두 장으로 교정을 나눠 계산하려면 위 명령 끝에 <code>--devices cuda:0 cuda:1</code>을 추가하세요. 부모 학습에는 <code>--device</code>에 지정한 한 장을 씁니다. <code>--devices</code>만 지정하면 목록의 첫 장에서 학습합니다.</p>
+<p><strong>방법 B · 부모 결과를 확인한 뒤 직접 교정 시작하기</strong></p>
+<p>아래 명령은 Stage 1에서 부모를 평가하고 종료합니다.</p>
 <pre><code class="language-bash">python3 -B -m scripts.pipeline stage1 runs/my_product.yaml \
   --run runs/product_01 --full --device cuda:0
 </code></pre>
-<p>발행일 프리미엄을 MC 262,144경로로 계산한 뒤 최소분산 앵커와 잔차망 5개를 학습합니다. 앙상블의 교정 임계값도 이때 정합니다. <code>--seed</code>를 생략하면 새 마스터 시드를 뽑아 기록합니다. 시드를 직접 고르려면 첫 명령에 <code>--seed 20261230</code>처럼 정수를 추가하세요. 같은 난수로 처음부터 반복할 때는 기록된 마스터 시드와 새 폴더를 사용합니다.</p>
+<p>두 방식 모두 Stage 1에서 발행일 프리미엄을 MC 262,144경로로 계산한 뒤 최소분산 앵커와 잔차망 5개를 학습합니다. 앙상블의 교정 임계값도 이때 정합니다.</p>
 <pre><code class="language-bash">cat runs/product_01/stage1/summary.csv
 </code></pre>
 <p>여기까지 실행하면 <code>runs/product_01/stage1/index.html</code>에서 무헤지와 5시드 앙상블을 비교할 수 있습니다. 부모 성과만 확인할 때는 여기서 마칩니다.</p>
@@ -145,16 +156,23 @@ python3 -B -m scripts.pipeline report --run runs/product_test_01
 <pre><code class="language-bash">python3 -B -m scripts.pipeline stage2 --run runs/product_01
 </code></pre>
 <p><strong>상태 확인과 중단 복구</strong></p>
-<p>계산 중 다른 터미널에서 같은 서버 환경과 저장소 폴더로 이동한 뒤 첫 명령으로 상태를 확인할 수 있습니다. 중단하려면 계산 중인 터미널에서 <strong>Ctrl+C</strong>를 누르세요. 프로세스가 종료된 뒤 둘째 명령을 실행하면 저장된 지점에서 중단된 단계만 이어갑니다.</p>
+<p>계산 중 다른 터미널에서 같은 서버 환경과 저장소 폴더로 이동한 뒤 첫 명령으로 상태를 확인할 수 있습니다. 중단하려면 계산 중인 터미널에서 <strong>Ctrl+C</strong>를 누르세요. 둘째 명령은 프로세스가 종료된 뒤 다시 시작할 때만 사용합니다.</p>
 <pre><code class="language-bash">python3 -B -m scripts.pipeline status --run runs/product_01
 python3 -B -m scripts.pipeline resume --run runs/product_01
 </code></pre>
-<p>재개할 때 입력 파일이나 시드를 다시 지정하지 않습니다. Stage 1을 재개했다면 완료 후 Stage 2를 별도로 시작하세요. Stage 2를 재개했다면 완료 후 6단계로 이동합니다. <a href="STAGES.html">저장 시점과 복구 요령</a></p>
+<p>재개할 때 입력 파일이나 시드를 다시 지정하지 않습니다.</p>
+<ul>
+<li>방법 A의 <code>all</code>이 중단됐다면 <code>resume</code>이 남은 계산과 보고서 생성을 마칩니다.</li>
+<li>방법 B의 <code>stage1</code> 또는 <code>stage2</code>가 중단됐다면 <code>resume</code>은 그 단계만 마칩니다. 이후 직접 다음 명령을 실행하세요.</li>
+<li><code>report</code> 실행 중 멈추면 <code>resume</code>이 집계와 시각화 중 남은 부분을 마칩니다. <a href="STAGES.html">저장 시점과 복구 요령</a></li>
+</ul>
 <p>기존 발표자료의 2,000경로는 <a href="REPRODUCTION.html">대표상품 재현 절차</a>를 사용하세요. 직접 지정한 초기 가격이나 가격팀 견적을 사용하려면 <a href="OPERATIONS.md">별도 가격 연동 절차</a>를 참고하세요.</p>
 <h2>6. 결과 확인</h2>
-<p>Stage 2가 끝나면 저장된 두 단계의 원장을 함께 읽어 성과표와 그림을 만듭니다. 학습과 교정은 다시 실행하지 않습니다.</p>
+<p>방법 A에서는 보고서가 자동으로 만들어집니다. 방법 B에서는 Stage 2 종료 후 아래 명령으로 두 단계의 결과를 모아 성과표와 그림을 만드세요. 보고서를 다시 만들 때도 사용할 수 있으며 학습과 교정은 반복하지 않습니다.</p>
 <pre><code class="language-bash">python3 -B -m scripts.pipeline report --run runs/product_01
-cat runs/product_01/report/summary.csv
+</code></pre>
+<p>두 방식 모두 다음 명령으로 최종 성과표를 확인할 수 있습니다.</p>
+<pre><code class="language-bash">cat runs/product_01/report/summary.csv
 </code></pre>
 <table>
 <thead>
@@ -195,7 +213,7 @@ cat runs/product_01/report/summary.csv
 </tbody>
 </table>
 <p>SSH로 접속했다면 <code>report</code> 폴더를 PC에 내려받아 <code>index.html</code>을 브라우저로 여세요. 이 화면은 실행 결과를 조회하는 용도입니다.</p>
-<p>숫자부터 확인하고 그림은 나중에 만들려면 위 <code>report</code> 명령 대신 아래 두 명령을 순서대로 사용합니다.</p>
+<p>숫자부터 확인하고 그림은 나중에 만들려면 위 <code>report</code> 명령 대신 아래 두 명령을 순서대로 사용합니다. <code>all</code>이 끝난 뒤 그림만 다시 만들 때는 둘째 줄만 실행합니다.</p>
 <pre><code class="language-bash">python3 -B -m scripts.pipeline aggregate --run runs/product_01
 python3 -B -m scripts.pipeline plot --run runs/product_01
 </code></pre>

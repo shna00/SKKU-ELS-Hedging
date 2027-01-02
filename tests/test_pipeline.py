@@ -103,6 +103,37 @@ class Pipeline(unittest.TestCase):
         for image in (self.root/"report/figures").glob("*.svg"):
             self.assertEqual(ET.parse(image).getroot().tag, "{http://www.w3.org/2000/svg}svg")
 
+    def test_resume_boundaries_and_old_report(self):
+        # 예외 처리 전 강제 종료되더라도 완료된 단계는 다시 실행하지 않는다.
+        def pending(status, **state):
+            return pipeline._remaining(dict(workflow="split-v1", status=status, **state))
+
+        self.assertEqual(pending("stage1_done", operation="all"), ("stage2", "aggregate", "plot"))
+        self.assertEqual(pending("stage2", operation="all"), ("stage2", "aggregate", "plot"))
+        self.assertEqual(pending("aggregate_done", operation="report"), ("plot",))
+        self.assertEqual(pending("stage1_done"), ())
+        self.assertEqual(pending("incomplete", failed_stage="report"), ("aggregate", "plot"))
+        self.assertEqual(pending("report"), ("aggregate", "plot"))
+        with self.assertRaises(ValueError):
+            pending("broken", operation="all")
+
+    def test_all_device_assignment_before_creation(self):
+        args = ["all", str(SPEC), "--smoke", "--run", str(self.root)]
+        with self.assertRaises(ValueError):
+            self.call("all", SPEC, "--smoke", "--device", "cpu", "--devices", "cuda:0", "cuda:0")
+        self.assertFalse(self.root.exists())
+        with patch.object(torch.cuda, "device_count", return_value=2):
+            opts = pipeline.parser().parse_args(args+["--devices", "cuda:0", "cuda:1"])
+            both = ["cuda:0", "cuda:1"]
+            self.assertEqual(pipeline._devices(opts, {}, pipeline._ALL, "all"), ("cuda:0", both))
+            opts.device = "cuda:1"
+            self.assertEqual(pipeline._devices(opts, {}, pipeline._ALL, "all"), ("cuda:1", both))
+        # 2차 교정 이후 CPU 환경으로 옮겨도 저장된 GPU 장치에 접근하지 않는다.
+        with patch.object(torch.cuda, "device_count", side_effect=AssertionError):
+            state = dict(device="cuda:0", stage2_devices=both)
+            resume = pipeline.parser().parse_args(["resume", "--run", str(self.root)])
+            pipeline._devices(resume, state, ("plot",), "all")
+
     def test_inputs_and_incomplete_reports(self):
         self.start()
         with self.assertRaises(FileExistsError):
